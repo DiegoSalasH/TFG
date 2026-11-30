@@ -1,0 +1,171 @@
+% Anexo A: diccionario de datos del diseño lógico y físico (capítulo 5).
+% Debe coincidir con generadores/gen_bd_logico.py y con SuiteCRM/paquete/modelo.py.
+
+\chapter{Diccionario de datos}\label{sec:anexo-diccionario}
+
+Este anexo detalla todas las columnas de las tablas que añade el paquete «Gestión de Extraescolares», resumidas en la Figura~\ref{fig:bd-logico} y en la Tabla~\ref{tab:dis-esquema}. Para cada columna se indica el tipo físico en MariaDB, si admite nulos y su significado. Las referencias entre corchetes indican la tabla a la que apunta una clave ajena y las restricciones que afectan a la columna.
+
+Todas las tablas \texttt{ext\_*} incluyen además las columnas comunes que añade SuiteCRM y que no se repiten en cada tabla: \texttt{name} (nombre visible del registro), \texttt{description}, \texttt{date\_entered}, \texttt{date\_modified}, \texttt{created\_by}, \texttt{modified\_user\_id}, \texttt{assigned\_user\_id} y \texttt{deleted} (borrado lógico). En todas, la clave primaria es \texttt{id CHAR(36)}, un UUID generado por SuiteCRM.
+
+\newenvironment{diccionario}{%
+  \par\noindent\footnotesize
+  \tabularx{\textwidth}{>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.70\hsize\raggedright\arraybackslash}X>{\hsize=0.30\hsize\raggedright\arraybackslash}X>{\hsize=2.05\hsize\raggedright\arraybackslash}X}
+  \toprule
+  \rowcolor{cabeceratabla} \textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Significado} \\
+  \midrule}{%
+  \bottomrule
+  \endtabularx\par\medskip}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_alumnos}}
+
+\begin{diccionario}
+\texttt{codigo} & \texttt{VARCHAR(20)} & No & Código del alumno en el centro, en mayúsculas y sin espacios [RD01]. \\
+\texttt{nombre} & \texttt{VARCHAR(100)} & No & Nombre. \\
+\texttt{apellidos} & \texttt{VARCHAR(150)} & No & Apellidos. \\
+\texttt{name} & \texttt{VARCHAR(255)} & Sí & Nombre completo «Apellidos, Nombre», calculado al guardar. \\
+\texttt{fecha\_nacimiento} & \texttt{DATE} & Sí & Fecha de nacimiento. \\
+\texttt{curso} & \texttt{VARCHAR(100)} & Sí & Curso de primaria (lista \texttt{ext\_curso\_list}). Auditado. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{contacts\_cstm} (personas autorizadas)}
+
+Las personas autorizadas son registros del módulo Contactos del núcleo (\texttt{contacts}), del que se usan el nombre, los apellidos y el teléfono. El paquete solo añade un campo, que SuiteCRM guarda en la tabla de campos personalizados.
+
+\begin{diccionario}
+\texttt{id\_c} & \texttt{CHAR(36)} & No & Identificador del contacto [\texttt{contacts}]. \\
+\texttt{relacion\_c} & \texttt{VARCHAR(100)} & Sí & Relación con el alumno: madre, padre, tutor legal, otro familiar u otra persona. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_autorizaciones}}
+
+\begin{diccionario}
+\texttt{alumno\_id} & \texttt{CHAR(36)} & No & Alumno [\texttt{ext\_alumnos}]. \\
+\texttt{contact\_id} & \texttt{CHAR(36)} & No & Persona autorizada [\texttt{contacts}]. \\
+\texttt{tipo} & \texttt{VARCHAR(100)} & No & Responsable legal o recogida. Auditado. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Activa o revocada; la vigencia se calcula con las fechas. Auditado. \\
+\texttt{valida\_desde} & \texttt{DATE} & No & Primer día de vigencia [OCL01]. Auditado. \\
+\texttt{valida\_hasta} & \texttt{DATE} & No & Último día de vigencia [OCL01]. Auditado. \\
+\texttt{metodo\_comprobacion} & \texttt{VARCHAR(100)} & No & Cómo se comprobó la identidad; nunca se guarda una copia del documento (RNF02). \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_actividades}}
+
+\begin{diccionario}
+\texttt{name} & \texttt{VARCHAR(255)} & No & Nombre de la actividad. \\
+\texttt{description} & \texttt{TEXT} & Sí & Descripción. \\
+\texttt{curso\_escolar} & \texttt{VARCHAR(9)} & Sí & Curso escolar, con el formato 2026-2027. \\
+\texttt{entidad\_organizadora} & \texttt{VARCHAR(150)} & Sí & Entidad que organiza la actividad. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_grupos}}
+
+\begin{diccionario}
+\texttt{actividad\_id} & \texttt{CHAR(36)} & No & Actividad a la que pertenece [\texttt{ext\_actividades}]. \\
+\texttt{name} & \texttt{VARCHAR(255)} & No & Nombre del grupo. \\
+\texttt{horario} & \texttt{VARCHAR(100)} & Sí & Descripción del horario (por ejemplo, lunes y miércoles de 16:30 a 17:30). \\
+\texttt{plazas} & \texttt{INT} & No & Número de plazas [RD02]. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_grupos\_users} (monitores asignados)}
+
+\begin{diccionario}
+\texttt{grupo\_id} & \texttt{CHAR(36)} & No & Grupo [\texttt{ext\_grupos}; RD05]. \\
+\texttt{user\_id} & \texttt{CHAR(36)} & No & Monitor [\texttt{users}; RD05]. \\
+\texttt{date\_modified} & \texttt{DATETIME} & Sí & Momento de la asignación o de su retirada. \\
+\texttt{deleted} & \texttt{TINYINT(1)} & No & 1 si la asignación se ha retirado. \\
+\end{diccionario}
+
+Como tabla de relación de SuiteCRM, no lleva las demás columnas comunes.
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_inscripciones}}
+
+\begin{diccionario}
+\texttt{alumno\_id} & \texttt{CHAR(36)} & No & Alumno [\texttt{ext\_alumnos}; RD04]. \\
+\texttt{grupo\_id} & \texttt{CHAR(36)} & No & Grupo [\texttt{ext\_grupos}; RD04]. \\
+\texttt{fecha\_alta} & \texttt{DATE} & No & Inicio de la inscripción [RD03]. \\
+\texttt{fecha\_baja} & \texttt{DATE} & Sí & Fin de la inscripción, si existe [RD03]. Auditado. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Activa o cancelada [RD04]. Auditado. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_sesiones}}
+
+\begin{diccionario}
+\texttt{grupo\_id} & \texttt{CHAR(36)} & No & Grupo [\texttt{ext\_grupos}]. \\
+\texttt{fecha} & \texttt{DATE} & No & Día de la sesión. \\
+\texttt{hora\_inicio} & \texttt{TIME} & No & Hora de inicio [OCL07]. \\
+\texttt{hora\_fin} & \texttt{TIME} & No & Hora de fin [OCL07]. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Programada, publicada o cerrada. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_asistencias}}
+
+\begin{diccionario}
+\texttt{sesion\_id} & \texttt{CHAR(36)} & No & Sesión [\texttt{ext\_sesiones}; OCL03]. \\
+\texttt{alumno\_id} & \texttt{CHAR(36)} & No & Alumno [\texttt{ext\_alumnos}; OCL03, RD06]. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Presente, ausente, retraso o ausencia justificada. Auditado. \\
+\texttt{hora\_registro} & \texttt{DATETIME} & No & Momento del registro, en UTC. \\
+\texttt{motivo} & \texttt{VARCHAR(255)} & Sí & Motivo de la ausencia, del retraso o de la corrección. Auditado. \\
+\texttt{registrada\_por} & \texttt{CHAR(36)} & No & Usuario que registra [\texttt{users}]. \\
+\texttt{clave\_activa} & \texttt{CHAR(72)} & Sí & Columna generada para la unicidad [OCL03]; ver el Listado~\ref{lst:asistencias}. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_entregas}}
+
+\begin{diccionario}
+\texttt{sesion\_id} & \texttt{CHAR(36)} & No & Sesión al final de la cual se entrega [\texttt{ext\_sesiones}; OCL04]. \\
+\texttt{alumno\_id} & \texttt{CHAR(36)} & No & Alumno entregado [\texttt{ext\_alumnos}; OCL04, RD06, RD07]. \\
+\texttt{receptor\_id} & \texttt{CHAR(36)} & Sí & Persona que recoge, si está registrada [\texttt{contacts}; RD07]. Auditado. \\
+\texttt{autorizacion\_id} & \texttt{CHAR(36)} & Sí & Autorización aplicada; nula si la entrega se bloquea [\texttt{ext\_autorizaciones}; OCL02, RD07]. Auditado. \\
+\texttt{responsable\_id} & \texttt{CHAR(36)} & No & Monitor que entrega [\texttt{users}]. \\
+\texttt{hora\_entrega} & \texttt{DATETIME} & No & Momento de la entrega, en UTC. \\
+\texttt{resultado} & \texttt{VARCHAR(100)} & No & Confirmada, bloqueada o escalada [OCL02, OCL04]. Auditado. \\
+\texttt{observaciones} & \texttt{TEXT} & Sí & Datos de una persona no registrada o circunstancias de la entrega. \\
+\texttt{clave\_confirmada} & \texttt{CHAR(72)} & Sí & Columna generada: \texttt{alumno\_id}+\texttt{sesion\_id} si la entrega está confirmada y no borrada [OCL04]. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_incidencias}}
+
+\begin{diccionario}
+\texttt{alumno\_id} & \texttt{CHAR(36)} & Sí & Alumno afectado [\texttt{ext\_alumnos}; RD08]. \\
+\texttt{sesion\_id} & \texttt{CHAR(36)} & Sí & Sesión en la que ocurre [\texttt{ext\_sesiones}; RD08]. \\
+\texttt{tipo} & \texttt{VARCHAR(100)} & No & Salud, conducta, accidente, recogida u otra. \\
+\texttt{prioridad} & \texttt{VARCHAR(100)} & No & Baja, media o alta. Auditado. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Abierta, en curso, escalada o cerrada [OCL05]. Auditado. \\
+\texttt{descripcion} & \texttt{TEXT} & No & Descripción de lo ocurrido, sin más datos de salud de los necesarios (RNF02). \\
+\texttt{fecha\_hora} & \texttt{DATETIME} & No & Momento en que ocurre, en UTC. \\
+\texttt{responsable\_id} & \texttt{CHAR(36)} & Sí & Usuario responsable del seguimiento [\texttt{users}; OCL05]. Auditado. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_actuaciones}}
+
+\begin{diccionario}
+\texttt{incidencia\_id} & \texttt{CHAR(36)} & No & Incidencia [\texttt{ext\_incidencias}; OCL05]. \\
+\texttt{descripcion} & \texttt{TEXT} & No & Qué se hizo. \\
+\texttt{fecha\_hora} & \texttt{DATETIME} & No & Cuándo se hizo, en UTC. \\
+\texttt{autor\_id} & \texttt{CHAR(36)} & No & Usuario que la registra [\texttt{users}]. \\
+\end{diccionario}
+
+\needspace{12\baselineskip}
+\section{\texttt{ext\_comunicaciones}}
+
+\begin{diccionario}
+\texttt{incidencia\_id} & \texttt{CHAR(36)} & No & Incidencia que motiva el aviso [\texttt{ext\_incidencias}; OCL08]. \\
+\texttt{destinatario\_id} & \texttt{CHAR(36)} & Sí & Persona avisada; nula mientras se prepara [\texttt{contacts}; OCL08]. \\
+\texttt{canal} & \texttt{VARCHAR(100)} & No & Correo electrónico, teléfono o presencial. \\
+\texttt{estado} & \texttt{VARCHAR(100)} & No & Preparada, enviada o con acuse [OCL08]. \\
+\texttt{enviada\_en} & \texttt{DATETIME} & Sí & Momento del envío, en UTC. \\
+\texttt{acuse\_en} & \texttt{DATETIME} & Sí & Momento del acuse, si existe. \\
+\texttt{enviada\_por} & \texttt{CHAR(36)} & Sí & Usuario que envía [\texttt{users}]. \\
+\end{diccionario}

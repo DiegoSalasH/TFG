@@ -26,10 +26,10 @@ Validación & Se define una evidencia por requisito con escenarios sintéticos y
 
 El modelo recoge los actores operativos del centro. Administración prepara los datos de alumnos e inscripciones; el monitor registra los hechos de la sesión; coordinación resuelve excepciones, incidencias y comunicaciones; y dirección consulta únicamente la información escalada o agregada. La familia participa como destinataria autorizada de comunicaciones y como fuente de actualización de autorizaciones, sin acceso a información ajena.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\figurapendiente{Insertar aquí la Figura 3: diagrama de casos de uso}
-\caption{Diagrama de casos de uso del sistema}\label{fig:3}
+\includegraphics[width=\textwidth]{imagenes/casos_uso.png}
+\caption[Diagrama de casos de uso del sistema]{Diagrama de casos de uso del sistema. Las líneas continuas unen cada caso de uso con su actor principal y las discontinuas, con los actores secundarios}\label{fig:3}
 \end{figure}
 
 Los casos de uso se han agrupado de manera que cada requisito funcional obligatorio queda cubierto al menos una vez. La gestión de autorización prepara el control de custodia; la sesión genera la lista de asistencia; y una incidencia puede desencadenar una comunicación controlada.
@@ -212,11 +212,13 @@ Requisitos & RF07, RNF01, RNF02 \\
 
 El modelo conceptual identifica la información mínima que debe configurarse o extenderse en el CRM. El alumno es la entidad protegida; las autorizaciones, inscripciones y eventos se vinculan a él para poder reconstruir el historial de cada sesión sin depender de conversaciones privadas o listas duplicadas.
 
-\begin{figure}[htbp]
+La Figura~\ref{fig:4} representa las siete entidades del diccionario (Tabla~\ref{tab:32}) como un diagrama de clases UML~\cite{ref35}, con los mismos nombres de atributos y relaciones que usan las restricciones OCL del apartado~\ref{sec:4-2-2}. El contacto y el usuario aparecen solo como tipos de atributo; el diseño conceptual del apartado~\ref{sec:dis-conceptual} los convierte en clases y completa el modelo con las actividades, los grupos, las inscripciones y las actuaciones.
+
+\begin{sidewaysfigure}
 \centering
-\figurapendiente{Insertar aquí la Figura 4: modelo conceptual}
-\caption{Modelo conceptual de asistencia, custodia e incidencias}\label{fig:4}
-\end{figure}
+\includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{imagenes/modelo_conceptual.png}
+\caption[Modelo conceptual de asistencia, custodia e incidencias]{Modelo conceptual de asistencia, custodia e incidencias (diagrama de clases UML de la especificación)}\label{fig:4}
+\end{sidewaysfigure}
 
 \needspace{19\baselineskip}
 \subsection{Diccionario de entidades}\label{sec:4-2-1}

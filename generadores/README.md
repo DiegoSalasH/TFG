@@ -23,8 +23,8 @@ python generadores/gen_<nombre>.py
 
 | Script | Figura de la memoria | Estado |
 |---|---|---|
-| `gen_casos_uso.py` | Figura 3. Diagrama de casos de uso del sistema | Pendiente |
-| `gen_modelo_conceptual.py` | Figura 4. Modelo conceptual de asistencia, custodia e incidencias | Pendiente |
+| `gen_casos_uso.py` | Figura 3. Diagrama de casos de uso del sistema | Hecho |
+| `gen_modelo_conceptual.py` | Figura 4. Modelo conceptual de asistencia, custodia e incidencias | Hecho |
 | `gen_seleccion_crm.py` | Figura 5. Proceso de selección de la plataforma CRM | Hecho |
 | `gen_bd_conceptual.py` | Figura 6. Diseño conceptual de la base de datos | Hecho |
 | `gen_bd_logico.py` | Figura 7. Diseño lógico de la base de datos | Hecho |

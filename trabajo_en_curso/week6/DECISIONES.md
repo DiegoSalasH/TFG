@@ -38,3 +38,27 @@ Continúa la numeración de `trabajo_en_curso/week5/DECISIONES.md`. Si una decis
 - No se declaran claves ajenas en la base de datos (convención de SuiteCRM); hay un índice en cada columna de clave ajena.
 - OCL03 y OCL04 se implementan con índices únicos sobre columnas generadas que valen nulo cuando el registro está borrado (borrado lógico).
 - Los diagramas de base de datos (figuras 6–8) van en página apaisada (`sidewaysfigure`) para que se puedan leer.
+
+## D-12 · Correcciones de la directora (29/11/2026)
+
+- **Problema:** la directora pidió no anticipar SuiteCRM antes de describir el proceso de selección, desarrollar el establecimiento de criterios y los candidatos del mercado («es lo más importante del TFG»), explicar qué es MariaDB y por qué se usa, y explicar la implementación y qué se hace para que se cumplan los RF. Sobre el diseño anotó «acabado y bordado».
+- **Decisión y cambios aplicados:**
+  - 5.1 reescrito: el orden es planteamiento, establecimiento de criterios (origen, pesos razonados y escala 1/3/5 por criterio), candidatos (cómo se formó la lista y una descripción de cada uno), filtro eliminatorio, evaluación y adecuación. Candidatos y matriz en orden alfabético; SuiteCRM no aparece como elegido hasta el resultado. Figura 5 regenerada sin el resultado.
+  - 5.4.1 «Sistema gestor: MariaDB» (qué es y por qué) y 5.4.2 «Tipos de datos». Referencias [53] y [54].
+  - Capítulo 6 nuevo, «Implementación» (entorno, organización del código, cumplimiento de RF01–RF09 con su estado, verificación, desviaciones). Sostenibilidad pasa a ser el capítulo 7.
+  - El diseño (5.2–5.4) no se ha tocado, porque la nota de la directora es positiva.
+
+## D-13 · Pulido del diseño (29/11/2026)
+
+- **Motivo:** la directora quiere el diseño, que es el grueso del TFG, lo más perfeccionado posible.
+- **Cambios:**
+  - Tabla de clases del modelo conceptual con los requisitos de cada una.
+  - Restricciones de diseño RD01–RD08, que la especificación no recogía, cada una con su mecanismo físico.
+  - Se explica la redundancia deliberada de `ext_entregas` (alumno y receptor junto a la autorización), garantizada por RD07; antes el texto afirmaba una 3FN estricta que no se cumplía.
+  - OCL06: el mecanismo pasa a ser los permisos más un informe de control, porque un hook al guardar el usuario no detecta que se le retire el último grupo.
+  - `utf8mb4` / `utf8mb4_unicode_ci` fijados con `dbconfigoption` (`charset`, `collation`).
+  - Enumeraciones como `VARCHAR(100)`, igual que en la implementación.
+  - Tablas nuevas de índices por consulta frecuente y de campos auditados; HTTPS.
+  - Anexo A con el diccionario de datos completo.
+  - Las citas a «R07» (regla del documento de análisis, no definida en la memoria) se sustituyen por RF03 y RF07.
+  - Figura 8 actualizada.
