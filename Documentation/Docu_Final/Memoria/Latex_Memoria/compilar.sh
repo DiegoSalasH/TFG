@@ -46,7 +46,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "Compilando el PDF con $(basename "$TECTONIC")..."
-( cd "$DIR" && "$TECTONIC" --keep-logs --outdir "$TMP" main.tex )
+( cd "$DIR" && "$TECTONIC" --keep-logs --keep-intermediates --outdir "$TMP" main.tex )
 cp "$TMP/main.pdf" "$SALIDA/$NOMBRE.pdf"
 echo "PDF: $SALIDA/$NOMBRE.pdf"
 
@@ -60,6 +60,12 @@ if [ "${1:-}" = "--docx" ]; then
     echo "ERROR: no se encuentra Pandoc; no se genera el .docx." >&2
     exit 1
   fi
-  ( cd "$DIR" && "$PANDOC" main.tex --resource-path=. -o "$SALIDA/${NOMBRE}_desde_latex.docx" )
+  # Copia adaptada para Pandoc (numeración del PDF, figuras apaisadas, listados, anexo): ver preparar_docx.py
+  PYTHON="$(command -v python || command -v python3)"
+  "$PYTHON" "$DIR/preparar_docx.py" "$TMP/docx" "$TMP/main.aux"
+  # --toc/--lot/--lof: índices como campos que Word actualiza al abrir el documento
+  ( cd "$TMP/docx" && "$PANDOC" main.tex --resource-path=. --number-sections \
+      --toc --lot --lof -M toc-title="Índice" -M lot-title="Índice de tablas" -M lof-title="Índice de figuras" \
+      -o "$SALIDA/${NOMBRE}_desde_latex.docx" )
   echo "DOCX: $SALIDA/${NOMBRE}_desde_latex.docx"
 fi
