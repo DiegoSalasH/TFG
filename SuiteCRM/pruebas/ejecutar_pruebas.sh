@@ -7,10 +7,12 @@
 set -uo pipefail
 
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# WSL puede estar arrancando: se espera a que SuiteCRM pueda conectarse a MariaDB
+source "$AQUI/../herramientas/esperar_bd.sh"
 TRABAJO="/tmp/pruebas_extraescolares"
 rm -rf "$TRABAJO"
 mkdir -p "$TRABAJO"
-cp "$AQUI"/prueba_*.php "$TRABAJO"/
+cp "$AQUI"/prueba_*.php "$AQUI"/comun.php "$TRABAJO"/
 chown -R www-data:www-data "$TRABAJO"
 
 total=0

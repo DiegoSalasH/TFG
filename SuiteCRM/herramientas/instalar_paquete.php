@@ -41,4 +41,11 @@ echo "Reparando y reconstruyendo\n";
 $reparar = new RepairAndClear();
 $reparar->repairAndClearAll(array('clearAll'), array(translate('LBL_ALL_MODULES')), true, false);
 
+// Restricciones CHECK e índices únicos que la reparación no crea (scripts/post_install.php)
+echo "Aplicando las restricciones físicas\n";
+require_once $paquete . '/scripts/post_install.php';
+if (!post_install()) {
+    exit(1);
+}
+
 echo "Hecho\n";

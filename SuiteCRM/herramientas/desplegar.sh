@@ -16,9 +16,18 @@ if [ ! -f "$ORIGEN/manifest.php" ]; then
   exit 1
 fi
 
+# WSL puede estar arrancando: se espera a que SuiteCRM pueda conectarse a MariaDB
+source "$AQUI/esperar_bd.sh"
 echo "Comprobando la sintaxis PHP"
-if find "$ORIGEN" -name '*.php' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors'; then
-  echo "Hay errores de sintaxis: no se despliega" >&2
+errores=0
+while IFS= read -r -d '' f; do
+  if ! salida="$(php -l "$f" 2>&1)"; then
+    echo "$salida" >&2
+    errores=$((errores + 1))
+  fi
+done < <(find "$ORIGEN" -name '*.php' -print0)
+if [ "$errores" -gt 0 ]; then
+  echo "Hay $errores fichero(s) con errores de sintaxis: no se despliega" >&2
   exit 1
 fi
 

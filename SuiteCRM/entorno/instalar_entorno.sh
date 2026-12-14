@@ -104,4 +104,8 @@ if [ ! -f "$RAIZ/public/legacy/config.php" ]; then
     -H "localhost" -N "suitecrm" -S "http://localhost/" -d "no"
 fi
 
+
+echo "== 8. Juego de caracteres utf8mb4"
+bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/utf8mb4.sh"
+
 echo "== Hecho. SuiteCRM en http://localhost/  (credenciales en $CRED, dentro de WSL)"
