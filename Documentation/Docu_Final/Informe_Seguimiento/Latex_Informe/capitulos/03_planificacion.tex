@@ -1,0 +1,154 @@
+\chapter{Planificación}\label{sec:plan}
+
+\needspace{6\baselineskip}
+\section{Planificación inicial}\label{sec:plan-inicial}
+
+La planificación de GEP fijó una ejecución de doce semanas, del 19 de octubre de 2026 al 10 de enero de 2027, organizada en cuatro sprints de tres semanas. La carga de trabajo base es de 405 horas repartidas en dieciséis tareas (T1--T16), a las que se suman 45 horas de contingencia y las 90 horas de GEP, hasta un total de 540 horas. El plan definió seis hitos de control (H1--H6) y cuatro riesgos con un plan alternativo y una reserva de horas asociada (R1--R4).
+
+\needspace{6\baselineskip}
+\section{Grado de cumplimiento y situación actual}\label{sec:plan-cumplimiento}
+
+El proyecto ha seguido aproximadamente el 80~\% de la planificación inicial. La mayor parte de las tareas se ha ejecutado en el orden, con el alcance y dentro de las fechas previstas, y la ruta crítica (requisitos, selección, diseño, configuración y adaptación) se ha completado sin comprometer la fecha final. El 20~\% restante corresponde a cambios justificados en el contenido o en el momento de algunas tareas, que se explican en el apartado~\ref{sec:plan-cambios}.
+
+En la fecha del informe (16 de diciembre de 2026) el proyecto se encuentra en la novena semana, al final del tercer sprint. La Tabla~\ref{tab:tareas} recoge el estado de cada tarea y la Tabla~\ref{tab:hitos}, el de cada hito.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\hsize=0.30\hsize\raggedright\arraybackslash}X>{\hsize=1.35\hsize\raggedright\arraybackslash}X>{\hsize=0.25\hsize\raggedright\arraybackslash}X>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{ID} & \textbf{Tarea} & \textbf{h} & \textbf{Estado} & \textbf{Observaciones} \\
+\midrule
+T1 & Planificación, seguimiento y control de cambios & 25 & En curso & Tarea transversal; seguimiento semanal con la directora. \\
+T2 & Actores, necesidades y casos de uso & 18 & Terminada & Validada con la directora; sin centro colaborador (R3). \\
+T3 & Proceso, requisitos y protección de datos & 28 & Terminada & Especificación con casos de uso, UML, OCL e historias de usuario. \\
+T4 & Criterios, preselección y pruebas de concepto & 16 & Terminada con cambios & Criterios y lista larga ampliados; pruebas de concepto de las alternativas aplazadas. \\
+T5 & Comparación y selección del CRM & 16 & Terminada & Matriz ponderada y análisis de sensibilidad. \\
+T6 & Modelo de datos, roles, permisos y trazabilidad & 30 & Terminada con cambios & Ampliada a diseño conceptual, lógico y físico. \\
+T7 & Instancia y entorno de desarrollo & 22 & Terminada & Entorno reproducible con un único script. \\
+T8 & Inscripción, actividades y asistencia & 30 & Terminada & Módulos y reglas implementados y probados. \\
+T9 & Custodia, autorizaciones y entrega & 36 & Terminada & Bloqueo y escalado de entregas no autorizadas. \\
+T10 & Incidencias, escalado y comunicación & 30 & Terminada con cambios & Escalado con logic hooks en lugar de workflows. \\
+T11 & Diseño de pruebas y datos sintéticos & 20 & Terminada & Pruebas P01--P08 automatizadas y datos de demostración. \\
+T12 & Ejecución de pruebas y corrección de defectos & 28 & En curso & 80 comprobaciones superadas; falta la prueba P09. \\
+T13 & Validación del prototipo & 14 & Pendiente & Prueba de tareas exploratoria con usuarios. \\
+T14 & Documentación continua & 32 & En curso & Memoria actualizada en cada incremento. \\
+T15 & Memoria final, anexos y guías & 45 & En curso & Capítulos 1--7 y anexo redactados. \\
+T16 & Revisión final, entrega y defensa & 15 & Pendiente & Sin cambios. \\
+\bottomrule
+\end{tabularx}
+\caption{Estado de las tareas de la planificación}\label{tab:tareas}
+\end{table}
+
+\needspace{6\baselineskip}
+\subsection*{Horas de trabajo realizadas y pendientes}
+
+Las tareas terminadas (T2--T11) suman 246 horas de la línea base. En ellas el esfuerzo se ha redistribuido: la ampliación del proceso de selección y del diseño aumentó la dedicación a T4--T6, mientras que la generación automática del paquete redujo la de T8--T10, de modo que el conjunto se mantiene cerca de lo previsto. A estas horas se suman las de las tareas en curso, estimadas según su grado de avance: unas 19 horas de planificación y seguimiento (T1), 14 de ejecución de pruebas (T12), 24 de documentación continua (T14) y 20 de redacción de la memoria (T15), que corresponden a los capítulos ya redactados. En total se han dedicado aproximadamente 323 horas desde el inicio de la ejecución (Tabla~\ref{tab:horas}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=1.55\hsize\raggedright\arraybackslash}X>{\hsize=0.45\hsize\raggedleft\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Concepto} & \textbf{Horas} \\
+\midrule
+Tareas terminadas (T2--T11) & 246 \\
+Tareas en curso (T1, T12, T14 y T15), parte realizada & 77 \\
+\textbf{Total realizado en la ejecución (semanas 1--9)} & \textbf{323} \\
+Previsto hasta la semana 9 (9 $\times$ 33,75 h de trabajo base) & 304 \\
+Contingencia utilizada & 19 \\
+\midrule
+Trabajo base pendiente (405 $-$ 323 + 19) & 101 \\
+Contingencia disponible (45 $-$ 19) & 26 \\
+\midrule
+Horas de GEP ya realizadas & 90 \\
+\textbf{Total realizado del TFG (GEP y ejecución)} & \textbf{413} \\
+\bottomrule
+\end{tabularx}
+\caption{Horas realizadas y pendientes}\label{tab:horas}
+\end{table}
+
+Las horas realizadas se corresponden con la dedicación prevista de 37,5 horas semanales: las 304 horas de trabajo base de las nueve primeras semanas y 19 horas de la reserva de contingencia, que han absorbido la ampliación del diseño. Por tanto, se ha cumplido la dedicación que correspondía a este punto del proyecto. Quedan 101 horas de trabajo base, que coinciden con las tres semanas restantes de la planificación (3 $\times$ 33,75 h), y 26 horas de contingencia. Si no son necesarias para resolver imprevistos, estas horas se dedicarán a mejorar el programa, en especial las vistas para los monitores, y la memoria.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.38\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\raggedright\arraybackslash}X>{\hsize=1.52\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Hito} & \textbf{Resultado previsto} & \textbf{Estado} \\
+\midrule
+H1 · 08/11 & Requisitos y procesos validados & Alcanzado, validado con la directora en lugar de con un centro. \\
+H2 · 22/11 & CRM seleccionado y justificado & Alcanzado el 30/11, tras ampliar el proceso de selección. \\
+H3 · 13/12 & Modelo, permisos y configuración base & Alcanzado el 12/12, con los once módulos ya implementados. \\
+H4 · 02/01 & Módulos de asistencia, custodia e incidencias & Adelantado: la lógica está implementada; faltan mejoras de interfaz. \\
+H5 · 05/01 & Pruebas y validación funcional & En curso: P01--P08 superadas; P09 y validación con usuarios pendientes. \\
+H6 · 10/01 & Memoria cerrada y entrega preparada & Sin cambios. \\
+\bottomrule
+\end{tabularx}
+\caption{Estado de los hitos de control}\label{tab:hitos}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Cambios respecto a la planificación inicial}\label{sec:plan-cambios}
+
+\needspace{4\baselineskip}
+\subsection*{Validación sin centro colaborador}
+
+La planificación preveía validar el proceso de referencia y los requisitos con un centro colaborador. La opción natural era el colegio en el que trabaja el estudiante, pero se descartó porque habría obligado a tratar datos muy sensibles de menores y de sus familias en un proyecto que se publica en un repositorio abierto (apartado~\ref{sec:ini-decisiones}). Esta decisión activó el riesgo R3 (disponibilidad limitada de usuarios) y se aplicó el plan alternativo previsto: los requisitos se han validado con la directora del TFG en las reuniones semanales y se han fundamentado en las guías de la AEPD~\cite{ref02,ref04} y en pautas de seguridad para programas con menores~\cite{ref31}. Este cambio no altera los objetivos, pero obliga a declarar que el escenario de referencia es un supuesto razonable y que la evaluación de usabilidad tendrá carácter exploratorio.
+
+\needspace{4\baselineskip}
+\subsection*{Ampliación del proceso de selección y del diseño}
+
+En la revisión del diseño, la directora pidió describir el proceso de selección antes de mencionar la plataforma elegida, explicar con más detalle el establecimiento de los criterios y los candidatos del mercado, y perfeccionar el diseño por ser la parte central del trabajo. En consecuencia, la lista de candidatos se amplió de tres a nueve CRM, el coste y la licencia pasaron a ser un criterio eliminatorio, se añadió un análisis de sensibilidad de los pesos y el diseño de la base de datos se desarrolló en sus tres niveles, con ocho restricciones de diseño adicionales y un diccionario de datos completo. Estos cambios aumentaron el esfuerzo de T4--T6 y desplazaron el hito H2 una semana, del 22 al 30 de noviembre, pero refuerzan la calidad del resultado y no afectaron a la ruta crítica, ya que la preparación del entorno (T7) avanzó en paralelo.
+
+\needspace{4\baselineskip}
+\subsection*{Aplazamiento de las pruebas de concepto de las alternativas}
+
+El plan preveía una prueba de concepto equivalente para cada CRM candidato antes de la selección. Con la ampliación de la lista de candidatos, repetir la prueba en todos ellos no era viable dentro del calendario. Se decidió, de acuerdo con la directora, seleccionar la plataforma a partir de la documentación oficial, con una escala de puntuación explícita y un análisis de sensibilidad, y condicionar la decisión a las pruebas de concepto. La implementación ya ha confirmado en SuiteCRM las capacidades decisivas (módulos propios, logic hooks, auditoría de campos y permisos por grupo), y la prueba de concepto del candidato siguiente se ha trasladado al último sprint.
+
+\needspace{4\baselineskip}
+\subsection*{Adelanto de la implementación}
+
+La implementación ha avanzado más rápido de lo previsto gracias a dos decisiones técnicas: generar el paquete de SuiteCRM a partir de una definición del modelo y automatizar el despliegue y las pruebas. Ambas redujeron el esfuerzo repetitivo de los once módulos y permitieron alcanzar el hito H3 con la lógica de H4 ya implementada. El escalado de entregas e incidencias se implementó con logic hooks en lugar de con workflows, lo que coincide con el plan alternativo del riesgo R2 (sustituir un automatismo por una solución más controlable): la regla queda en el código versionado y se verifica con pruebas automáticas.
+
+\needspace{4\baselineskip}
+\subsection*{Cambios en la documentación}
+
+La memoria se trasladó de un documento de texto en línea a \LaTeX{} para mantener la numeración de tablas, figuras y referencias y la bibliografía coherentes a medida que crecía el documento. El informe de sostenibilidad pasó a ser un capítulo propio. Este trabajo se ha absorbido dentro de la tarea de documentación continua (T14).
+
+\needspace{6\baselineskip}
+\section{Efecto sobre los objetivos y el desarrollo}\label{sec:plan-efecto}
+
+Los objetivos del proyecto se mantienen sin cambios. Los tres procesos de seguridad infantil (asistencia, custodia e incidencias) están implementados y verificados, como exigía el criterio de escalado de GEP, que solo admitía posponer mejoras no esenciales. Los cambios afectan a la forma de validar el resultado: la validación con usuarios será exploratoria y la confirmación de la selección se apoya en la implementación de SuiteCRM y en la prueba de concepto del candidato siguiente, en lugar de en pruebas equivalentes con todos los candidatos.
+
+\needspace{6\baselineskip}
+\section{Efecto sobre los costes}\label{sec:plan-costes}
+
+El presupuesto global de 12.501,58~€ no se modifica. Los cambios redistribuyen horas entre tareas, pero no añaden recursos: no ha sido necesario comprar equipos ni licencias, ya que todas las herramientas son libres y el prototipo se ejecuta en el ordenador existente. El esfuerzo adicional de análisis y diseño (perfil de análisis funcional, 21,45~€/h) se compensa con el menor esfuerzo de desarrollo (perfil de desarrollo, 23,40~€/h) logrado gracias a la generación automática del paquete, y con la menor dedicación a sesiones presenciales con usuarios. La contingencia consumida, 19 de las 45 horas (el 42~\%, valorado en 417,62~€ a 21,98~€/h), corresponde a la ampliación del diseño y se mantiene por debajo del umbral del 50~\% que obliga a revisar la línea base. Los riesgos R1 y R4 no se han materializado, por lo que sus provisiones siguen disponibles.
+
+\needspace{6\baselineskip}
+\section{Planificación definitiva}\label{sec:plan-definitiva}
+
+La Tabla~\ref{tab:definitiva} recoge la planificación de las semanas restantes. Mantiene los hitos H5 y H6 y la fecha final del 10 de enero de 2027, y respeta la decisión de GEP de no situar validaciones con terceros en los días festivos de Navidad.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=1.75\hsize\raggedright\arraybackslash}X>{\hsize=0.70\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Semana} & \textbf{Trabajo} & \textbf{Tareas} \\
+\midrule
+9 · 14/12--20/12 & Comprobación de la interfaz; vistas simplificadas para monitores; informe de control de monitores sin grupo & T12, T14 \\
+10 · 21/12--27/12 & Prueba de importación CSV; indicadores agregados; prueba de rendimiento P09 con 10.000 alumnos sintéticos & T12 \\
+11 · 28/12--03/01 & Prueba de concepto del candidato siguiente; prueba de tareas exploratoria con usuarios; corrección de defectos & T5, T12, T13 \\
+12 · 04/01--10/01 & Resultados, conclusiones, resúmenes, manual de uso y guía técnica; revisión y preparación de la defensa & T15, T16 \\
+\bottomrule
+\end{tabularx}
+\caption{Planificación definitiva de las semanas restantes}\label{tab:definitiva}
+\end{table}
+
+La Figura~\ref{fig:gantt} representa la planificación definitiva como un diagrama de Gantt. Para cada tarea muestra los periodos ya realizados y los planificados para las semanas restantes, la fecha de este informe y el estado de los hitos de control.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/gantt_definitivo.png}
+\caption[Diagrama de Gantt de la planificación definitiva]{Diagrama de Gantt de la planificación definitiva. Las barras oscuras indican el trabajo realizado y las claras, el planificado para las semanas restantes; la línea discontinua marca la fecha del informe}\label{fig:gantt}
+\end{figure}
+
+Con el avance alcanzado y la reserva disponible, el proyecto se encuentra en un buen punto de la planificación: la parte de mayor riesgo técnico está terminada y verificada, y el trabajo restante es de validación, mejora de la interfaz y documentación.

@@ -1,0 +1,72 @@
+\chapter{Análisis de alternativas}\label{sec:alt}
+
+Este capítulo describe las alternativas analizadas para resolver el problema, en dos niveles: la estrategia de solución y la plataforma concreta. Para cada nivel se expone el criterio con el que se compararon las opciones y se justifica la opción adoptada.
+
+\needspace{6\baselineskip}
+\section{Alternativas existentes en el mercado}\label{sec:alt-mercado}
+
+El estado del arte (apartado~\ref{sec:ctx-estado}) identifica cuatro tipos de soluciones: las plataformas de gestión escolar, como Clickedu o Alexia; las soluciones específicas de recogida, como BatOnRoute o Qualla; los CRM propietarios, y los CRM de código abierto. Ninguna cubre por completo el problema. Las plataformas escolares se centran en la gestión académica y no modelan la custodia; las soluciones de recogida no integran el seguimiento de incidencias, y todas las opciones propietarias alojan los datos de los menores fuera del control del centro y requieren una licencia de pago. Los CRM, por su parte, ofrecen un modelo configurable, pero ninguno incluye de partida el dominio escolar.
+
+\needspace{6\baselineskip}
+\section{Estrategias de solución}\label{sec:alt-estrategias}
+
+En la fase GEP se compararon tres estrategias para resolver el problema:
+
+\begin{itemize}
+  \item \textbf{Mantener herramientas ofimáticas} con formularios y plantillas. Tiene un coste inicial bajo, pero conserva la fragmentación de la información y obliga a construir manualmente los permisos, el historial y las alertas.
+  \item \textbf{Desarrollar una aplicación a medida.} Ofrece un control funcional completo, pero consumiría gran parte del TFG en autenticación, administración e interfaces básicas, y dejaría al centro con un software sin comunidad que lo mantenga.
+  \item \textbf{Adaptar una plataforma existente} con gestión de contactos, roles, auditoría y capacidad de extensión. Permite dedicar el esfuerzo de ingeniería al modelo de custodia e incidencias, que es lo que diferencia el problema, y reutilizar capacidades maduras.
+\end{itemize}
+
+Se adoptó la tercera estrategia por ser la más proporcionada al objetivo y a los recursos del proyecto. Adquirir una de las soluciones comerciales del estado del arte se descartó porque ninguna cubre los tres procesos y porque su coste y el alojamiento de los datos en la nube del proveedor no son adecuados para un centro de primaria sin presupuesto.
+
+\needspace{6\baselineskip}
+\section{Selección de la plataforma}\label{sec:alt-seleccion}
+
+La selección de la plataforma siguió un proceso en cinco fases (Figura~\ref{fig:seleccion}). En primer lugar se fijaron, antes de buscar candidatos, un criterio eliminatorio y seis criterios ponderados derivados de los requisitos, de las restricciones del contexto y de los riesgos, para evitar que los criterios se ajustaran a un producto concreto. El criterio eliminatorio exige que el producto sea gratuito y de código abierto según la definición de la Open Source Initiative~\cite{ref49}, por cuatro motivos: el coste de una suscripción no es sostenible para un centro de primaria, el centro debe controlar dónde residen los datos de los menores, el objetivo del TFG exige estudiar y adaptar el código y un producto libre reduce la dependencia del proveedor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/seleccion_crm.png}
+\caption[Proceso de selección de la plataforma CRM]{Proceso de selección de la plataforma CRM en cinco fases, con los productos descartados por el criterio eliminatorio}\label{fig:seleccion}
+\end{figure}
+
+La lista larga reunió nueve CRM: cuatro propietarios (HubSpot CRM, Microsoft Dynamics~365, Salesforce Education Cloud y Zoho CRM) y cinco de código abierto (CiviCRM, EspoCRM, Odoo Community, SuiteCRM~8 y Vtiger). El criterio eliminatorio descartó los cuatro propietarios y Vtiger, cuya licencia no figura entre las aprobadas por la Open Source Initiative~\cite{ref43}. Los cuatro candidatos restantes se puntuaron de 1 a 5 en cada criterio con una escala que describe el significado de cada puntuación (Tabla~\ref{tab:matriz}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=1.55\hsize\raggedright\arraybackslash}X>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Criterio} & \textbf{Peso} & \textbf{CiviCRM} & \textbf{EspoCRM} & \textbf{Odoo Community} & \textbf{SuiteCRM 8} \\
+\midrule
+Adecuación funcional & 25 \% & 3 & 3 & 3 & 3 \\
+Privacidad y seguridad & 20 \% & 3 & 4 & 4 & 4 \\
+Extensibilidad & 20 \% & 4 & 4 & 4 & 5 \\
+Control de despliegue y datos & 15 \% & 5 & 5 & 4 & 5 \\
+Usabilidad y aprendizaje & 10 \% & 2 & 4 & 4 & 3 \\
+Comunidad y documentación & 10 \% & 4 & 3 & 4 & 4 \\
+\midrule
+\textbf{Resultado ponderado} & 100 \% & 3,50 & 3,80 & 3,75 & \textbf{4,00} \\
+\bottomrule
+\end{tabularx}
+\caption{Matriz ponderada de la lista corta}\label{tab:matriz}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Justificación de la opción adoptada}\label{sec:alt-justificacion}
+
+SuiteCRM~8 obtiene la puntuación más alta. Los cuatro candidatos empatan en adecuación funcional, puesto que ninguno resuelve de partida el dominio escolar, y la diferencia se debe a la extensibilidad y al control del despliegue: SuiteCRM es el único que permite crear las entidades, las relaciones, las validaciones y los flujos de trabajo sin coste adicional y sin modificar el núcleo, porque no tiene una edición comercial con funciones reservadas. Los informes y flujos avanzados de EspoCRM y la herramienta de personalización de Odoo, en cambio, pertenecen a ediciones de pago.
+
+La decisión se ha comprobado de tres formas. En primer lugar, el resultado se mantiene en un análisis de sensibilidad de los pesos: con todos los criterios al mismo peso, SuiteCRM obtiene 4,00 frente a 3,83, y duplicando el peso de la usabilidad, su criterio más desfavorable, sigue en primera posición. En segundo lugar, la implementación ha confirmado en la práctica las capacidades en las que se basaba la puntuación: módulos propios, logic hooks, auditoría de campos y permisos por grupo. En tercer lugar, la decisión queda abierta a revisión, ya que la prueba de concepto del candidato siguiente, EspoCRM, está prevista en el último sprint y, si contradijera alguna puntuación, se recalcularía la matriz.
+
+\needspace{6\baselineskip}
+\section{Diferenciación de la solución adoptada}\label{sec:alt-diferenciacion}
+
+Tal como se expone en el apartado~\ref{sec:ctx-aportacion}, la solución adoptada se diferencia de las existentes porque integra asistencia, custodia e incidencias en un mismo modelo; expresa sus reglas formalmente y las verifica con pruebas automáticas; mantiene los datos bajo el control del centro sin coste de licencia; restringe el acceso de cada monitor a sus grupos, y puede reproducirse a partir del repositorio.
+
+\needspace{6\baselineskip}
+\section{Valoración}\label{sec:alt-valoracion}
+
+\textbf{¿Se analizan diferentes alternativas para resolver el problema?} Sí, en dos niveles. En el nivel de la estrategia se compararon tres opciones (herramientas ofimáticas, desarrollo a medida y adaptación de una plataforma), además de las soluciones comerciales del estado del arte. En el nivel de la plataforma se analizaron nueve CRM del mercado, propietarios y de código abierto, con un procedimiento explícito: criterios definidos antes de buscar candidatos, un criterio eliminatorio justificado, una escala de puntuación descrita y un análisis de sensibilidad.
+
+\textbf{¿Se justifica la opción adoptada?} Sí. La adaptación de una plataforma se justifica porque concentra el esfuerzo en el modelo de custodia e incidencias y reutiliza capacidades maduras. SuiteCRM~8 se justifica por obtener la puntuación más alta, por mantener ese resultado al variar los pesos y por ser el único candidato que ofrece todas las capacidades necesarias en su versión gratuita. La implementación de los once módulos, con sus reglas y sus permisos, ha confirmado que la plataforma cubre las necesidades del proyecto.

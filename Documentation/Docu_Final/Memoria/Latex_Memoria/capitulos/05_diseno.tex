@@ -3,25 +3,25 @@
 
 \chapter{Diseño}\label{sec:dis}
 
-Este capítulo cierra la elección de la plataforma y diseña la base de datos que la sostiene. Primero se describe el proceso de selección del CRM: cómo se fijaron los criterios, qué productos del mercado se consideraron, cuáles se descartaron y cómo se puntuaron los restantes. Con el resultado de ese proceso se justifica por qué la plataforma elegida encaja con un centro de primaria. Después se presenta el diseño de la base de datos en sus tres niveles: conceptual, lógico y físico. Cada nivel parte del anterior y de la especificación del capítulo~\ref{sec:4}, de modo que las restricciones OCL del apartado~\ref{sec:4-2-2} quedan asignadas a un mecanismo concreto en el diseño físico.
+Este capítulo \cambio{concluye} la elección de la plataforma y \cambio{presenta el diseño de} la base de datos \cambio{sobre la} que \cambio{se sustenta. En primer lugar,} se describe el proceso de selección del CRM: \cambio{el establecimiento de} los criterios, \cambio{los} productos del mercado \cambio{considerados, los descartados} y \cambio{la puntuación obtenida por} los restantes. \cambio{A partir del} resultado de \cambio{dicho} proceso se justifica \cambio{la adecuación de} la plataforma elegida \cambio{a} un centro de \cambio{educación} primaria. \cambio{A continuación,} se presenta el diseño de la base de datos en sus tres niveles: conceptual, lógico y físico. Cada nivel \cambio{se deriva} del anterior y de la especificación del capítulo~\ref{sec:4}, de modo que las restricciones OCL del apartado~\ref{sec:4-2-2} quedan asignadas a un mecanismo concreto en el diseño físico.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Selección de la plataforma CRM}\label{sec:dis-seleccion}
 
-Elegir la plataforma es la decisión de la que depende el resto del proyecto. Todo lo que se diseña a continuación (el modelo de datos, los permisos, las reglas de integridad y los avisos) se construye sobre las capacidades del CRM elegido, y cambiar de plataforma una vez empezada la implementación obligaría a rehacer casi todo el trabajo. Por eso la selección sigue un procedimiento explícito y repetible, en el que cada paso deja constancia de qué se decidió y con qué información.
+\cambio{La elección de} la plataforma \cambio{constituye} la decisión de la que depende el resto del proyecto. \cambio{Todos los elementos} que se \cambio{diseñan} a continuación (el modelo de datos, los permisos, las reglas de integridad y los avisos) se \cambio{construyen} sobre las capacidades del CRM elegido, y \cambio{un cambio} de plataforma una vez \cambio{iniciada} la implementación obligaría a rehacer \cambio{la práctica totalidad del} trabajo. Por \cambio{este motivo,} la selección \cambio{se rige por} un procedimiento explícito y \cambio{reproducible,} en el que cada paso deja constancia de \cambio{la decisión adoptada y de la información en la que} se \cambio{fundamenta.}
 
 \needspace{6\baselineskip}
 \subsection{Planteamiento del proceso}\label{sec:dis-proceso}
 
-El apartado~\ref{sec:1-2-6} hizo una comparación preliminar de tres plataformas para poder planificar el trabajo. Aquella comparación tenía dos limitaciones: solo consideraba tres productos y trataba el coste y la licencia como un criterio más, con un peso del 10~\%, de modo que un producto caro podía compensar ese criterio con buenas notas en los demás. Para tomar la decisión definitiva se ha seguido un proceso más amplio, en cinco fases (Figura~\ref{fig:seleccion}):
+\cambio{En el} apartado~\ref{sec:1-2-6} \cambio{se realizó} una comparación preliminar de tres plataformas \cambio{con el fin de} planificar el trabajo. \cambio{Dicha} comparación \cambio{presentaba} dos limitaciones: \cambio{únicamente} consideraba tres productos y trataba el coste y la licencia como un criterio más, con un peso del 10~\%, de \cambio{manera} que un producto \cambio{de coste elevado} podía compensar ese criterio con \cambio{puntuaciones altas} en los demás. Para \cambio{adoptar} la decisión definitiva se ha seguido un proceso más amplio, \cambio{estructurado} en cinco fases (Figura~\ref{fig:seleccion}):
 
 \begin{enumerate}
-  \item \textbf{Establecimiento de criterios.} A partir de los requisitos, las restricciones y los riesgos del proyecto se define un criterio eliminatorio y seis criterios ponderados, con su peso y una escala de puntuación para cada uno. Todo ello se fija antes de buscar candidatos, para que los criterios no se ajusten a un producto concreto.
-  \item \textbf{Lista larga.} Se reúnen nueve CRM del mercado, de código abierto y propietarios, incluidos los tres de la comparación preliminar.
+  \item \textbf{Establecimiento de criterios.} A partir de los requisitos, las restricciones y los riesgos del proyecto se \cambio{definen} un criterio eliminatorio y seis criterios ponderados, \cambio{cada uno} con su peso y \cambio{su} escala de \cambio{puntuación.} Todo ello se \cambio{establece} antes de \cambio{identificar a los} candidatos, \cambio{con el fin de evitar} que los criterios se ajusten a un producto concreto.
+  \item \textbf{Lista larga.} Se \cambio{recopilan} nueve CRM del mercado, \cambio{tanto} de código abierto \cambio{como} propietarios, \cambio{entre los que se incluyen} los tres de la comparación preliminar.
   \item \textbf{Filtro eliminatorio.} Se descartan los productos que no son gratuitos y de código abierto.
-  \item \textbf{Evaluación de la lista corta.} Los candidatos que superan el filtro se puntúan con los criterios ponderados. La robustez del resultado se comprueba con un análisis de sensibilidad sobre los pesos.
-  \item \textbf{Selección.} Se elige el candidato con mayor puntuación, condicionado a que las pruebas de concepto del apartado~\ref{sec:1-2-5} confirmen las capacidades documentadas.
+  \item \textbf{Evaluación de la lista corta.} Los candidatos que superan el filtro se puntúan \cambio{conforme a} los criterios \cambio{ponderados, y la} robustez del resultado se \cambio{verifica mediante} un análisis de sensibilidad sobre los pesos.
+  \item \textbf{Selección.} Se elige el candidato con mayor puntuación, \cambio{con la condición de} que las pruebas de concepto del apartado~\ref{sec:1-2-5} confirmen las capacidades documentadas.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -33,32 +33,32 @@ El apartado~\ref{sec:1-2-6} hizo una comparación preliminar de tres plataformas
 \needspace{6\baselineskip}
 \subsection{Establecimiento de criterios}\label{sec:dis-criterios}
 
-Los criterios salen de tres fuentes que ya están documentadas en la memoria:
+Los criterios \cambio{proceden} de tres fuentes documentadas \cambio{previamente} en la memoria:
 
 \begin{itemize}
-  \item \textbf{Los requisitos.} Los requisitos funcionales RF01--RF09 (Tabla~\ref{tab:4}) describen lo que la plataforma tiene que permitir representar y hacer, y las fichas de los requisitos no funcionales RNF01--RNF06 (apartado~\ref{sec:1-3-4}) fijan las condiciones de seguridad, privacidad, rendimiento, recuperación, mantenibilidad y usabilidad.
-  \item \textbf{Las restricciones del contexto.} El usuario final es un centro de primaria, o la asociación de familias que gestiona las extraescolares, sin presupuesto para licencias ni personal técnico propio (apartado~\ref{sec:3-1-1}). Además, los datos son de menores, lo que somete el tratamiento al RGPD y a las recomendaciones de la AEPD~\cite{ref02,ref03,ref04}.
-  \item \textbf{Los riesgos.} Uno de los riesgos identificados en la planificación (apartado~\ref{sec:2-4}) es una complejidad no prevista al extender la plataforma (R2). Una plataforma fácil de extender y bien documentada reduce ese riesgo.
+  \item \textbf{Los requisitos.} Los requisitos funcionales RF01--RF09 (Tabla~\ref{tab:4}) describen \cambio{aquello} que la plataforma \cambio{debe} permitir representar y \cambio{ejecutar, mientras que} las fichas de los requisitos no funcionales RNF01--RNF06 (apartado~\ref{sec:1-3-4}) \cambio{establecen} las condiciones de seguridad, privacidad, rendimiento, recuperación, mantenibilidad y usabilidad.
+  \item \textbf{Las restricciones del contexto.} El usuario final es un centro de \cambio{educación} primaria, o la asociación de familias que gestiona las \cambio{actividades} extraescolares, \cambio{que carece de} presupuesto para licencias \cambio{y de} personal técnico propio (apartado~\ref{sec:3-1-1}). Además, los datos \cambio{corresponden a} menores, \cambio{por} lo que \cambio{su} tratamiento \cambio{está sujeto} al RGPD y a las recomendaciones de la AEPD~\cite{ref02,ref03,ref04}.
+  \item \textbf{Los riesgos.} Uno de los riesgos identificados en la planificación (apartado~\ref{sec:2-4}) es \cambio{la aparición de} una complejidad no prevista al extender la plataforma (R2). Una plataforma \cambio{fácilmente extensible} y bien documentada reduce \cambio{dicho} riesgo.
 \end{itemize}
 
-Con esas fuentes se ha seguido un procedimiento en cuatro pasos. Primero se listaron las necesidades que una plataforma tiene que cubrir. Después se agruparon en criterios que se pudieran evaluar con la documentación de cada producto. A continuación se separó la necesidad que no admite compensación, que pasa a ser el criterio eliminatorio, de las que sí la admiten, que forman la matriz ponderada. Por último se asignó un peso a cada criterio ponderado según su efecto sobre los objetivos del proyecto y se escribió qué significa cada puntuación.
+\cambio{A partir de estas} fuentes se ha \cambio{aplicado} un procedimiento en cuatro pasos. \cambio{En primer lugar,} se \cambio{enumeraron} las necesidades que \cambio{la} plataforma \cambio{debe} cubrir. \cambio{Seguidamente, dichas necesidades} se agruparon en criterios \cambio{susceptibles de evaluarse a partir de} la documentación de cada producto. A \cambio{continuación,} se \cambio{distinguió} la necesidad que no admite compensación, que \cambio{constituye} el criterio eliminatorio, de \cambio{aquellas} que sí la admiten, que \cambio{conforman} la matriz ponderada. Por \cambio{último,} se asignó a cada criterio ponderado \cambio{un peso acorde con} su \cambio{incidencia en} los objetivos del proyecto y se \cambio{definió el significado de} cada puntuación.
 
 \needspace{6\baselineskip}
 \subsubsection*{Criterio eliminatorio: gratuito y de código abierto}
 
-Un producto cumple el criterio cuando se dan tres condiciones a la vez: su licencia es libre según la definición de la Open Source Initiative~\cite{ref49}, su uso no exige pagar licencias por usuario y se puede instalar en una infraestructura que controle el centro o su proveedor. Es eliminatorio, y no un criterio ponderado más, porque un producto que no lo cumple no se puede usar en este proyecto aunque destaque en todo lo demás. Hay cuatro motivos:
+Un producto \cambio{satisface este} criterio cuando \cambio{concurren simultáneamente} tres \cambio{condiciones:} su licencia es libre \cambio{conforme a} la definición de la Open Source Initiative~\cite{ref49}, su uso no \cambio{requiere el pago de} licencias por usuario y puede \cambio{instalarse} en una infraestructura \cambio{controlada por} el centro o \cambio{por} su proveedor. \cambio{Se trata de un criterio} eliminatorio, y no \cambio{de} un criterio ponderado \cambio{adicional,} porque un producto que no lo cumple no puede \cambio{emplearse} en este proyecto \cambio{con independencia de su rendimiento} en \cambio{los demás aspectos. Esta decisión obedece a} cuatro motivos:
 
 \begin{itemize}
-  \item \textbf{Coste.} Una suscripción por usuario se paga cada año y crece con el número de monitores. El presupuesto del apartado~\ref{sec:3-1-1} parte de usar software sin coste de licencia, y un centro de primaria no podría mantener ese gasto cuando termine el proyecto.
-  \item \textbf{Control de los datos.} El sistema guarda datos de menores (RNF02). Con un producto autoalojado, el centro decide dónde residen los datos, quién los administra y cómo se hacen y se conservan las copias, tal como piden el RGPD y la AEPD~\cite{ref02,ref03,ref04}.
-  \item \textbf{Objetivo del TFG.} El trabajo consiste en estudiar y adaptar un CRM. Con el código disponible se puede comprobar cómo se aplican los permisos o la auditoría, en lugar de depender de lo que diga la documentación comercial.
-  \item \textbf{Dependencia del proveedor.} Un producto libre se puede seguir usando y manteniendo aunque el fabricante cambie sus condiciones o abandone el producto, y la información se puede exportar sin restricciones (RNF05).
+  \item \textbf{Coste.} Una suscripción por usuario \cambio{supone un pago anual que aumenta} con el número de monitores. El presupuesto del apartado~\ref{sec:3-1-1} parte \cambio{del uso} de software sin coste de licencia, y un centro de \cambio{educación} primaria no podría \cambio{asumir} ese gasto \cambio{una vez finalizado} el proyecto.
+  \item \textbf{Control de los datos.} El sistema \cambio{almacena} datos de menores (RNF02). Con un producto autoalojado, el centro \cambio{determina} dónde residen los datos, quién los administra y cómo se \cambio{realizan} y conservan las \cambio{copias de seguridad,} tal como \cambio{exigen} el RGPD y la AEPD~\cite{ref02,ref03,ref04}.
+  \item \textbf{Objetivo del TFG.} El trabajo consiste en estudiar y adaptar un CRM. \cambio{La disponibilidad del} código \cambio{fuente permite verificar} cómo se aplican los permisos o la auditoría, \cambio{sin} depender de lo que \cambio{afirme} la documentación comercial.
+  \item \textbf{Dependencia del proveedor.} Un producto libre puede seguir \cambio{utilizándose} y \cambio{manteniéndose} aunque el fabricante \cambio{modifique} sus condiciones o abandone \cambio{su desarrollo,} y la información puede \cambio{exportarse} sin restricciones (RNF05).
 \end{itemize}
 
 \needspace{6\baselineskip}
 \subsubsection*{Criterios ponderados y pesos}
 
-La Tabla~\ref{tab:dis-criterios} recoge los seis criterios ponderados, el requisito o la restricción de la que procede cada uno y su peso.
+La Tabla~\ref{tab:dis-criterios} recoge los seis criterios ponderados, \cambio{junto con} el requisito o la restricción \cambio{del} que procede cada uno y su peso.
 
 \begin{table}[H]
 \centering\small
@@ -77,21 +77,21 @@ Comunidad y documentación & 10 \% & RNF05, riesgos & Documentación oficial, ac
 \caption{Criterios ponderados, origen y pesos}\label{tab:dis-criterios}
 \end{table}
 
-Los pesos reflejan cuánto afecta cada criterio a los objetivos del proyecto:
+Los pesos reflejan \cambio{la incidencia de} cada criterio \cambio{en} los objetivos del proyecto:
 
 \begin{itemize}
-  \item La \textbf{adecuación funcional} pesa más (25~\%) porque mide si la plataforma permite representar el proceso de asistencia, custodia e incidencias, que es el objeto del TFG.
-  \item La \textbf{privacidad y seguridad} y la \textbf{extensibilidad} pesan un 20~\% cada una. La primera, porque un fallo de permisos o de trazabilidad con datos de menores tiene consecuencias legales y de seguridad para los alumnos. La segunda, porque ningún CRM general trae alumnos, sesiones o entregas, así que la plataforma se tiene que poder ampliar con entidades y reglas propias.
-  \item El \textbf{control del despliegue} (15~\%) completa la protección de los datos con las copias y la exportación. Pesa algo menos porque el criterio eliminatorio ya garantiza que todos los candidatos se pueden instalar en un servidor propio.
-  \item La \textbf{usabilidad} y la \textbf{comunidad} pesan un 10~\% cada una. Importan para la implantación y el mantenimiento, pero sus carencias se pueden compensar con vistas simplificadas, formación o documentación propia.
+  \item La \textbf{adecuación funcional} \cambio{recibe el peso} más \cambio{alto (25~\%), ya que} mide si la plataforma permite representar el proceso de asistencia, custodia e incidencias, que \cambio{constituye} el objeto del TFG.
+  \item La \textbf{privacidad y seguridad} y la \textbf{extensibilidad} \cambio{reciben} un 20~\% cada una. La primera, porque un fallo \cambio{en los} permisos o \cambio{en la trazabilidad} de datos de menores tiene consecuencias legales y de seguridad para los alumnos. La segunda, porque ningún CRM \cambio{de propósito} general \cambio{incorpora} alumnos, sesiones o entregas, \cambio{de modo} que la plataforma \cambio{debe} poder \cambio{ampliarse} con entidades y reglas propias.
+  \item El \textbf{control del despliegue} (15~\%) \cambio{complementa} la protección de los datos \cambio{mediante} las copias \cambio{de seguridad} y la exportación. \cambio{Su peso es} algo \cambio{menor} porque el criterio eliminatorio ya garantiza que todos los candidatos pueden \cambio{instalarse} en un servidor propio.
+  \item La \textbf{usabilidad} y la \textbf{comunidad} \cambio{reciben} un 10~\% cada una. \cambio{Ambas son relevantes} para la implantación y el mantenimiento, pero sus carencias pueden \cambio{compensarse mediante} vistas simplificadas, formación o documentación propia.
 \end{itemize}
 
-Respecto a la matriz preliminar (Tabla~\ref{tab:2}) hay dos cambios. El coste y la licencia salen de la matriz porque ahora actúan como criterio eliminatorio, y su lugar lo ocupa la comunidad y la documentación, que mide si habrá ayuda suficiente para mantener la solución cuando el proyecto termine.
+\cambio{Con respecto} a la matriz preliminar (Tabla~\ref{tab:2}) \cambio{se introducen} dos cambios. El coste y la licencia \cambio{se excluyen} de la \cambio{matriz, puesto que pasan a actuar} como criterio eliminatorio, y su lugar lo ocupa \cambio{el criterio de} comunidad y documentación, que mide si \cambio{existirá apoyo} suficiente para mantener la solución \cambio{una vez concluido} el \cambio{proyecto.}
 
 \needspace{6\baselineskip}
 \subsubsection*{Escala de puntuación}
 
-Cada criterio se puntúa de 1 a 5. Para que las notas no dependan de la impresión general sobre un producto, la Tabla~\ref{tab:dis-escala} describe qué significa un 1, un 3 y un 5 en cada criterio. Las notas 2 y 4 se usan cuando el candidato queda entre dos descripciones. La puntuación total es la suma de cada nota multiplicada por su peso, de modo que el máximo posible es 5.
+Cada criterio se puntúa \cambio{en una escala} de 1 a 5. \cambio{Con el fin de} que las \cambio{puntuaciones} no dependan de \cambio{una} impresión general sobre \cambio{el} producto, la Tabla~\ref{tab:dis-escala} describe \cambio{el significado de las puntuaciones} 1, 3 y 5 en cada criterio. Las \cambio{puntuaciones} 2 y 4 se \cambio{asignan} cuando el candidato \cambio{se sitúa} entre dos descripciones. La puntuación total \cambio{se obtiene como} la suma de cada \cambio{puntuación} multiplicada por su peso, \cambio{por lo} que el \cambio{valor} máximo posible es 5.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -113,39 +113,39 @@ Comunidad y documentación & Sin documentación pública o proyecto sin activida
 \needspace{6\baselineskip}
 \subsection{Candidatos del mercado}\label{sec:dis-candidatos}
 
-La lista larga parte de las tres plataformas de la comparación preliminar (apartado~\ref{sec:1-2-4}) y se amplía con productos de tres tipos, para que la comparación cubra las alternativas que un centro podría encontrarse:
+La lista larga parte de las tres plataformas de la comparación preliminar (apartado~\ref{sec:1-2-4}) y se amplía con productos de tres tipos, \cambio{de modo} que la comparación \cambio{abarque} las alternativas \cambio{a las} que un centro podría \cambio{recurrir:}
 
 \begin{itemize}
   \item \textbf{CRM propietarios de referencia}, con presencia en grandes organizaciones y, en algún caso, con una oferta específica para educación.
   \item \textbf{CRM propietarios con plan gratuito}, que un centro sin presupuesto podría considerar como primera opción.
-  \item \textbf{CRM de código abierto autoalojables}, incluido uno pensado para otro sector (entidades sin ánimo de lucro) cuyo modelo de datos se parece en parte al de una escuela.
+  \item \textbf{CRM de código abierto autoalojables}, incluido uno \cambio{orientado a} otro sector \cambio{(las entidades} sin ánimo de lucro) cuyo modelo de datos \cambio{guarda cierta similitud con el} de \cambio{un centro escolar.}
 \end{itemize}
 
-Para entrar en la lista, un producto tenía que gestionar personas y relaciones entre ellas, ofrecer una interfaz web y tener documentación pública sobre su licencia, su modelo de precios y su forma de despliegue. Los datos de cada candidato se han tomado de su web o documentación oficial. A continuación se describen por orden alfabético dentro de cada grupo.
+Para \cambio{formar parte de} la lista, un producto \cambio{debía} gestionar personas y \cambio{las} relaciones entre ellas, ofrecer una interfaz web y \cambio{disponer de} documentación pública sobre su licencia, su modelo de precios y su \cambio{modalidad} de despliegue. Los datos de cada candidato \cambio{proceden} de su \cambio{sitio} web o \cambio{de su} documentación oficial. A \cambio{continuación, los candidatos} se describen por orden alfabético dentro de cada grupo.
 
 \needspace{6\baselineskip}
 \subsubsection*{CRM propietarios}
 
-\textbf{HubSpot CRM.} Es la base gratuita de la plataforma de HubSpot, orientada al marketing y las ventas. El plan gratuito incluye la gestión de contactos, empresas, negocios y tareas, y las funciones avanzadas se reparten en módulos de pago para marketing, ventas y atención al cliente~\cite{ref46}. Funciona solo como servicio en la nube del proveedor, y los límites del plan gratuito los fija el fabricante.
+\textbf{HubSpot CRM.} \cambio{Constituye} la base gratuita de la plataforma de HubSpot, orientada al marketing y \cambio{a} las ventas. El plan gratuito incluye la gestión de contactos, empresas, negocios y tareas, \cambio{mientras que} las funciones avanzadas se \cambio{distribuyen} en módulos de pago para marketing, ventas y atención al cliente~\cite{ref46}. \cambio{Se ofrece exclusivamente} como servicio en la nube del proveedor, y los límites del plan gratuito los \cambio{establece} el fabricante.
 
-\textbf{Microsoft Dynamics 365.} Es la familia de aplicaciones empresariales de Microsoft, que combina CRM (ventas, atención al cliente, marketing) con funciones de ERP~\cite{ref47}. Se personaliza con las herramientas de la Power Platform y se licencia por usuario mediante suscripción. Está pensada para empresas medianas y grandes con personal técnico propio.
+\textbf{Microsoft Dynamics 365.} Es la familia de aplicaciones empresariales de Microsoft, que combina \cambio{funciones de} CRM (ventas, atención al \cambio{cliente y} marketing) con funciones de ERP~\cite{ref47}. Se personaliza \cambio{mediante} las herramientas de la Power Platform y se licencia por usuario mediante suscripción. Está \cambio{orientada a} empresas medianas y grandes \cambio{que disponen de} personal técnico propio.
 
-\textbf{Salesforce Education Cloud.} Es la solución de Salesforce para centros educativos, construida sobre su plataforma CRM~\cite{ref11}. Incluye un modelo de datos educativo con estudiantes, tutores y relaciones entre ellos, así que es el candidato que más se acerca de entrada al dominio del proyecto. Funciona en la nube del proveedor con suscripción por usuario.
+\textbf{Salesforce Education Cloud.} Es la solución de Salesforce para centros educativos, construida sobre su plataforma CRM~\cite{ref11}. \cambio{Incorpora} un modelo de datos educativo con estudiantes, tutores y \cambio{las} relaciones entre ellos, \cambio{por lo} que \cambio{es, de partida,} el candidato más \cambio{próximo} al dominio del proyecto. \cambio{Se ofrece} en la nube del proveedor \cambio{mediante} suscripción por usuario.
 
-\textbf{Zoho CRM.} Forma parte del conjunto de aplicaciones de Zoho. Ofrece una edición gratuita limitada a tres usuarios; más usuarios o funciones como la automatización avanzada exigen una edición de pago~\cite{ref45}. Como HubSpot, solo existe como servicio en la nube del proveedor.
+\textbf{Zoho CRM.} Forma parte del conjunto de aplicaciones de Zoho. Ofrece una edición gratuita limitada a tres usuarios; \cambio{un número mayor de} usuarios o funciones como la automatización avanzada \cambio{requieren} una edición de pago~\cite{ref45}. \cambio{Al igual que} HubSpot, \cambio{se ofrece exclusivamente} como servicio en la nube del proveedor.
 
 \needspace{6\baselineskip}
 \subsubsection*{CRM de código abierto}
 
-\textbf{CiviCRM.} Es un CRM pensado para entidades sin ánimo de lucro: gestiona socios, donaciones, eventos con participantes y campañas~\cite{ref44}. Se distribuye con licencia AGPLv3 con una excepción para su integración, y la forma de instalación más habitual es dentro de un gestor de contenidos (Drupal, WordPress, Joomla o Backdrop). Sus eventos con participantes se parecen a las sesiones de una actividad.
+\textbf{CiviCRM.} Es un CRM \cambio{orientado a} entidades sin ánimo de \cambio{lucro que} gestiona socios, donaciones, eventos con participantes y campañas~\cite{ref44}. Se distribuye con licencia \cambio{AGPLv3,} con una excepción para su integración, y \cambio{su modalidad} de instalación más habitual es dentro de un gestor de contenidos (Drupal, WordPress, Joomla o Backdrop). Sus eventos con participantes \cambio{presentan similitudes con} las sesiones de una actividad.
 
-\textbf{EspoCRM.} Es un CRM ligero escrito en PHP, con licencia AGPLv3~\cite{ref42}. Permite definir entidades, campos y relaciones propias desde la administración y controla el acceso por roles. El núcleo es gratuito; algunas extensiones oficiales, como los informes y los flujos de trabajo avanzados, se venden aparte.
+\textbf{EspoCRM.} Es un CRM ligero \cambio{desarrollado} en \cambio{PHP y distribuido} con licencia AGPLv3~\cite{ref42}. Permite definir entidades, campos y relaciones propias desde \cambio{el panel de} administración y controla el acceso \cambio{mediante} roles. El núcleo es \cambio{gratuito, pero} algunas extensiones oficiales, como los informes y los flujos de trabajo avanzados, se \cambio{comercializan por separado.}
 
-\textbf{Odoo Community.} Odoo (antes OpenERP) es un conjunto de aplicaciones de gestión (CRM, contactos, eventos, contabilidad) escrito en Python. Tiene dos ediciones: Community, con licencia LGPLv3, y Enterprise, propietaria y de pago~\cite{ref10,ref48}. Parte de las aplicaciones y la herramienta de personalización visual solo existen en Enterprise.
+\textbf{Odoo Community.} Odoo \cambio{(anteriormente} OpenERP) es un conjunto de aplicaciones de gestión (CRM, contactos, \cambio{eventos y} contabilidad) \cambio{desarrollado} en Python. \cambio{Dispone de} dos ediciones: Community, con licencia LGPLv3, y Enterprise, propietaria y de pago~\cite{ref10,ref48}. Parte de las aplicaciones y la herramienta de personalización visual solo \cambio{están disponibles} en \cambio{la edición} Enterprise.
 
-\textbf{SuiteCRM 8.} Nació en 2013 como continuación de la edición libre de SugarCRM y se distribuye con licencia AGPLv3~\cite{ref05,ref06}. La versión 8 combina una interfaz nueva con el núcleo PHP anterior. Incluye herramientas para crear módulos y campos (Module Builder y Studio), roles y grupos de seguridad, y flujos de trabajo~\cite{ref07,ref08,ref09}.
+\textbf{SuiteCRM 8.} \cambio{Surgió} en 2013 como continuación de la edición libre de SugarCRM y se distribuye con licencia AGPLv3~\cite{ref05,ref06}. La versión 8 combina una interfaz \cambio{renovada} con el núcleo PHP \cambio{de las versiones anteriores.} Incluye herramientas para \cambio{la creación de} módulos y campos (Module Builder y Studio), roles y grupos de seguridad, \cambio{así como} flujos de trabajo~\cite{ref07,ref08,ref09}.
 
-\textbf{Vtiger CRM.} Surgió en 2004 a partir de SugarCRM y hoy tiene una edición abierta y una comercial en la nube. La edición abierta se distribuye con la Vtiger Public License, una licencia derivada de la Mozilla Public License~\cite{ref43}.
+\textbf{Vtiger CRM.} Surgió en 2004 a partir de SugarCRM y \cambio{en la actualidad cuenta con} una edición abierta y \cambio{otra} comercial en la nube. La edición abierta se distribuye con la Vtiger Public License, una licencia derivada de la Mozilla Public License~\cite{ref43}.
 
 La Tabla~\ref{tab:dis-candidatos} resume la licencia, el coste y el modelo de alojamiento de los nueve candidatos.
 
@@ -173,24 +173,24 @@ Vtiger CRM (edición abierta) & Vtiger Public License~\cite{ref43} & Ninguno & S
 \needspace{6\baselineskip}
 \subsection{Aplicación del criterio eliminatorio}\label{sec:dis-eliminatorio}
 
-El filtro deja fuera a los cuatro productos propietarios. Salesforce Education Cloud y Microsoft Dynamics~365 exigen una suscripción por usuario y alojan los datos en la nube del proveedor. Salesforce es el candidato con el modelo de datos más cercano a una escuela, y aun así no se puede usar: el centro tendría que pagar cada año y no decidiría dónde se guardan los datos de los alumnos. HubSpot CRM y Zoho CRM tienen planes gratuitos, pero su código no es abierto, los datos también están en la nube del proveedor y los límites del plan gratuito los puede cambiar el fabricante en cualquier momento~\cite{ref45,ref46}.
+El filtro \cambio{excluye} los cuatro productos propietarios. Salesforce Education Cloud y Microsoft Dynamics~365 \cambio{requieren} una suscripción por usuario y alojan los datos en la nube del proveedor. \cambio{Aunque} Salesforce es el candidato \cambio{cuyo} modelo de datos más \cambio{se aproxima al de un centro escolar,} no puede \cambio{utilizarse:} el centro \cambio{debería asumir un pago anual} y no \cambio{podría decidir} dónde se \cambio{almacenan} los datos de los alumnos. HubSpot CRM y Zoho CRM \cambio{disponen de} planes gratuitos, pero su código no es abierto, los datos \cambio{se alojan igualmente} en la nube del proveedor y \cambio{el fabricante puede modificar en cualquier momento} los límites del plan \cambio{gratuito~\cite{ref45,ref46}.}
 
-Vtiger CRM se distribuye como código abierto, pero su licencia no figura entre las aprobadas por la Open Source Initiative~\cite{ref43}, así que no cumple la primera condición del criterio. La lista corta queda formada por CiviCRM, EspoCRM, Odoo Community y SuiteCRM~8.
+Vtiger CRM se distribuye como código abierto, pero su licencia no figura entre las aprobadas por la Open Source Initiative~\cite{ref43}, \cambio{por lo} que no \cambio{satisface} la primera condición del criterio. \cambio{En consecuencia, la} lista corta queda \cambio{integrada} por CiviCRM, EspoCRM, Odoo Community y SuiteCRM~8.
 
 \needspace{6\baselineskip}
 \subsection{Evaluación de la lista corta}\label{sec:dis-evaluacion}
 
-Cada candidato se ha puntuado con la escala de la Tabla~\ref{tab:dis-escala} a partir de su documentación oficial. Se presentan por orden alfabético.
+Cada candidato se ha puntuado \cambio{conforme a} la escala de la Tabla~\ref{tab:dis-escala} a partir de su documentación oficial. \cambio{Los candidatos se} presentan por orden alfabético.
 
-\textbf{CiviCRM.} Sus eventos con participantes podrían representar en parte las sesiones, pero alumnos, autorizaciones y entregas se tienen que crear como datos propios (adecuación funcional, 3). Los permisos se reparten entre CiviCRM y el gestor de contenidos en el que se instala, lo que complica restringir un monitor a sus grupos (privacidad y seguridad, 3). Tiene API y un sistema de extensiones, aunque las reglas propias exigen programar (extensibilidad, 4), y se autoaloja sin coste~\cite{ref44} (control de despliegue, 5). Depender del gestor de contenidos aumenta el esfuerzo de instalación y de formación (usabilidad, 2). Tiene una comunidad activa en el sector no lucrativo (comunidad, 4).
+\textbf{CiviCRM.} Sus eventos con participantes podrían representar \cambio{parcialmente} las sesiones, pero \cambio{los} alumnos, \cambio{las} autorizaciones y \cambio{las} entregas \cambio{deben crearse} como datos propios (adecuación funcional, 3). Los permisos se \cambio{distribuyen} entre CiviCRM y el gestor de contenidos en el que se instala, lo que \cambio{dificulta} restringir \cambio{el acceso de} un monitor a sus grupos (privacidad y seguridad, 3). \cambio{Dispone de una} API y \cambio{de} un sistema de extensiones, \cambio{si bien} las reglas propias \cambio{requieren programación} (extensibilidad, 4), y \cambio{puede autoalojarse} sin coste~\cite{ref44} (control de despliegue, 5). \cambio{La dependencia} del gestor de contenidos \cambio{incrementa} el esfuerzo de instalación y de formación (usabilidad, 2). \cambio{Cuenta con} una comunidad activa en el sector no lucrativo (comunidad, 4).
 
-\textbf{EspoCRM.} Permite definir entidades y relaciones propias desde la administración (adecuación funcional, 3) y controla el acceso por rol con niveles de propiedad del registro (privacidad y seguridad, 4). Los informes y los flujos de trabajo avanzados se distribuyen como extensión de pago, y en un centro sin presupuesto eso deja fuera los avisos y escalados automáticos (extensibilidad, 4). Se autoaloja sin coste~\cite{ref42} (control de despliegue, 5). Su interfaz es ligera y fácil de aprender (usabilidad, 4). Su comunidad es más pequeña que la de los otros candidatos (comunidad, 3).
+\textbf{EspoCRM.} Permite definir entidades y relaciones propias desde \cambio{el panel de} administración (adecuación funcional, 3) y controla el acceso por rol con \cambio{distintos} niveles de propiedad del registro (privacidad y seguridad, 4). Los informes y los flujos de trabajo avanzados se distribuyen como extensión de pago, \cambio{lo que,} en un centro sin \cambio{presupuesto, excluye} los avisos y \cambio{los} escalados automáticos (extensibilidad, 4). \cambio{Puede autoalojarse} sin coste~\cite{ref42} (control de despliegue, 5). Su interfaz es ligera y de \cambio{aprendizaje sencillo} (usabilidad, 4). Su comunidad es más \cambio{reducida} que la de los \cambio{demás} candidatos (comunidad, 3).
 
-\textbf{Odoo Community.} Su módulo de asistencia está pensado para empleados, así que habría que adaptarlo para el alumnado (adecuación funcional, 3). Tiene un modelo de permisos con reglas de registro~\cite{ref10} (privacidad y seguridad, 4). Las extensiones se escriben como módulos en Python, lo que da mucho control pero obliga a programar incluso cambios sencillos, porque la herramienta de personalización visual pertenece a la edición Enterprise (extensibilidad, 4). La evaluación preliminar le daba un 5 en este criterio sin distinguir entre ediciones; al limitar la comparación a lo gratuito, la nota baja. Parte de las aplicaciones también es exclusiva de Enterprise~\cite{ref48} (control de despliegue, 4). Su interfaz es moderna (usabilidad, 4) y tiene una comunidad grande (comunidad, 4).
+\textbf{Odoo Community.} Su módulo de asistencia está \cambio{concebido} para empleados, \cambio{por lo} que \cambio{sería necesario} adaptarlo \cambio{al} alumnado (adecuación funcional, 3). \cambio{Dispone de} un modelo de permisos con reglas de registro~\cite{ref10} (privacidad y seguridad, 4). Las extensiones se \cambio{desarrollan} como módulos en Python, lo que \cambio{proporciona un elevado grado de} control pero obliga a programar incluso \cambio{los} cambios sencillos, \cambio{dado que} la herramienta de personalización visual pertenece a la edición Enterprise (extensibilidad, 4). La evaluación preliminar le \cambio{asignaba} un 5 en este criterio sin distinguir entre ediciones; al limitar la comparación a \cambio{las funciones gratuitas,} la \cambio{puntuación disminuye.} Parte de las aplicaciones es \cambio{igualmente} exclusiva de \cambio{la edición} Enterprise~\cite{ref48} (control de despliegue, 4). Su interfaz es moderna (usabilidad, 4) y \cambio{cuenta con} una comunidad \cambio{amplia} (comunidad, 4).
 
-\textbf{SuiteCRM 8.} No incluye objetos escolares, así que alumnos, sesiones o entregas se tienen que crear como módulos nuevos (adecuación funcional, 3). Los roles y los grupos de seguridad restringen el acceso por registro, y la auditoría de campos guarda el valor anterior, el nuevo, el autor y la fecha de cada cambio~\cite{ref08} (privacidad y seguridad, 4). Module Builder y Studio permiten crear módulos, campos y relaciones sin tocar el núcleo~\cite{ref07}, los logic hooks añaden validaciones al guardar~\cite{ref50} y los flujos de trabajo vienen incluidos~\cite{ref09}, todo sin coste (extensibilidad, 5). A diferencia de Odoo y EspoCRM, SuiteCRM no tiene una edición comercial con funciones adicionales: todo lo que necesita el proyecto (módulos propios, permisos por registro, auditoría de campos y flujos de trabajo) está en la versión libre~\cite{ref05,ref06}. Las extensiones de pago que se venden en su tienda son de terceros, y el proyecto no usa ninguna. Se instala en un servidor propio con MariaDB o MySQL~\cite{ref53} (control de despliegue, 5). La interfaz exige algo de formación para usuarios sin experiencia en CRM (usabilidad, 3), y la documentación oficial cubre la administración y el desarrollo de extensiones (comunidad, 4).
+\textbf{SuiteCRM 8.} No incluye objetos escolares, \cambio{por lo} que \cambio{los} alumnos, \cambio{las} sesiones \cambio{y las} entregas \cambio{deben crearse} como módulos nuevos (adecuación funcional, 3). Los roles y los grupos de seguridad restringen el acceso por registro, y la auditoría de campos \cambio{conserva} el valor anterior, el \cambio{valor} nuevo, el autor y la fecha de cada cambio~\cite{ref08} (privacidad y seguridad, 4). Module Builder y Studio permiten crear módulos, campos y relaciones sin \cambio{modificar} el núcleo~\cite{ref07}, los logic hooks \cambio{incorporan} validaciones \cambio{en el momento del guardado~\cite{ref50}} y los flujos de trabajo \cambio{se incluyen de serie~\cite{ref09},} todo \cambio{ello} sin coste (extensibilidad, 5). A diferencia de Odoo y EspoCRM, SuiteCRM no \cambio{dispone de} una edición comercial con funciones adicionales: todo lo que el proyecto \cambio{requiere} (módulos propios, permisos por registro, auditoría de campos y flujos de trabajo) \cambio{se encuentra} en la versión libre~\cite{ref05,ref06}. Las extensiones de pago que se \cambio{comercializan} en su tienda \cambio{pertenecen a} terceros, y el proyecto no \cambio{utiliza} ninguna. Se instala en un servidor propio con MariaDB o MySQL~\cite{ref53} (control de despliegue, 5). La interfaz \cambio{requiere cierta} formación para usuarios sin experiencia \cambio{previa} en CRM (usabilidad, 3), y la documentación oficial \cambio{abarca tanto} la administración \cambio{como} el desarrollo de extensiones (comunidad, 4).
 
-La Tabla~\ref{tab:dis-matriz} reúne las puntuaciones.
+La Tabla~\ref{tab:dis-matriz} \cambio{recoge el conjunto de} las puntuaciones.
 
 \begin{table}[H]
 \centering\small
@@ -215,16 +215,16 @@ Media sin ponderar & -- & 3,50 & 3,83 & 3,83 & 4,00 \\
 \needspace{6\baselineskip}
 \subsubsection*{Resultado y análisis de sensibilidad}
 
-SuiteCRM obtiene la mayor puntuación (4,00), seguido de EspoCRM (3,80), Odoo Community (3,75) y CiviCRM (3,50). Los cuatro empatan en adecuación funcional, porque ninguno trae el dominio escolar resuelto, así que la diferencia la marcan la extensibilidad y el control del despliegue. SuiteCRM es el único candidato que permite crear las entidades del proyecto, sus relaciones, sus validaciones y sus flujos de trabajo sin coste adicional y sin modificar el núcleo.
+SuiteCRM obtiene la puntuación \cambio{más alta} (4,00), seguido de EspoCRM (3,80), Odoo Community (3,75) y CiviCRM (3,50). Los cuatro \cambio{candidatos} empatan en adecuación funcional, \cambio{puesto que} ninguno \cambio{resuelve de partida} el dominio \cambio{escolar; por consiguiente,} la diferencia \cambio{se debe a} la extensibilidad y \cambio{al} control del despliegue. SuiteCRM es el único candidato que permite crear las entidades del proyecto, sus relaciones, sus validaciones y sus flujos de trabajo sin coste adicional y sin modificar el núcleo.
 
-Para comprobar que el resultado no depende de los pesos elegidos se han hecho dos pruebas de sensibilidad. Con todos los criterios al mismo peso (última fila de la Tabla~\ref{tab:dis-matriz}), SuiteCRM sigue primero, con 4,00 frente a 3,83 de EspoCRM y Odoo. Si se duplica el peso de la usabilidad, que es el criterio más desfavorable para SuiteCRM, y se reparte el exceso entre los demás de forma proporcional, la puntuación de SuiteCRM baja a 3,89 y la de EspoCRM sube a 3,82, así que el orden se mantiene. Comparando las notas criterio a criterio, EspoCRM solo pasaría delante si la usabilidad pesara más que la extensibilidad y la comunidad juntas, y Odoo, si pesara más que la extensibilidad y el control del despliegue juntos. Ninguno de los dos repartos tiene sentido en un proyecto que consiste en adaptar la plataforma.
+\cambio{Con el fin de verificar} que el resultado no depende de los pesos \cambio{elegidos,} se han \cambio{realizado} dos pruebas de sensibilidad. \cambio{Si se asigna el mismo peso a} todos los criterios (última fila de la Tabla~\ref{tab:dis-matriz}), SuiteCRM \cambio{mantiene la primera posición,} con 4,00 frente a \cambio{los} 3,83 de EspoCRM y Odoo. Si se duplica el peso de la usabilidad, que es el criterio más desfavorable para SuiteCRM, y \cambio{el exceso} se reparte \cambio{proporcionalmente} entre los \cambio{demás,} la puntuación de SuiteCRM \cambio{desciende} a 3,89 y la de EspoCRM \cambio{asciende} a 3,82, \cambio{de modo} que el orden se mantiene. \cambio{De la comparación de} las \cambio{puntuaciones} criterio a \cambio{criterio se desprende que} EspoCRM solo \cambio{superaría a SuiteCRM} si la usabilidad pesara más que la extensibilidad y la comunidad \cambio{conjuntamente,} y Odoo, si pesara más que la extensibilidad y el control del despliegue \cambio{conjuntamente.} Ninguno de \cambio{estos} dos repartos \cambio{resulta razonable} en un proyecto \cambio{cuyo objeto es la adaptación de} la plataforma.
 
-Las puntuaciones tienen una limitación: se basan en la documentación oficial de cada producto. Por eso la decisión queda condicionada a las pruebas de concepto descritas en el apartado~\ref{sec:1-2-5}. Si alguna contradice una capacidad documentada, se corrige la nota y se recalcula la matriz. La primera parte de la implementación (capítulo~\ref{sec:imp}) ya ha confirmado en SuiteCRM la creación de módulos propios, los logic hooks y la auditoría de campos.
+Las puntuaciones \cambio{presentan} una \cambio{limitación, ya que} se basan en la documentación oficial de cada producto. Por \cambio{este motivo,} la decisión queda condicionada a las pruebas de concepto descritas en el apartado~\ref{sec:1-2-5}. Si alguna \cambio{de ellas contradijera} una capacidad documentada, se \cambio{corregiría} la \cambio{puntuación correspondiente} y se \cambio{recalcularía} la matriz. La primera \cambio{fase} de la implementación (capítulo~\ref{sec:imp}) ya ha confirmado en SuiteCRM la creación de módulos propios, \cambio{el funcionamiento de} los logic hooks y la auditoría de campos.
 
 \needspace{6\baselineskip}
 \subsection{Adecuación de SuiteCRM al proyecto}\label{sec:dis-adecuacion}
 
-La Tabla~\ref{tab:dis-adecuacion} relaciona cada necesidad del proyecto con la capacidad de SuiteCRM que la cubre y con la forma en que se usará en el prototipo.
+La Tabla~\ref{tab:dis-adecuacion} relaciona cada necesidad del proyecto con la capacidad de SuiteCRM que la \cambio{satisface} y con \cambio{el modo} en que \cambio{dicha capacidad} se \cambio{empleará} en el prototipo.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -237,7 +237,7 @@ Personas autorizadas & Módulo Contactos del núcleo & Las personas autorizadas 
 Acceso por grupo (RF07, RNF01) & Roles y grupos de seguridad~\cite{ref08} & Cada monitor solo ve los registros de los grupos que tiene asignados. \\
 Trazabilidad de cambios (RF03, RF07) & Auditoría de campos & Las correcciones de asistencia, autorizaciones, entregas e incidencias guardan el valor anterior, el nuevo, el autor y la fecha. \\
 Reglas de integridad (OCL) & Logic hooks~\cite{ref50} & Validaciones antes de guardar para las reglas que implican varias tablas (OCL02, OCL05, OCL08). \\
-Avisos y escalados (RF05, RF06) & Workflows~\cite{ref09} & Tareas de verificación ante una ausencia y avisos a coordinación ante una entrega bloqueada. \\
+Avisos y escalados (RF05, RF06) & \actualizado{Logic hooks~\cite{ref50}} & \actualizado{Una entrega bloqueada abre una incidencia de recogida escalada a coordinación, y las incidencias de prioridad alta se crean ya escaladas.} \\
 Datos de menores (RNF02) & Instalación propia, licencia AGPLv3~\cite{ref06} & El centro decide dónde se alojan los datos y quién los administra; sin coste de licencia. \\
 Mantenimiento (RNF05) & Extensiones en \texttt{custom/} y paquetes instalables & El paquete «Gestión de Extraescolares» se versiona en el repositorio y no modifica el núcleo. \\
 \bottomrule
@@ -245,21 +245,21 @@ Mantenimiento (RNF05) & Extensiones en \texttt{custom/} y paquetes instalables &
 \caption{Adecuación de SuiteCRM a las necesidades del proyecto}\label{tab:dis-adecuacion}
 \end{table}
 
-La elección también tiene inconvenientes que el diseño tiene en cuenta. SuiteCRM no trae ningún objeto escolar, así que todo el modelo de datos de los apartados siguientes es trabajo propio. Su interfaz está pensada para usuarios de oficina, y el registro de asistencia y entrega en tres acciones (RNF06) obliga a preparar vistas simplificadas para los monitores. La licencia AGPLv3 obliga a publicar el código de las modificaciones si se ofrecen a terceros a través de la red~\cite{ref06}; en un proyecto académico con el repositorio público esto no supone ninguna restricción.
+La elección \cambio{presenta asimismo algunos inconvenientes,} que el diseño tiene en \cambio{consideración.} SuiteCRM no \cambio{incorpora} ningún objeto escolar, \cambio{por lo} que \cambio{la totalidad del} modelo de datos \cambio{descrito en} los apartados siguientes es \cambio{de elaboración propia.} Su interfaz está \cambio{concebida} para usuarios de oficina, y el \cambio{requisito} de \cambio{registrar la} asistencia y \cambio{la} entrega en tres acciones (RNF06) obliga a preparar vistas simplificadas para los monitores. La licencia AGPLv3 obliga a publicar el código de las modificaciones \cambio{cuando estas} se ofrecen a terceros a través de la red~\cite{ref06}; en un proyecto académico con repositorio \cambio{público, esta obligación} no supone ninguna restricción.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Diseño conceptual de la base de datos}\label{sec:dis-conceptual}
 
-El diseño conceptual describe qué información guarda el sistema, con independencia de la plataforma. Parte del modelo conceptual de la especificación (apartado~\ref{sec:4-2}) y lo completa con las entidades que allí quedaban implícitas: la inscripción, la actividad, el grupo, la persona autorizada, la actuación sobre una incidencia y el usuario. La Figura~\ref{fig:bd-conceptual} lo representa como un diagrama de clases UML~\cite{ref35,ref51}.
+El diseño conceptual describe \cambio{la} información \cambio{que almacena} el sistema, con independencia de la plataforma. \cambio{Toma como punto de partida el} modelo conceptual de la especificación (apartado~\ref{sec:4-2}) y lo completa con las entidades que \cambio{en él} quedaban implícitas: la inscripción, la actividad, el grupo, la persona autorizada, la actuación sobre una incidencia y el usuario. La Figura~\ref{fig:bd-conceptual} lo representa \cambio{mediante} un diagrama de clases UML~\cite{ref35,ref51}.
 
-\begin{sidewaysfigure}
+\begin{sidewaysfigure}\paginahorizontal
 \centering
 \includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{imagenes/bd_conceptual.png}
 \caption[Diseño conceptual de la base de datos]{Diseño conceptual de la base de datos (diagrama de clases UML). Los atributos de tipo Usuario indican quién registra un hecho o es responsable de él}\label{fig:bd-conceptual}
 \end{sidewaysfigure}
 
-La Tabla~\ref{tab:dis-entidades} describe cada clase del modelo y los requisitos a los que da soporte.
+La Tabla~\ref{tab:dis-entidades} describe cada \cambio{una de las clases} del modelo y los requisitos a los que da soporte.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -285,23 +285,23 @@ Usuario & Persona que usa el sistema (administración, coordinación, monitor o 
 \caption{Clases del modelo conceptual}\label{tab:dis-entidades}
 \end{table}
 
-El alumno es la entidad central. A su alrededor se organizan tres grupos de información:
+El alumno \cambio{constituye} la entidad \cambio{central del modelo, en torno a la cual} se organizan tres \cambio{bloques} de información:
 
 \begin{itemize}
-  \item \textbf{Organización de las actividades.} Una actividad tiene uno o más grupos, cada grupo tiene sesiones y uno o más monitores asignados, y la inscripción vincula a un alumno con un grupo durante un periodo.
+  \item \textbf{Organización de las actividades.} \cambio{Cada} actividad \cambio{se compone de} uno o más \cambio{grupos;} cada grupo \cambio{dispone de} sesiones y \cambio{de} uno o más monitores asignados, y la inscripción vincula a un alumno con un grupo durante un \cambio{periodo determinado.}
   \item \textbf{Custodia.} Una autorización vincula a un alumno con una persona autorizada durante un periodo de vigencia. Cada entrega registra el alumno, la sesión, la persona que lo recoge y la autorización aplicada.
-  \item \textbf{Seguimiento.} La asistencia registra el estado de cada alumno en cada sesión. Una incidencia puede referirse a un alumno, a una sesión o a ambos, y acumula las actuaciones realizadas y las comunicaciones enviadas.
+  \item \textbf{Seguimiento.} La asistencia registra el estado de cada alumno en cada sesión. Una incidencia puede referirse a un alumno, a una sesión o a ambos, y \cambio{agrupa} las actuaciones realizadas y las comunicaciones enviadas.
 \end{itemize}
 
-En este nivel se han tomado tres decisiones de diseño:
+En este nivel se han \cambio{adoptado} tres decisiones de diseño:
 
 \begin{enumerate}
-  \item \textbf{La inscripción se hace en un grupo y no en la actividad.} Una actividad puede tener varios grupos con horarios y monitores distintos, y la lista de una sesión tiene que contener solo los alumnos de su grupo. La actividad se obtiene a través del grupo, así que la lista por actividad sigue siendo posible. Esta decisión resuelve la diferencia entre la memoria (apartado~\ref{sec:1-2-7}) y el caso de uso CU02, que hablaba de inscripciones de la actividad.
-  \item \textbf{Las correcciones de asistencia se guardan en la auditoría.} Cada alumno tiene un único registro de asistencia por sesión (OCL03), y cada cambio de estado o de motivo queda en la tabla de auditoría con el valor anterior, el nuevo, el autor y la fecha. Así se cumplen a la vez la restricción de unicidad y RF03, que pide registrar los cambios con su autor y su motivo sin perder el valor anterior.
-  \item \textbf{La vigencia de una autorización se calcula y no se guarda.} El estado guardado solo distingue entre activa y revocada. Que una autorización esté vencida se deduce de sus fechas en el momento de la entrega, lo que evita tener que actualizar estados cada día.
+  \item \textbf{La inscripción se \cambio{realiza} en un grupo y no en la actividad.} Una actividad puede \cambio{comprender} varios grupos con horarios y monitores distintos, y la lista de una sesión \cambio{debe} contener \cambio{únicamente} los alumnos de su grupo. \cambio{Dado que la} actividad se obtiene a través del grupo, \cambio{la elaboración de} la lista por actividad sigue siendo posible. Esta decisión resuelve la \cambio{discrepancia} entre la memoria (apartado~\ref{sec:1-2-7}) y el caso de uso CU02, que \cambio{hacía referencia a las} inscripciones de la actividad.
+  \item \textbf{Las correcciones de asistencia se \cambio{conservan} en la auditoría.} Cada alumno \cambio{dispone de} un único registro de asistencia por sesión (OCL03), y cada cambio de estado o de motivo queda \cambio{reflejado} en la tabla de auditoría con el valor anterior, el \cambio{valor} nuevo, el autor y la fecha. \cambio{De este modo} se \cambio{satisfacen simultáneamente} la restricción de unicidad y \cambio{el requisito} RF03, que \cambio{exige} registrar los cambios con su autor y su motivo sin perder el valor anterior.
+  \item \textbf{La vigencia de una autorización se calcula y no se almacena.} El estado \cambio{almacenado únicamente} distingue entre \cambio{autorización} activa y revocada. \cambio{El vencimiento de} una autorización se deduce de sus fechas en el momento de la entrega, lo que evita \cambio{la necesidad de} actualizar \cambio{los} estados \cambio{diariamente.}
 \end{enumerate}
 
-Las enumeraciones del diagrama toman los valores de la Tabla~\ref{tab:dis-enumeraciones}.
+Las enumeraciones del diagrama \cambio{adoptan} los valores \cambio{recogidos en} la Tabla~\ref{tab:dis-enumeraciones}.
 
 \begin{table}[H]
 \centering\small
@@ -329,7 +329,7 @@ Rol & administración, coordinación, monitor, dirección \\
 \needspace{6\baselineskip}
 \subsection*{Restricciones de integridad del diseño}
 
-Las restricciones OCL01--OCL08 de la especificación (apartado~\ref{sec:4-2-2}) se expresan sobre este modelo. Al completar el modelo han aparecido otras reglas que la especificación no recogía porque afectan a clases que allí no existían o a situaciones que solo se ven al detallar los atributos. Se recogen en la Tabla~\ref{tab:dis-rd} con el prefijo RD (restricción de diseño), y el diseño físico asigna a cada una un mecanismo, igual que a las OCL (Tabla~\ref{tab:dis-ocl}).
+Las restricciones OCL01--OCL08 de la especificación (apartado~\ref{sec:4-2-2}) se expresan sobre este modelo. Al \cambio{completarlo} han \cambio{surgido} otras reglas que la especificación no \cambio{recogía, bien} porque afectan a clases \cambio{inexistentes en ella, bien porque se refieren} a situaciones que solo se \cambio{manifiestan} al detallar los atributos. \cambio{Estas reglas se} recogen en la Tabla~\ref{tab:dis-rd} con el prefijo RD (restricción de diseño), y el diseño físico asigna a cada una \cambio{de ellas} un mecanismo, \cambio{del mismo modo} que a las \cambio{restricciones} OCL (Tabla~\ref{tab:dis-ocl}).
 
 \begin{table}[H]
 \centering\footnotesize
@@ -344,7 +344,7 @@ RD04 & Un alumno tiene como máximo una inscripción activa en cada grupo. & Evi
 RD05 & Un monitor no puede estar asignado dos veces al mismo grupo. & Evita permisos duplicados (RF07). \\
 RD06 & Solo se registra la asistencia o la entrega de un alumno con inscripción activa en el grupo de la sesión. & La lista de la sesión excluye a los alumnos de otros grupos (RF02, RF03, RF04). \\
 RD07 & Si una entrega indica la autorización aplicada, el alumno y el receptor de la entrega son los de esa autorización. & Coherencia de la evidencia de custodia (RF04). \\
-RD08 & Una incidencia se refiere al menos a un alumno o a una sesión. & Toda incidencia tiene que poder situarse (RF05, RF07). \\
+RD08 & Una incidencia se refiere al menos a un alumno o a una sesión. & Toda incidencia \cambio{debe} poder \cambio{contextualizarse} (RF05, RF07). \\
 \bottomrule
 \end{tabularx}
 \caption{Restricciones de integridad añadidas en el diseño}\label{tab:dis-rd}
@@ -354,20 +354,20 @@ RD08 & Una incidencia se refiere al menos a un alumno o a una sesión. & Toda in
 \needspace{6\baselineskip}
 \section{Diseño lógico de la base de datos}\label{sec:dis-logico}
 
-El diseño lógico traduce el modelo conceptual a un esquema relacional~\cite{ref51} y lo adapta a las convenciones de SuiteCRM. Se han aplicado estas reglas de transformación:
+El diseño lógico traduce el modelo conceptual a un esquema relacional~\cite{ref51} y lo adapta a las convenciones de SuiteCRM. \cambio{Para ello se} han aplicado \cambio{las} reglas de \cambio{transformación siguientes:}
 
 \begin{itemize}
-  \item Cada entidad se convierte en una tabla con una clave primaria \texttt{id}, un identificador universal (UUID) de 36 caracteres, que es el formato que usa SuiteCRM.
-  \item Cada asociación de uno a muchos se convierte en una clave ajena en la tabla del lado «muchos». Las asociaciones opcionales (multiplicidad 0..1) admiten el valor nulo.
-  \item La asociación de muchos a muchos entre grupos y monitores se convierte en la tabla de relación \texttt{ext\_grupos\_users}.
-  \item La autorización, que en el modelo conceptual une alumno y persona autorizada con sus propios atributos, se convierte en la tabla \texttt{ext\_autorizaciones} con una clave ajena hacia cada lado.
-  \item Las entidades que ya existen en SuiteCRM se reutilizan: las personas autorizadas son contactos (\texttt{contacts}, con el campo propio \texttt{relacion\_c} en \texttt{contacts\_cstm}) y los usuarios son los de la plataforma (\texttt{users}), con sus roles y grupos de seguridad.
-  \item Las tablas nuevas llevan el prefijo \texttt{ext\_} para distinguirlas del núcleo. Además de las columnas de la figura, cada una tiene los campos comunes de SuiteCRM: \texttt{date\_entered}, \texttt{date\_modified}, \texttt{created\_by}, \texttt{modified\_user\_id} y \texttt{deleted}, que implementa el borrado lógico.
+  \item Cada entidad se \cambio{transforma} en una tabla \cambio{cuya} clave primaria \cambio{\texttt{id} es} un identificador universal \cambio{único} (UUID) de 36 caracteres, formato que \cambio{emplea} SuiteCRM.
+  \item Cada asociación de uno a muchos se \cambio{transforma} en una clave ajena en la tabla del \cambio{extremo} «muchos». Las asociaciones opcionales (multiplicidad 0..1) admiten el valor nulo.
+  \item La asociación de muchos a muchos entre grupos y monitores se \cambio{transforma} en la tabla de relación \texttt{ext\_grupos\_users}.
+  \item La autorización, que en el modelo conceptual \cambio{relaciona al} alumno \cambio{con la} persona autorizada \cambio{y posee atributos propios,} se \cambio{transforma} en la tabla \cambio{\texttt{ext\_autorizaciones},} con una clave ajena hacia cada \cambio{extremo.}
+  \item \cambio{Se reutilizan las} entidades ya \cambio{existentes} en \cambio{SuiteCRM:} las personas autorizadas \cambio{se representan como} contactos (\texttt{contacts}, con el campo propio \texttt{relacion\_c} en \texttt{contacts\_cstm}) y los usuarios son los de la \cambio{propia} plataforma (\texttt{users}), con sus roles y grupos de seguridad.
+  \item Las tablas nuevas llevan el prefijo \texttt{ext\_} para \cambio{diferenciarlas de las} del núcleo. Además de las columnas \cambio{que muestra} la figura, cada \cambio{tabla incluye} los campos comunes de SuiteCRM: \texttt{date\_entered}, \texttt{date\_modified}, \texttt{created\_by}, \texttt{modified\_user\_id} y \texttt{deleted}, que implementa el borrado lógico.
 \end{itemize}
 
-La Figura~\ref{fig:bd-logico} muestra el esquema resultante y la Tabla~\ref{tab:dis-esquema} lo resume.
+La Figura~\ref{fig:bd-logico} muestra el esquema \cambio{resultante,} y la Tabla~\ref{tab:dis-esquema} \cambio{presenta un resumen de este.}
 
-\begin{sidewaysfigure}
+\begin{sidewaysfigure}\paginahorizontal
 \centering
 \includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{imagenes/bd_logico.png}
 \caption[Diseño lógico de la base de datos]{Diseño lógico de la base de datos (esquema relacional). La clave primaria va en negrita y cada flecha va de una clave ajena a la tabla que referencia; las claves ajenas hacia \texttt{users} se indican en la columna y no se dibujan}\label{fig:bd-logico}
@@ -396,19 +396,19 @@ La Figura~\ref{fig:bd-logico} muestra el esquema resultante y la Tabla~\ref{tab:
 \caption{Resumen del esquema relacional}\label{tab:dis-esquema}
 \end{table}
 
-El esquema está en tercera forma normal~\cite{ref51}, con una excepción deliberada. Todas las tablas tienen una clave primaria simple, los atributos son atómicos y, en general, ningún atributo no clave depende de otro atributo no clave. Por ejemplo, el nombre de la actividad no se repite en cada grupo ni en cada sesión: se obtiene siguiendo las claves ajenas \texttt{grupo\_id} y \texttt{actividad\_id}. Los estados se guardan como la clave de una lista de valores cerrada (Tabla~\ref{tab:dis-enumeraciones}), que es como SuiteCRM almacena las listas desplegables, y no como tablas aparte.
+El esquema \cambio{se encuentra} en tercera forma normal~\cite{ref51}, con una excepción deliberada. Todas las tablas \cambio{poseen} una clave primaria simple, los atributos son atómicos y, \cambio{con carácter} general, ningún atributo no clave depende de otro atributo no clave. Por ejemplo, el nombre de la actividad no se repite en cada grupo ni en cada \cambio{sesión, sino que} se obtiene \cambio{a través de} las claves ajenas \texttt{grupo\_id} y \texttt{actividad\_id}. Los estados se \cambio{almacenan} como la clave de una lista \cambio{cerrada} de valores (Tabla~\ref{tab:dis-enumeraciones}), que es \cambio{el mecanismo con el que} SuiteCRM almacena las listas desplegables, y no como tablas \cambio{independientes.}
 
-La excepción es \texttt{ext\_entregas}. Cuando una entrega tiene autorización, su alumno y su receptor ya se podrían deducir de \texttt{autorizacion\_id}, así que \texttt{alumno\_id} y \texttt{receptor\_id} dependen de otro atributo no clave. Esa redundancia es necesaria porque las entregas bloqueadas, que son las más importantes de conservar, no tienen autorización: sin las dos columnas no se sabría de qué alumno ni de qué persona se trata. La coherencia entre las tres columnas la garantiza la restricción RD07 (apartado~\ref{sec:dis-restricciones}).
+La excepción \cambio{corresponde a} \texttt{ext\_entregas}. Cuando una entrega tiene \cambio{asociada una} autorización, su alumno y su receptor podrían \cambio{deducirse} de \texttt{autorizacion\_id}, \cambio{por lo} que \texttt{alumno\_id} y \texttt{receptor\_id} dependen de otro atributo no clave. \cambio{Esta} redundancia \cambio{resulta} necesaria porque las entregas bloqueadas, que son \cambio{precisamente} las \cambio{que} más \cambio{importa conservar, carecen} de autorización: sin \cambio{estas} dos columnas no \cambio{podría determinarse a} qué alumno ni \cambio{a} qué persona se \cambio{refieren.} La coherencia entre las tres columnas \cambio{queda garantizada por} la restricción RD07 (apartado~\ref{sec:dis-restricciones}).
 
-El Anexo~\ref{sec:anexo-diccionario} recoge el diccionario de datos completo, con todas las columnas de cada tabla, su tipo, si admiten nulos y su significado.
+El Anexo~\ref{sec:anexo-diccionario} recoge el diccionario de datos completo, con todas las columnas de cada tabla, su tipo, \cambio{la admisión o no de valores} nulos y su significado.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Diseño físico de la base de datos}\label{sec:dis-fisico}
 
-El diseño físico fija cómo se almacena el esquema lógico en el sistema gestor y cómo se hacen cumplir las restricciones. La Figura~\ref{fig:bd-fisico} muestra la organización del almacenamiento y su relación con la aplicación.
+El diseño físico \cambio{determina} cómo se almacena el esquema lógico en el sistema gestor y \cambio{mediante qué mecanismos} se \cambio{garantiza el cumplimiento de} las restricciones. La Figura~\ref{fig:bd-fisico} muestra la organización del almacenamiento y su relación con la aplicación.
 
-\begin{sidewaysfigure}
+\begin{sidewaysfigure}\paginahorizontal
 \centering
 \includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{imagenes/bd_fisico.png}
 \caption[Diseño físico del almacenamiento]{Diseño físico del almacenamiento: servidor de aplicación con SuiteCRM y el paquete de extensión, base de datos MariaDB, copias de seguridad y repositorio}\label{fig:bd-fisico}
@@ -417,23 +417,23 @@ El diseño físico fija cómo se almacena el esquema lógico en el sistema gesto
 \needspace{6\baselineskip}
 \subsection{Sistema gestor: MariaDB}\label{sec:dis-sgbd}
 
-MariaDB es un sistema gestor de bases de datos relacionales de código abierto. Lo crearon los desarrolladores originales de MySQL como continuación de ese proyecto, y la MariaDB Foundation garantiza que seguirá siendo software libre con licencia GPLv2~\cite{ref54}. Mantiene la compatibilidad con MySQL en el lenguaje SQL, en los protocolos de conexión y en las herramientas, así que las aplicaciones escritas para MySQL funcionan sobre MariaDB sin cambios.
+MariaDB es un sistema gestor de bases de datos relacionales de código abierto. \cambio{Fue creado por} los desarrolladores originales de MySQL como continuación de \cambio{dicho} proyecto, y la MariaDB Foundation garantiza que seguirá siendo software libre \cambio{bajo} licencia GPLv2~\cite{ref54}. Mantiene la compatibilidad con MySQL en el lenguaje SQL, en los protocolos de conexión y en las herramientas, \cambio{de modo} que las aplicaciones \cambio{desarrolladas} para MySQL funcionan sobre MariaDB sin \cambio{modificaciones.}
 
-La elección del sistema gestor está acotada por la plataforma: SuiteCRM~8.10 solo admite MariaDB (versiones 10.6, 10.11, 11.4 y 11.8) o MySQL (8.0 y 8.4)~\cite{ref53}. Entre esas dos opciones se ha elegido MariaDB por cuatro motivos:
+La elección del sistema gestor \cambio{viene} acotada por la \cambio{plataforma, ya que} SuiteCRM~8.10 \cambio{únicamente} admite MariaDB (versiones 10.6, 10.11, 11.4 y 11.8) o MySQL \cambio{(versiones 8.0} y 8.4)~\cite{ref53}. Entre \cambio{ambas} opciones se ha \cambio{optado por} MariaDB por cuatro motivos:
 
 \begin{itemize}
-  \item \textbf{Coherencia con el criterio eliminatorio.} MariaDB es libre y gratuito, y su fundación asegura que lo seguirá siendo. MySQL también tiene una edición libre, pero el producto pertenece a una empresa que vende ediciones comerciales.
-  \item \textbf{Funciones que necesita el diseño físico.} MariaDB hace cumplir las restricciones \texttt{CHECK} y admite columnas generadas persistentes con índice único~\cite{ref52}, que son los mecanismos que implementan OCL01, OCL03, OCL04 y OCL07 (apartado~\ref{sec:dis-restricciones}).
-  \item \textbf{Disponibilidad y soporte.} La versión 10.11 es de soporte a largo plazo, está en los repositorios oficiales de Ubuntu~24.04 y figura en la lista de versiones admitidas por SuiteCRM~8.10. Se instala y se actualiza con el gestor de paquetes del sistema, sin repositorios externos.
-  \item \textbf{Facilidad de administración.} Un centro sin personal técnico dependerá de un proveedor o de un voluntario para mantener el servidor. MariaDB es uno de los gestores más extendidos en servidores web, así que es fácil encontrar documentación y personas que sepan administrarlo.
+  \item \textbf{Coherencia con el criterio eliminatorio.} MariaDB es libre y gratuito, y su fundación \cambio{garantiza} que seguirá \cambio{siéndolo.} MySQL \cambio{dispone} también \cambio{de} una edición libre, pero el producto pertenece a una empresa que \cambio{comercializa} ediciones \cambio{de pago.}
+  \item \textbf{Funciones \cambio{requeridas por} el diseño físico.} MariaDB hace cumplir las restricciones \texttt{CHECK} y admite columnas generadas persistentes con índice único~\cite{ref52}, que son los mecanismos \cambio{con los} que \cambio{se} implementan OCL01, OCL03, OCL04 y OCL07 (apartado~\ref{sec:dis-restricciones}).
+  \item \textbf{Disponibilidad y soporte.} La versión 10.11 \cambio{cuenta con} soporte a largo plazo, \cambio{se encuentra} en los repositorios oficiales de Ubuntu~24.04 y figura \cambio{entre las} versiones admitidas por SuiteCRM~8.10. \cambio{Su instalación} y \cambio{actualización} se \cambio{realizan} con el gestor de paquetes del sistema, sin \cambio{necesidad de} repositorios externos.
+  \item \textbf{Facilidad de administración.} Un centro sin personal técnico dependerá de un proveedor o de un voluntario para el \cambio{mantenimiento del} servidor. \cambio{Al ser} MariaDB uno de los gestores más extendidos en servidores web, \cambio{resulta sencillo} encontrar documentación y \cambio{profesionales capacitados para} administrarlo.
 \end{itemize}
 
-Las tablas usan el motor InnoDB, el juego de caracteres \texttt{utf8mb4} y la colación \texttt{utf8mb4\_\allowbreak unicode\_\allowbreak ci}. InnoDB aporta transacciones y bloqueo por fila, de modo que dos monitores pueden registrar a la vez la asistencia de sesiones distintas sin bloquearse. \texttt{utf8mb4} guarda correctamente cualquier carácter, y la colación \texttt{unicode\_ci} ordena y compara los nombres sin distinguir mayúsculas ni tildes, que es lo que se espera al buscar a un alumno. Como la instalación de SuiteCRM crea las tablas en \texttt{utf8mb3} si no se indica otra cosa, el juego de caracteres se fija en \texttt{config\_\allowbreak override.php} con las opciones \texttt{charset} y \texttt{collation} de \texttt{dbconfigoption}, que SuiteCRM aplica a la conexión y a las tablas que crea.
+Las tablas \cambio{emplean} el motor InnoDB, el juego de caracteres \texttt{utf8mb4} y la colación \texttt{utf8mb4\_\allowbreak unicode\_\allowbreak ci}. InnoDB \cambio{proporciona} transacciones y bloqueo \cambio{a nivel de} fila, de modo que dos monitores pueden registrar \cambio{simultáneamente} la asistencia de sesiones distintas sin \cambio{bloquearse mutuamente. El juego} \texttt{utf8mb4} \cambio{almacena} correctamente cualquier carácter, y la colación \texttt{unicode\_ci} ordena y compara los nombres sin distinguir \cambio{entre} mayúsculas \cambio{y minúsculas} ni \cambio{tener en cuenta las} tildes, que es \cambio{el comportamiento esperado} al buscar a un alumno. \cambio{Dado que} la instalación de SuiteCRM crea las tablas en \texttt{utf8mb3} si no se indica \cambio{lo contrario,} el juego de caracteres se \cambio{establece} en \texttt{config\_\allowbreak override.php} \cambio{mediante} las opciones \texttt{charset} y \texttt{collation} de \texttt{dbconfigoption}, que SuiteCRM aplica a la conexión y a las tablas que crea.
 
 \needspace{6\baselineskip}
 \subsection{Tipos de datos}\label{sec:dis-tipos}
 
-Los tipos de datos siguen las convenciones de SuiteCRM (Tabla~\ref{tab:dis-tipos}). Las fechas y horas se guardan en UTC y la aplicación las convierte a la zona horaria de cada usuario.
+Los tipos de datos \cambio{se ajustan a} las convenciones de SuiteCRM (Tabla~\ref{tab:dis-tipos}). Las fechas y \cambio{las} horas se \cambio{almacenan} en \cambio{UTC,} y la aplicación las convierte a la zona horaria de cada usuario.
 
 \begin{table}[H]
 \centering\small
@@ -458,9 +458,9 @@ Borrado lógico & \texttt{TINYINT(1)} & Campo \texttt{deleted} de SuiteCRM; un r
 \needspace{6\baselineskip}
 \subsection{Restricciones de integridad e índices}\label{sec:dis-restricciones}
 
-SuiteCRM gestiona las relaciones desde la aplicación y no declara claves ajenas en la base de datos. El diseño físico respeta esa convención, porque añadirlas por fuera del gestor de módulos rompería las actualizaciones de la plataforma (RNF05). La integridad referencial la mantiene la aplicación: los campos de relación solo permiten elegir registros existentes, y el borrado lógico hace que un registro referenciado nunca desaparezca de la tabla.
+SuiteCRM gestiona las relaciones desde la aplicación y no declara claves ajenas en la base de datos. El diseño físico respeta \cambio{esta} convención, \cambio{puesto que} añadirlas \cambio{al margen} del gestor de módulos \cambio{comprometería} las actualizaciones de la plataforma (RNF05). La integridad referencial \cambio{se mantiene, por tanto, desde} la aplicación: los campos de relación solo permiten \cambio{seleccionar} registros existentes, y el borrado lógico \cambio{garantiza} que un registro referenciado nunca desaparezca de la tabla.
 
-Cada restricción de integridad, sea de la especificación (OCL) o del diseño (RD), se asigna al mecanismo más cercano a los datos que la puede hacer cumplir (Tabla~\ref{tab:dis-ocl}). Se prefiere la base de datos, porque protege los datos aunque se modifiquen por una vía distinta de la interfaz (una importación, la API o un error de programación), y solo se recurre a un logic hook cuando la regla necesita consultar otras tablas.
+Cada restricción de integridad, \cambio{tanto las} de la especificación (OCL) \cambio{como las} del diseño (RD), se asigna al mecanismo más \cambio{próximo} a los datos que \cambio{sea capaz de hacerla} cumplir (Tabla~\ref{tab:dis-ocl}). Se \cambio{da preferencia a} la base de datos, \cambio{ya que} protege los datos \cambio{incluso cuando} se \cambio{modifican} por una vía distinta de la interfaz (una importación, la API o un error de programación), y solo se recurre a un logic hook cuando la regla \cambio{requiere} consultar otras tablas.
 
 \begin{table}[H]
 \centering\small
@@ -473,7 +473,7 @@ OCL02 & Logic hook \texttt{before\_save} & Antes de confirmar una entrega, compr
 OCL03 & Índice único sobre columna generada & Columna persistente que vale \texttt{alumno\_id}+\texttt{sesion\_id} si el registro no está borrado y nulo en caso contrario, con índice único. \\
 OCL04 & Índice único sobre columna generada & Igual que OCL03, pero solo para las entregas con resultado «confirmada». \\
 OCL05 & Logic hook \texttt{before\_save} & Impide guardar una incidencia como cerrada sin responsable o sin ninguna actuación. \\
-OCL06 & Roles, grupos de seguridad y control periódico & El rol de monitor solo da acceso a los registros de sus grupos, así que un monitor sin grupos no ve nada. Un informe de control lista a coordinación los monitores sin grupo asignado. \\
+OCL06 & Roles, grupos de seguridad y control periódico & El rol de monitor solo \cambio{concede} acceso a los registros de sus grupos, \cambio{por lo} que un monitor sin grupos no \cambio{visualiza ningún registro.} Un informe de control \cambio{muestra} a \cambio{la} coordinación los monitores sin grupo asignado. \\
 OCL07 & Restricción \texttt{CHECK} & \texttt{hora\_inicio} $<$ \texttt{hora\_fin} en \texttt{ext\_sesiones}. \\
 OCL08 & Logic hook \texttt{before\_save} & Impide marcar como enviada una comunicación sin destinatario o sin incidencia. \\
 \midrule
@@ -490,20 +490,20 @@ RD08 & Restricción \texttt{CHECK} & \texttt{alumno\_id IS NOT NULL OR sesion\_i
 \caption{Implementación física de las restricciones de integridad}\label{tab:dis-ocl}
 \end{table}
 
-La tabla responde a tres situaciones:
+La tabla \cambio{distingue} tres \cambio{tipos de} situaciones:
 
 \begin{itemize}
-  \item \textbf{Reglas sobre una sola fila} (OCL01, OCL07, RD02, RD03 y RD08). Se resuelven con restricciones \texttt{CHECK}, que MariaDB hace cumplir en cada inserción y modificación~\cite{ref52}.
-  \item \textbf{Reglas de unicidad} (OCL03, OCL04, RD04 y RD05). No se pueden expresar con un índice único simple por culpa del borrado lógico: un registro borrado sigue en la tabla y bloquearía uno nuevo. La solución es una columna generada que solo tiene valor cuando el registro cumple la condición (estar activo y, en su caso, confirmado); como un índice único admite varios nulos, los demás registros no cuentan~\cite{ref52}. RD01 también es de unicidad, pero se resuelve con un hook para poder devolver un mensaje claro con el código repetido.
-  \item \textbf{Reglas que consultan otras tablas} (OCL02, OCL05, OCL08, RD06 y RD07). Se implementan como logic hooks, que SuiteCRM ejecuta antes de guardar cada registro, también al importar~\cite{ref50}. Si la regla no se cumple, el hook impide el guardado y explica el motivo.
+  \item \textbf{Reglas sobre una sola fila} (OCL01, OCL07, RD02, RD03 y RD08). Se resuelven \cambio{mediante} restricciones \texttt{CHECK}, que MariaDB hace cumplir en cada inserción y modificación~\cite{ref52}.
+  \item \textbf{Reglas de unicidad} (OCL03, OCL04, RD04 y RD05). No pueden \cambio{expresarse} con un índice único simple \cambio{a causa} del borrado \cambio{lógico, ya que} un registro borrado \cambio{permanece} en la tabla \cambio{e impediría la inserción de} uno nuevo. La solución \cambio{adoptada consiste en} una columna generada que solo \cambio{toma} valor cuando el registro cumple la condición (estar activo y, en su caso, confirmado); \cambio{puesto que} un índice único admite varios \cambio{valores} nulos, \cambio{el resto de} los registros no \cambio{se tiene en cuenta~\cite{ref52}.} RD01 \cambio{es} también \cambio{una regla} de unicidad, pero se resuelve \cambio{mediante} un hook \cambio{con el fin de} devolver un mensaje claro \cambio{que indique} el código repetido. \actualizado{Como las claves son de tipo \texttt{CHAR(36)}, la expresión aplica \texttt{RTRIM} a cada columna: MariaDB no admite columnas \texttt{CHAR} dentro de una columna generada, porque el resultado dependería del modo \texttt{PAD\_CHAR\_TO\_FULL\_LENGTH}.}
+  \item \textbf{Reglas que consultan otras tablas} (OCL02, OCL05, OCL08, RD06 y RD07). Se implementan como logic hooks, que SuiteCRM ejecuta antes de guardar cada registro, \cambio{incluso durante las importaciones~\cite{ref50}.} Si la regla no se cumple, el hook impide el guardado \cambio{e informa del} motivo.
 \end{itemize}
 
-OCL06 es un caso distinto, porque afecta a la asignación de usuarios a grupos, que se puede cambiar después de guardar el usuario. Por eso no se comprueba al guardar: el modelo de permisos garantiza que un monitor sin grupos no vea ningún dato, y un informe de control permite a coordinación detectar y corregir esa situación.
+OCL06 \cambio{constituye} un caso \cambio{diferente, ya que} afecta a la asignación de usuarios a grupos, que puede \cambio{modificarse con posterioridad al guardado del} usuario. Por \cambio{este motivo} no se \cambio{verifica en el momento del guardado:} el modelo de permisos garantiza que un monitor sin grupos no \cambio{visualice} ningún dato, y un informe de control permite a \cambio{la} coordinación detectar y corregir \cambio{esta} situación.
 
-El Listado~\ref{lst:asistencias} muestra la definición física completa de la tabla de asistencias, con la columna generada de OCL03.
+El Listado~\ref{lst:asistencias} muestra la definición física completa de la tabla de asistencias, \cambio{incluida} la columna generada \cambio{correspondiente a} OCL03.
 
 \needspace{30\baselineskip}
-\begin{lstlisting}[language=SQL, caption={Definición física de la tabla \texttt{ext\_asistencias}}, label={lst:asistencias}]
+\begin{lstlisting}[language=SQL, caption={Definición física de la tabla \texttt{ext\_asistencias}}, label={lst:asistencias}, escapeinside={(*}{*)}]
 CREATE TABLE ext_asistencias (
   id                CHAR(36)     NOT NULL,
   sesion_id         CHAR(36)     NOT NULL,
@@ -519,7 +519,7 @@ CREATE TABLE ext_asistencias (
   deleted           TINYINT(1)   NOT NULL DEFAULT 0,
   -- OCL03: un unico registro activo por alumno y sesion
   clave_activa      CHAR(72) AS
-      (IF(deleted = 0, CONCAT(alumno_id, sesion_id), NULL)) PERSISTENT,
+      (*\actualizado{\ttfamily\footnotesize (IF(deleted = 0, CONCAT(RTRIM(alumno\_id), RTRIM(sesion\_id)), NULL)) PERSISTENT,}*)
   PRIMARY KEY (id),
   UNIQUE KEY uq_asistencia_alumno_sesion (clave_activa),
   KEY idx_asistencia_sesion (sesion_id),
@@ -530,7 +530,7 @@ CREATE TABLE ext_asistencias (
 \needspace{6\baselineskip}
 \subsection{Índices y consultas frecuentes}\label{sec:dis-indices}
 
-Además de la clave primaria, cada columna de clave ajena tiene un índice. Los índices se han elegido a partir de las consultas que el sistema hará con más frecuencia, que son las de la Tabla~\ref{tab:dis-indices}. Las más críticas son las que se hacen durante una sesión, con el monitor esperando la respuesta: la lista de alumnos, el registro de asistencia y la comprobación de la autorización en la entrega. Para esas consultas se usan índices compuestos que contienen todas las columnas del filtro, de modo que MariaDB no tiene que recorrer la tabla (RNF03).
+Además de la clave primaria, cada columna de clave ajena \cambio{dispone de} un índice. Los índices se han \cambio{seleccionado} a partir de las consultas que el sistema \cambio{ejecutará} con \cambio{mayor} frecuencia, \cambio{recogidas en} la Tabla~\ref{tab:dis-indices}. Las más críticas son las que se \cambio{realizan} durante una sesión, \cambio{mientras} el monitor \cambio{espera} la respuesta: la lista de alumnos, el registro de \cambio{la} asistencia y la comprobación de la autorización en la entrega. Para \cambio{estas} consultas se \cambio{emplean} índices compuestos que contienen todas las columnas del filtro, de modo que MariaDB no \cambio{necesita} recorrer la tabla \cambio{completa} (RNF03).
 
 \begin{table}[H]
 \centering\footnotesize
@@ -551,12 +551,12 @@ Cambios de un registro & \texttt{parent\_id} en las tablas \texttt{\_audit} (lo 
 \caption{Consultas frecuentes e índices que las resuelven}\label{tab:dis-indices}
 \end{table}
 
-No se crean más índices de los necesarios, porque cada índice hace más lenta la escritura y en este sistema las escrituras (asistencia y entregas) son tan frecuentes como las lecturas.
+No se crean más índices de los \cambio{estrictamente} necesarios, \cambio{puesto que} cada índice \cambio{ralentiza las operaciones de} escritura \cambio{y,} en este \cambio{sistema,} las escrituras (asistencia y entregas) son tan frecuentes como las lecturas.
 
 \needspace{6\baselineskip}
 \subsection{Auditoría, seguridad y copias}\label{sec:dis-seguridad}
 
-La auditoría de SuiteCRM se activa campo a campo. Cada cambio en un campo auditado genera una fila en la tabla \texttt{\_audit} de su módulo con el campo modificado, el valor anterior, el valor nuevo, el autor y la fecha. Se auditan los campos cuyo cambio tiene consecuencias para la custodia o la responsabilidad (Tabla~\ref{tab:dis-auditoria}); auditar todos los campos llenaría las tablas de cambios sin valor, como correcciones de una errata en las observaciones.
+La auditoría de SuiteCRM se activa \cambio{de forma individual para cada} campo. Cada \cambio{modificación de} un campo auditado genera una fila en la tabla \texttt{\_audit} de su \cambio{módulo,} con el campo modificado, el valor anterior, el valor nuevo, el autor y la fecha. Se auditan los campos \cambio{cuya modificación} tiene consecuencias para la custodia o la responsabilidad (Tabla~\ref{tab:dis-auditoria}); auditar \cambio{la totalidad de} los campos llenaría las tablas \cambio{con} cambios \cambio{irrelevantes,} como \cambio{la corrección} de una errata en las observaciones.
 
 \begin{table}[H]
 \centering\small
@@ -575,11 +575,11 @@ La auditoría de SuiteCRM se activa campo a campo. Cada cambio en un campo audit
 \caption{Campos auditados}\label{tab:dis-auditoria}
 \end{table}
 
-Con estas tablas, coordinación puede reconstruir lo que pasó en una sesión ante una consulta (HU10), y se cumplen RF03 y RF07 sin crear entidades de historial propias.
+\cambio{Gracias a} estas tablas, \cambio{la} coordinación puede reconstruir lo \cambio{sucedido} en una sesión ante \cambio{cualquier} consulta (HU10), y se \cambio{satisfacen los requisitos} RF03 y RF07 sin \cambio{necesidad de} crear entidades de historial propias.
 
-La aplicación se conecta a la base de datos con un usuario que solo tiene permisos sobre la base de datos de SuiteCRM, y la base de datos no acepta conexiones desde fuera del servidor. Los navegadores se conectan a la aplicación por HTTPS, de modo que las credenciales y los datos no viajan en claro por la red (RNF01). En cuanto a la minimización (RNF02), el modelo no tiene ningún campo para guardar una copia del documento de identidad de la persona autorizada: solo guarda el método de comprobación utilizado. Las copias de seguridad son volcados de la base de datos que se cifran antes de llevarlos a un almacenamiento separado del servidor, y su restauración se prueba en un entorno aparte (RNF04). El repositorio contiene el código del paquete y la configuración, nunca datos personales.
+La aplicación se conecta a la base de datos \cambio{mediante} un usuario \cambio{con} permisos \cambio{exclusivamente} sobre la base de datos de SuiteCRM, y la base de datos no acepta conexiones \cambio{procedentes del exterior} del servidor. Los navegadores se conectan a la aplicación \cambio{mediante} HTTPS, de \cambio{manera} que las credenciales y los datos no \cambio{se transmiten} en claro por la red (RNF01). En \cambio{lo relativo} a la minimización \cambio{de datos} (RNF02), el modelo no \cambio{contiene} ningún campo \cambio{destinado a almacenar} una copia del documento de identidad de la persona \cambio{autorizada, sino únicamente} el método de comprobación \cambio{empleado.} Las copias de seguridad \cambio{consisten en} volcados de la base de datos que se cifran antes de \cambio{trasladarse} a un almacenamiento \cambio{independiente} del servidor, y su restauración se \cambio{verifica} en un entorno \cambio{separado} (RNF04). El repositorio contiene el código del paquete y la configuración, \cambio{y en ningún caso} datos personales.
 
 \needspace{6\baselineskip}
 \subsection{Volumen estimado}\label{sec:dis-volumen}
 
-Para dimensionar la base de datos se toma el escenario de carga de RNF03: 10.000 alumnos. Si cada alumno asiste a una actividad con dos sesiones por semana durante un curso de unas 30 semanas, se generan unos 600.000 registros de asistencia y otros tantos de entrega por curso. Con filas de unos pocos cientos de bytes, más los índices y la auditoría, el volumen anual queda en el orden de cientos de megabytes, que MariaDB gestiona sin problemas en un servidor modesto. La prueba de rendimiento de RNF03 se hará con un conjunto sintético de ese tamaño para comprobar que el índice por sesión mantiene la consulta de la lista por debajo de dos segundos.
+Para dimensionar la base de datos se \cambio{adopta} el escenario de carga de \cambio{RNF03, que contempla} 10.000 alumnos. Si cada alumno asiste a una actividad con dos sesiones \cambio{semanales} durante un curso de \cambio{aproximadamente} 30 semanas, se generan \cambio{alrededor de} 600.000 registros de asistencia \cambio{por curso} y otros tantos de \cambio{entrega.} Con filas de unos pocos cientos de bytes, \cambio{a los que se suman} los índices y la auditoría, el volumen anual \cambio{se sitúa} en el orden de \cambio{los} cientos de megabytes, \cambio{una cantidad} que MariaDB gestiona \cambio{con holgura} en un servidor \cambio{de prestaciones modestas.} La prueba de rendimiento de RNF03 se \cambio{realizará} con un conjunto \cambio{de datos sintéticos} de ese \cambio{tamaño, con el fin de} comprobar que el índice por sesión mantiene \cambio{el tiempo de respuesta de} la consulta de la lista por debajo de dos segundos.

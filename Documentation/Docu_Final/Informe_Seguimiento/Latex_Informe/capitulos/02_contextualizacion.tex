@@ -1,0 +1,131 @@
+\chapter{Contextualización del proyecto}\label{sec:ctx}
+
+Este capítulo resume y justifica el marco del proyecto definido en la fase GEP: el contexto en el que se sitúa, la forma en que se gestiona actualmente el problema, el estado del arte y lo que aporta el proyecto frente a las soluciones existentes, las tecnologías elegidas y la valoración inicial de su sostenibilidad.
+
+\needspace{6\baselineskip}
+\section{Contexto y conceptos fundamentales}\label{sec:ctx-contexto}
+
+El proyecto estudia la gestión de las actividades extraescolares de un centro de educación primaria y evalúa la selección y adaptación de una plataforma CRM para tres procesos críticos: el control de la asistencia, la trazabilidad de la custodia de los alumnos y la comunicación de incidencias. La propuesta es aplicable a centros públicos, concertados o privados, ya que estos procesos son comunes con independencia de quién organice las actividades: el propio centro, la asociación de familias o una entidad externa.
+
+El término CRM se entiende como la combinación de procesos, personas y tecnología que permite gestionar de forma coherente las relaciones y las interacciones con un colectivo~\cite{ref01}. En este proyecto, el alumno es el sujeto protegido y las familias y personas autorizadas son los contactos asociados a su ficha. Los conceptos centrales del sistema son la asistencia (el estado de cada alumno en cada sesión), la custodia y la entrega (la responsabilidad sobre el menor durante la actividad y su entrega final a una persona autorizada), la incidencia (un hecho relevante que requiere seguimiento y, en su caso, comunicación) y la trazabilidad (la posibilidad de reconstruir el historial de cada alumno y de cada cambio).
+
+En el sistema intervienen actores con necesidades y responsabilidades distintas, resumidos en la Tabla~\ref{tab:actores}. Dado que se tratan datos personales de menores, la privacidad y el control de acceso se consideran requisitos desde el diseño~\cite{ref02,ref03}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize\raggedright\arraybackslash}X>{\hsize=1.20\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Actor} & \textbf{Necesidad principal} & \textbf{Acceso previsto} \\
+\midrule
+Dirección & Supervisar el cumplimiento, los riesgos y las incidencias graves & Indicadores, auditoría e incidencias escaladas \\
+Coordinación & Mantener grupos, sesiones y autorizaciones, y gestionar incidencias & Vista operativa completa \\
+Monitorado & Pasar lista, registrar entregas e incidencias & Solo sus grupos y sus alumnos \\
+Administración & Altas, bajas, contactos e inscripciones & Datos administrativos, sin detalle de incidencias \\
+Familias y personas autorizadas & Mantener autorizaciones y recibir comunicaciones & Información de sus menores \\
+Alumnado & Participar en las actividades con seguridad & Sin acceso directo \\
+\bottomrule
+\end{tabularx}
+\caption{Actores del sistema}\label{tab:actores}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Gestión actual del problema}\label{sec:ctx-actual}
+
+El escenario de referencia es una gestión fragmentada. Las inscripciones se mantienen en hojas de cálculo, los monitores pasan lista en papel o en listas independientes, las autorizaciones de recogida llegan por correo electrónico o por mensajería y las incidencias se comunican por canales no centralizados. Esta situación es habitual cuando las actividades dependen de una asociación de familias o de una entidad externa, que no siempre tienen acceso a la plataforma de gestión académica del centro. Es también la situación que el estudiante vive en su trabajo como monitor de kárate en un colegio, donde la gestión de varios grupos de niños y de sus familias se realiza mediante WhatsApp y hojas de cálculo, sin un registro común de la asistencia, de las personas que recogen a cada niño ni de las incidencias.
+
+La fragmentación produce listas desactualizadas, dificulta confirmar si un alumno asistió o fue recogido por una persona autorizada y provoca la pérdida de información sobre incidencias. También impide controlar quién consulta los datos y durante cuánto tiempo se conservan, lo que entra en conflicto con los principios de minimización, seguridad y responsabilidad proactiva del RGPD~\cite{ref03}. Las pautas de seguridad para programas con menores recomiendan, precisamente, documentar la transición de custodia, la hora de entrada y salida y la identidad de quien recoge al menor~\cite{ref31}.
+
+\needspace{6\baselineskip}
+\section{Estado del arte}\label{sec:ctx-estado}
+
+Las soluciones que cubren, total o parcialmente, la gestión de las actividades extraescolares se agrupan en cuatro categorías.
+
+\needspace{4\baselineskip}
+\subsection*{Plataformas de gestión escolar}
+
+Son sistemas en la nube que integran la gestión académica, administrativa y económica del centro con la comunicación con las familias. Clickedu cubre la gestión tutorial, académica y administrativa, el control de asistencia con avisos a las familias por ausencias y retrasos, y un entorno de comunicación con ellas~\cite{refClickedu}. Alexia, de Educaria, ofrece una suite de gestión, comunicación y aprendizaje que integra servicios complementarios como el comedor, el transporte o las actividades extraescolares, sobre todo desde el punto de vista de la facturación y los cobros~\cite{refAlexia}. Estas plataformas resuelven bien la asistencia lectiva y la relación administrativa con las familias, pero no se centran en la custodia: no modelan quién está autorizado a recoger a cada alumno al final de una actividad ni bloquean una entrega no autorizada. Además, son productos propietarios con licencia por centro, y cuando las actividades dependen de la asociación de familias o de una entidad externa, estas no siempre tienen acceso a la plataforma del centro.
+
+\needspace{4\baselineskip}
+\subsection*{Soluciones específicas de recogida y asistencia}
+
+Algunos productos se centran precisamente en la recogida. BatOnRoute incluye el control de asistencia en actividades extraescolares y registra quién recoge al alumno, cuándo y con qué autorización~\cite{ref32}. Qualla gestiona los cambios de recogida, las autorizaciones y los avisos a las familias~\cite{ref33}. Su enfoque es el más próximo al del proyecto, pero cubren el momento de la recogida sin integrar el seguimiento de incidencias con sus actuaciones y comunicaciones. También son servicios propietarios en la nube, por lo que el centro no controla dónde residen los datos de los menores ni puede adaptar sus reglas.
+
+\needspace{4\baselineskip}
+\subsection*{CRM propietarios}
+
+Los CRM propietarios ofrecen un modelo de datos configurable y herramientas de automatización. Salesforce Education Cloud es el más próximo al dominio, ya que incorpora un modelo educativo con estudiantes, tutores y las relaciones entre ellos~\cite{ref11}. Microsoft Dynamics~365 combina CRM y ERP para empresas medianas y grandes~\cite{ref47}, y HubSpot CRM y Zoho CRM disponen de planes gratuitos con límites fijados por el fabricante~\cite{ref46,ref45}. Todos ellos requieren una suscripción o dependen de las condiciones del fabricante y alojan los datos en su nube, lo que dificulta su sostenibilidad económica en un centro sin presupuesto y el control de los datos de menores.
+
+\needspace{4\baselineskip}
+\subsection*{CRM de código abierto}
+
+Los CRM de código abierto pueden instalarse en un servidor propio y adaptarse sin coste de licencia. CiviCRM está orientado a entidades sin ánimo de lucro y gestiona eventos con participantes~\cite{ref44}; EspoCRM es un CRM ligero con entidades configurables~\cite{ref42}; Odoo Community es un conjunto de aplicaciones de gestión con un módulo de asistencia pensado para empleados~\cite{ref10,ref48}; SuiteCRM~8 permite crear módulos, relaciones, reglas y permisos por registro~\cite{ref05,ref07,ref08}, y Vtiger dispone de una edición abierta con licencia propia~\cite{ref43}. Ninguno incluye de partida el dominio escolar, por lo que todos exigen diseñar el modelo de datos y las reglas.
+
+La Tabla~\ref{tab:estado} compara las cuatro categorías con las necesidades del proyecto.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\hsize=1.20\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Necesidad} & \textbf{Gestión escolar} & \textbf{Recogida específica} & \textbf{CRM propietario} & \textbf{CRM abierto} \\
+\midrule
+Asistencia por sesión de actividad & Parcial (asistencia lectiva) & Sí & Configurable & Configurable \\
+Custodia con autorización vigente & No & Sí & Configurable & Configurable \\
+Incidencias con actuaciones y comunicación & Parcial & No & Configurable & Configurable \\
+Permisos por grupo de actividad & Parcial & Parcial & Sí & Sí (según producto) \\
+Reglas de integridad propias & No & No & Sí & Sí \\
+Datos alojados por el centro & No & No & No & Sí \\
+Sin coste de licencia & No & No & No (o con límites) & Sí \\
+\bottomrule
+\end{tabularx}
+\caption{Estado del arte frente a las necesidades del proyecto}\label{tab:estado}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Aportación del proyecto frente a las soluciones existentes}\label{sec:ctx-aportacion}
+
+Estos antecedentes confirman que la necesidad es real, pero ninguna de las soluciones existentes la cubre por completo. El proyecto se distingue de ellas en los siguientes aspectos:
+
+\begin{itemize}
+  \item \textbf{Integración de los tres procesos.} Asistencia, custodia e incidencias comparten un mismo modelo de información centrado en el alumno, de modo que una entrega bloqueada abre una incidencia y una comunicación solo puede dirigirse a una persona autorizada sobre el alumno afectado. Las soluciones existentes cubren uno o dos de estos procesos por separado.
+  \item \textbf{Reglas de integridad especificadas y verificables.} Las reglas del dominio se expresan formalmente en OCL y se implementan en el mecanismo más próximo a los datos: restricciones de la base de datos o logic hooks. Cada regla tiene una prueba automática que comprueba su cumplimiento.
+  \item \textbf{Control de los datos por parte del centro.} La solución es gratuita, de código abierto y se instala en un servidor que controla el centro o su proveedor, lo que facilita cumplir el RGPD en el tratamiento de datos de menores.
+  \item \textbf{Permisos por grupo de actividad.} Cada monitor solo accede a los registros de sus grupos, y un monitor sin grupos no accede a ninguno. Las plataformas escolares organizan los permisos por curso o por función, no por grupo de una actividad que puede organizar una entidad externa.
+  \item \textbf{Reproducibilidad.} El entorno, el paquete de extensión y las pruebas se construyen con scripts publicados, por lo que otro centro puede reproducir la instalación y verificar su comportamiento.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\section{Objetivos y alcance}\label{sec:ctx-objetivos}
+
+El objetivo general es analizar el sistema de información de las actividades extraescolares de un centro de primaria, seleccionar la plataforma CRM más adecuada y construir una adaptación que permita controlar la asistencia, mantener la trazabilidad de la custodia y gestionar incidencias con seguridad, privacidad y evidencia verificable. Este objetivo se concreta en nueve requisitos funcionales (RF01--RF09, siete de ellos obligatorios) y seis requisitos no funcionales especificados con fichas Volere~\cite{ref37} sobre el modelo de calidad ISO/IEC 25010~\cite{ref12}.
+
+Quedan fuera del alcance la gestión académica, la facturación, la contratación de monitores, la aplicación móvil nativa y la biometría. El prototipo trabaja exclusivamente con datos sintéticos y no envía comunicaciones reales; una puesta en producción requeriría un análisis de riesgos, un acuerdo con el responsable del tratamiento y una validación jurídica.
+
+\needspace{6\baselineskip}
+\section{Tecnologías utilizadas y justificación}\label{sec:ctx-tecnologias}
+
+La estrategia elegida en GEP fue adaptar una plataforma existente en lugar de mantener herramientas ofimáticas o desarrollar una aplicación a medida, puesto que permite concentrar el esfuerzo en el modelo de custodia e incidencias y reutilizar capacidades maduras de usuarios, permisos y auditoría. La Tabla~\ref{tab:tecnologias} justifica cada tecnología del prototipo.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.70\hsize\raggedright\arraybackslash}X>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.85\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Tecnología} & \textbf{Versión} & \textbf{Justificación} \\
+\midrule
+SuiteCRM & 8.10.2 & CRM de código abierto con licencia AGPLv3, sin edición comercial, que permite crear módulos, relaciones, reglas y permisos por registro sin modificar el núcleo~\cite{ref06,ref07,ref08}. Resultado del proceso de selección del capítulo~\ref{sec:alt}. \\
+MariaDB & 10.11 & Sistema gestor libre admitido por SuiteCRM~8.10~\cite{ref53}. Hace cumplir restricciones \texttt{CHECK} y admite columnas generadas con índice único~\cite{ref52}, que implementan las reglas de integridad del diseño físico. \\
+PHP y Apache & 8.3 y 2.4 & Entorno de ejecución que requiere SuiteCRM; las reglas de negocio se implementan como logic hooks en PHP~\cite{ref50}. \\
+Ubuntu en WSL2 & 24.04 & Entorno local que reproduce el despliegue en un servidor Linux sin coste adicional y sin datos reales. \\
+Python & 3.12 & Generación del paquete de SuiteCRM a partir de la definición del modelo, para que el código siga directamente el diseño lógico. \\
+Git y GitHub & -- & Control de versiones con \textit{commits} frecuentes y repositorio público del código y de la memoria. \\
+\LaTeX{} (Tectonic) & 0.17 & Redacción de la memoria y de este informe con numeración, referencias y bibliografía coherentes. \\
+\bottomrule
+\end{tabularx}
+\caption{Tecnologías del proyecto y justificación}\label{tab:tecnologias}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Sostenibilidad}\label{sec:ctx-sostenibilidad}
+
+El informe inicial de sostenibilidad valora el proyecto en tres dimensiones. En la dimensión económica, el coste profesional equivalente del TFG se estimó en 12.501,58~€, sin licencias de pago gracias al uso de software libre; el beneficio esperado para el centro es reducir el tiempo dedicado a buscar, conciliar y corregir información dispersa, aunque este ahorro solo podrá cuantificarse con datos de un centro real. En la dimensión ambiental, el consumo estimado del equipo durante las 495 horas de trabajo es de 29,7~kWh, y se ha reducido reutilizando el ordenador existente y trabajando en local con datos sintéticos.
+
+La dimensión social es la más relevante. Una asistencia o una entrega mal documentadas pueden afectar a la seguridad de un menor y a la confianza de las familias. El sistema aporta una ficha común, permisos limitados por rol y un historial verificable, sin sustituir la decisión humana ante una recogida excepcional: una entrega no autorizada se bloquea y se escala a coordinación. Los riesgos identificados son el aumento de la carga de trabajo del monitor y la exclusión de personas con menor competencia digital, que se abordarán con vistas simplificadas y una prueba de tareas con usuarios.

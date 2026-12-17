@@ -1,0 +1,45 @@
+\chapter{Iniciativa y toma de decisiones}\label{sec:ini}
+
+Este capítulo describe el origen del proyecto, las decisiones más relevantes tomadas durante su desarrollo y su justificación, la iniciativa con la que se ha abordado el trabajo y los obstáculos que han surgido y cómo se han superado.
+
+\needspace{6\baselineskip}
+\section{Origen del proyecto}\label{sec:ini-origen}
+
+El proyecto nace de un problema real del estudiante. Además de cursar el grado, trabaja como monitor de kárate en un colegio, donde se encarga de varios grupos de niños. La gestión de los alumnos y de sus familias se realiza mediante WhatsApp y hojas de cálculo, sin un sistema que centralice la asistencia, las personas que recogen a cada niño o las incidencias. Esta experiencia directa es la que se describe como escenario de referencia en el apartado~\ref{sec:ctx-actual}.
+
+La iniciativa de partida fue del estudiante, que propuso a la directora desarrollar un TFG sobre un sistema ERP o CRM. Al exponerle el problema de su trabajo, la directora propuso orientar el proyecto hacia la selección y adaptación de un CRM para el control seguro de las actividades extraescolares en primaria. El tema combina así una necesidad que el estudiante conoce de primera mano con los contenidos de la especialidad de Sistemas de Información.
+
+\needspace{6\baselineskip}
+\section{Decisiones tomadas y su justificación}\label{sec:ini-decisiones}
+
+\textbf{Trabajar con datos ficticios en lugar de con el colegio.} La primera opción para validar el proyecto era hacerlo con el colegio en el que trabaja el estudiante. Sin embargo, esa colaboración habría supuesto tratar información muy sensible de menores y de sus familias: nombres completos, fechas de nacimiento, domicilios, teléfonos, correos electrónicos, documentos de identidad y datos de salud como las alergias. Como el proyecto iba a publicarse en un repositorio abierto, el estudiante decidió no utilizar esos datos y trabajar exclusivamente con datos ficticios, priorizando la seguridad de los niños sobre la comodidad de disponer de un caso real. Esta decisión es coherente con el principio de minimización del RGPD~\cite{ref03} y con las recomendaciones de la AEPD para los centros educativos~\cite{ref02}, y su consecuencia, el carácter exploratorio de la validación con usuarios, se declara de forma explícita en el informe.
+
+\textbf{Exigir una solución gratuita.} Desde el inicio, el estudiante decidió que el CRM resultante debía ser gratuito, de modo que cualquier centro, asociación de familias o entidad pequeña pudiera utilizarlo sin pagar licencias. Esta decisión se convirtió en el criterio eliminatorio del proceso de selección (apartado~\ref{sec:alt-seleccion}) y condicionó todas las decisiones técnicas posteriores, ya que solo se han utilizado capacidades disponibles en la versión libre de SuiteCRM.
+
+\textbf{Publicar el proyecto en GitHub.} Siguiendo el ejemplo de otros compañeros de la carrera, el estudiante decidió crear un repositorio en GitHub. Al tratarse de un CRM pensado para que cualquiera pueda usarlo, compartirlo de forma pública era la consecuencia lógica de la decisión anterior. El repositorio se ha utilizado también como herramienta de seguimiento: el trabajo se ha ido registrando mediante \textit{commits} periódicos, con una convención que indica el tipo de cambio y la semana del proyecto.
+
+\textbf{Decisiones de diseño e implementación.} Durante el desarrollo se han tomado otras decisiones técnicas, cada una con su justificación documentada en la memoria. Entre ellas destacan la inscripción de los alumnos en grupos y no en actividades, que resolvió una incoherencia entre la memoria y uno de los casos de uso; el registro de las correcciones de asistencia en la auditoría, que permite mantener un único registro por alumno y sesión sin perder el valor anterior; la generación del paquete de SuiteCRM a partir de un modelo, que adelantó la implementación, y la redacción de la memoria en \LaTeX{}, que mantiene coherentes la numeración y las referencias.
+\needspace{6\baselineskip}
+\section{Uso de herramientas de inteligencia artificial}\label{sec:ini-ia}
+
+El estudiante ha utilizado un asistente de inteligencia artificial (Claude) como herramienta de apoyo en dos momentos del proyecto. Al principio lo utilizó para elaborar las figuras: el estudiante definía qué debía mostrar cada diagrama y el asistente generaba la imagen, de modo que el contenido y la idea de cada figura son propios y la herramienta ha actuado como ilustradora. Más adelante, por recomendación de la directora, lo utilizó para mejorar la redacción de explicaciones ya escritas, con el objetivo de hacerlas más claras y formales sin modificar su contenido. Las decisiones, el análisis y la responsabilidad sobre el resultado corresponden al estudiante.
+
+\needspace{6\baselineskip}
+\section{Iniciativa en la realización del trabajo}\label{sec:ini-iniciativa}
+
+El trabajo ha ido más allá de lo exigido por la planificación en varios aspectos. Se han desarrollado scripts que instalan el entorno completo, generan e instalan el paquete, cargan datos de demostración, ejecutan las pruebas y compilan la memoria, de modo que cualquier persona puede reproducir el trabajo a partir del repositorio. Las reglas que tienen un mecanismo en la base de datos se verifican dos veces, en la aplicación y escribiendo directamente en la base de datos, para comprobar que la protección no depende de la interfaz. La lista de candidatos del proceso de selección se amplió de tres a nueve CRM y se añadió un análisis de sensibilidad que la planificación no preveía. Además, durante el diseño se revisó críticamente el trabajo de fases anteriores y se corrigieron errores propios, como la afirmación de que el esquema estaba estrictamente en tercera forma normal o referencias a requisitos que no estaban definidos en la memoria.
+
+\needspace{6\baselineskip}
+\section{Obstáculos y su superación}\label{sec:ini-obstaculos}
+
+\textbf{Compaginar el TFG con el trabajo.} El principal obstáculo ha sido compaginar el proyecto con el trabajo de monitor. Los martes y los jueves hay tres turnos de niños: en el primero el estudiante es el monitor principal y en los otros dos es ayudante. Para poder avanzar en el TFG, se ha ausentado de algunos turnos en los que era ayudante, pero nunca de uno en el que fuera el responsable del grupo, porque el trabajo con los niños es también una prioridad y una responsabilidad. Esta organización ha permitido mantener el ritmo del proyecto sin desatender a los alumnos a su cargo.
+
+\textbf{La semana de exámenes.} La coincidencia con un examen de inglés supuso una carga adicional. Durante esa semana, el estudiante concentró su tiempo en los estudios, el trabajo y el TFG, dejando de lado de forma puntual la vida personal, lo que le permitió afrontar toda la carga sin retrasar la planificación.
+
+\textbf{La validación sin un centro colaborador.} La decisión de no trabajar con datos reales impidió validar el proceso con un centro. Se aplicó el plan alternativo previsto para el riesgo R3: los requisitos se validaron con la directora y con las guías de la AEPD y de seguridad infantil, se generó un conjunto de datos ficticios y la prueba de usabilidad se plantea como exploratoria.
+
+\textbf{Las correcciones de la directora.} La revisión del diseño exigió reestructurar el proceso de selección y perfeccionar el diseño de la base de datos. Las correcciones se aplicaron por completo, lo que supuso ampliar la lista de candidatos y desarrollar el diseño en sus tres niveles, con un coste de una semana sobre el hito de selección que no afectó a la fecha final.
+
+\textbf{Obstáculos técnicos.} Durante la implementación surgieron varios problemas que se resolvieron con soluciones documentadas. La unicidad de los registros era incompatible con el borrado lógico de SuiteCRM, y se resolvió con columnas generadas que solo toman valor en los registros activos. MariaDB rechazaba las columnas de tipo \texttt{CHAR} dentro de esas columnas generadas; se investigó la causa, se probaron alternativas y se adoptó \texttt{RTRIM}. SuiteCRM creaba las tablas con el juego de caracteres \texttt{utf8mb3}, y se preparó un script que convierte la base de datos a \texttt{utf8mb4}. Por último, los fallos intermitentes de conexión del entorno local se diagnosticaron como un efecto del apagado automático de WSL y se resolvieron con una espera que comprueba la conexión real.
+
+En ningún caso los obstáculos han obligado a reducir el alcance obligatorio. Los tres procesos de seguridad infantil están implementados y verificados, y el proyecto mantiene la fecha final prevista.

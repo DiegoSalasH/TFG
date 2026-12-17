@@ -3,9 +3,9 @@
 
 \chapter{Especificación}\label{sec:4}
 
-Este apartado especifica el producto mínimo del TFG para la gestión segura de actividades extraescolares de primaria. Toma como línea base los requisitos del apartado~\ref{sec:1-3-4} y concreta el comportamiento del sistema mediante casos de uso~\cite{ref36}, un modelo conceptual en UML~\cite{ref35}, restricciones de integridad en OCL~\cite{ref34}, historias de usuario~\cite{ref38} y pruebas. Los requisitos no funcionales se especifican con fichas Volere en el apartado~\ref{sec:1-3-4}. Todos los ejemplos de validación usan datos sintéticos.
+\cambio{En este capítulo se} especifica el producto mínimo del TFG \cambio{orientado a} la gestión segura de \cambio{las} actividades extraescolares de \cambio{educación} primaria. \cambio{La especificación parte,} como línea \cambio{base, de} los requisitos \cambio{definidos en el} apartado~\ref{sec:1-3-4} y \cambio{precisa} el comportamiento del sistema mediante casos de uso~\cite{ref36}, un modelo conceptual en UML~\cite{ref35}, restricciones de integridad \cambio{expresadas} en OCL~\cite{ref34}, historias de usuario~\cite{ref38} y \cambio{un conjunto de} pruebas. Los requisitos no funcionales se especifican \cambio{mediante} fichas Volere en el \cambio{propio} apartado~\ref{sec:1-3-4}. Todos los ejemplos de validación \cambio{emplean} datos sintéticos.
 
-La especificación cubre la información de alumnos, contactos y autorizaciones; la preparación de sesiones; el registro de asistencia; la custodia y entrega; la gestión y comunicación de incidencias; y la consulta de historial con control de permisos. RF08 y RF09 se mantienen como incrementos posteriores: intercambio CSV autorizado, indicadores agregados y un portal familiar limitado.
+\cambio{El alcance de la} especificación \cambio{comprende} la información de alumnos, contactos y \cambio{autorizaciones,} la preparación de \cambio{las sesiones,} el registro de \cambio{la asistencia,} la custodia y \cambio{la entrega de los alumnos,} la gestión y \cambio{la} comunicación de \cambio{incidencias y, por último,} la consulta \cambio{del} historial con control de permisos. \cambio{Los requisitos} RF08 y RF09 se \cambio{reservan para} incrementos \cambio{posteriores, que incluyen el} intercambio \cambio{autorizado de ficheros CSV, los} indicadores agregados y un portal familiar \cambio{de acceso} limitado.
 
 \begin{table}[H]
 \centering\small
@@ -13,9 +13,9 @@ La especificación cubre la información de alumnos, contactos y autorizaciones;
 \toprule
 \rowcolor{cabeceratabla} \textbf{Elemento} & \textbf{Tratamiento en la especificación} \\
 \midrule
-Requisitos funcionales & Se detallan en casos de uso, historias de usuario, modelo conceptual y restricciones OCL. \\
-Requisitos no funcionales & Se detallan en el apartado~\ref{sec:1-3-4} mediante fichas Volere con criterio de aceptación y método de evaluación. \\
-Validación & Se define una evidencia por requisito con escenarios sintéticos y perfiles incompatibles. \\
+Requisitos funcionales & Se \cambio{desarrollan mediante} casos de uso, historias de usuario, \cambio{el} modelo conceptual y \cambio{las} restricciones OCL. \\
+Requisitos no funcionales & Se \cambio{desarrollan} en el apartado~\ref{sec:1-3-4} mediante fichas Volere \cambio{que incluyen un} criterio de aceptación y \cambio{un} método de evaluación. \\
+Validación & Se \cambio{establece} una evidencia \cambio{para cada requisito, basada en} escenarios sintéticos y \cambio{en} perfiles \cambio{de usuario} incompatibles. \\
 \bottomrule
 \end{tabularx}
 \caption{Enfoque de especificación}\label{tab:23}
@@ -24,7 +24,7 @@ Validación & Se define una evidencia por requisito con escenarios sintéticos y
 \needspace{6\baselineskip}
 \section{Modelo de casos de uso}\label{sec:4-1}
 
-El modelo recoge los actores operativos del centro. Administración prepara los datos de alumnos e inscripciones; el monitor registra los hechos de la sesión; coordinación resuelve excepciones, incidencias y comunicaciones; y dirección consulta únicamente la información escalada o agregada. La familia participa como destinataria autorizada de comunicaciones y como fuente de actualización de autorizaciones, sin acceso a información ajena.
+El modelo \cambio{de casos de uso} recoge los actores \cambio{que intervienen en la operativa} del centro. \cambio{El personal de administración} prepara los datos de \cambio{los} alumnos \cambio{y de las} inscripciones; el monitor registra los hechos \cambio{que se producen durante} la sesión; \cambio{la} coordinación resuelve \cambio{las} excepciones, \cambio{las} incidencias y \cambio{las comunicaciones,} y \cambio{la} dirección consulta \cambio{exclusivamente} la información escalada o agregada. La familia \cambio{interviene} como destinataria autorizada de \cambio{las} comunicaciones y como \cambio{origen} de \cambio{las actualizaciones} de \cambio{las} autorizaciones, sin acceso a información \cambio{de otros alumnos.}
 
 \begin{figure}[H]
 \centering
@@ -32,7 +32,7 @@ El modelo recoge los actores operativos del centro. Administración prepara los 
 \caption[Diagrama de casos de uso del sistema]{Diagrama de casos de uso del sistema. Las líneas continuas unen cada caso de uso con su actor principal y las discontinuas, con los actores secundarios}\label{fig:3}
 \end{figure}
 
-Los casos de uso se han agrupado de manera que cada requisito funcional obligatorio queda cubierto al menos una vez. La gestión de autorización prepara el control de custodia; la sesión genera la lista de asistencia; y una incidencia puede desencadenar una comunicación controlada.
+Los casos de uso se han agrupado de \cambio{forma} que cada requisito funcional obligatorio \cambio{quede cubierto, como mínimo, por uno de ellos. Entre los casos de uso existen dependencias: la} gestión de \cambio{las autorizaciones sienta las bases del} control de \cambio{custodia, la preparación de} la sesión genera la lista de \cambio{asistencia} y \cambio{el registro de} una incidencia puede \cambio{dar lugar a} una comunicación controlada.
 
 \needspace{14\baselineskip}
 \subsection{Casos de uso, actores y requisitos cubiertos}\label{sec:4-1-1}
@@ -58,7 +58,7 @@ CU07 & Consultar historial autorizado & Coordinación / dirección & RF07 \\
 \needspace{6\baselineskip}
 \subsection{Descripción de los casos de uso}\label{sec:4-1-2}
 
-Cada caso de uso se describe con una ficha~\cite{ref36}. Las extensiones representan alternativas o errores que se apartan del flujo principal y se identifican con el número del paso al que sustituyen. Los flujos no sustituyen las reglas de autorización, que se verifican además con las restricciones OCL y las pruebas del apartado~\ref{sec:4-5}.
+Cada caso de uso se describe \cambio{mediante} una ficha~\cite{ref36}. Las extensiones representan \cambio{las} alternativas o \cambio{situaciones de error} que se apartan del flujo principal y se identifican con el número del paso al que sustituyen. Los flujos \cambio{descritos} no \cambio{reemplazan} las reglas de autorización, que se verifican \cambio{adicionalmente mediante} las restricciones OCL y las pruebas del apartado~\ref{sec:4-5}.
 
 \needspace{22\baselineskip}
 \subsubsection{CU01 Gestionar ficha y autorizaciones}\label{sec:4-1-2-1}
@@ -93,7 +93,7 @@ Requisitos & RF01, RNF01, RNF02 \\
 Actor principal & Coordinación \\
 Actor secundario & Monitor \\
 Precondición & La actividad, el grupo y las inscripciones existen y están actualizados. \\
-Flujo principal & 1. La coordinación selecciona actividad y grupo. \newline 2. Crea la sesión con fecha, hora de inicio y fin. \newline 3. El sistema valida que el inicio sea anterior al fin. \newline 4. El sistema genera la lista desde las inscripciones activas de la actividad. \newline 5. La coordinación publica la sesión para el monitor asignado. \\
+Flujo principal & 1. La coordinación selecciona \cambio{la} actividad y \cambio{el} grupo. \newline 2. Crea la sesión con \cambio{su fecha y sus horas} de inicio y \cambio{de} fin. \newline 3. El sistema valida que el inicio sea anterior al fin. \newline 4. El sistema genera la lista desde las inscripciones activas de la actividad. \newline 5. La coordinación publica la sesión para el monitor asignado. \\
 Extensiones & 3a. El intervalo de la sesión no es válido: el sistema no permite crearla. \newline 4a. Una inscripción está cancelada o pertenece a otra actividad: no se incorpora a la lista. \\
 Postcondición & La sesión queda preparada con una lista coherente de alumnos previstos. \\
 Requisitos & RF02, RNF01, RNF02 \\
@@ -114,7 +114,7 @@ Requisitos & RF02, RNF01, RNF02 \\
 Actor principal & Monitor \\
 Actor secundario & Coordinación \\
 Precondición & Existe una sesión publicada, el monitor está asignado y el alumno figura en la lista. \\
-Flujo principal & 1. El monitor abre la sesión. \newline 2. Selecciona el estado de cada alumno: presente, ausente, retraso o ausencia justificada. \newline 3. Añade motivo cuando el estado lo requiere. \newline 4. El sistema registra hora y usuario. \newline 5. El monitor confirma el resumen de la sesión. \\
+Flujo principal & 1. El monitor abre la sesión. \newline 2. Selecciona el estado de cada alumno: presente, ausente, retraso o ausencia justificada. \newline 3. \cambio{Indica el} motivo cuando el estado lo requiere. \newline 4. El sistema registra \cambio{la} hora y \cambio{el} usuario. \newline 5. El monitor confirma el resumen de la sesión. \\
 Extensiones & 2a. Ya existe un registro para el mismo alumno y sesión: el sistema muestra el registro existente y permite una corrección trazable. \newline 3a. El estado requiere motivo y este falta: el sistema solicita completarlo. \\
 Postcondición & Cada alumno de la lista tiene un estado controlado y no hay duplicados activos para la misma sesión. \\
 Requisitos & RF03, RNF01, RNF02, RNF06 \\
@@ -135,7 +135,7 @@ Requisitos & RF03, RNF01, RNF02, RNF06 \\
 Actor principal & Monitor \\
 Actor secundario & Coordinación; persona autorizada \\
 Precondición & La sesión ha finalizado o está en fase de entrega; el alumno figura como presente o requiere revisión. \\
-Flujo principal & 1. El monitor selecciona al alumno pendiente de entrega. \newline 2. Selecciona o identifica a la persona receptora. \newline 3. El sistema consulta una autorización activa y vigente para ese alumno. \newline 4. Comprueba que no existe otra entrega confirmada. \newline 5. Registra hora, responsable y resultado de la entrega. \newline 6. Muestra confirmación al monitor. \\
+Flujo principal & 1. El monitor selecciona al alumno pendiente de entrega. \newline 2. Selecciona o identifica a la persona receptora. \newline 3. El sistema consulta una autorización activa y vigente para ese alumno. \newline 4. Comprueba que no existe otra entrega confirmada. \newline 5. \cambio{El sistema registra la} hora, \cambio{el} responsable y \cambio{el} resultado de la entrega. \newline 6. \cambio{El sistema muestra una} confirmación al monitor. \\
 Extensiones & 3a. La persona no está autorizada o la autorización está vencida: el sistema bloquea la entrega y registra la excepción. \newline 4a. Ya existe una entrega confirmada: el sistema impide una segunda confirmación y muestra el historial. \\
 Postcondición & La entrega autorizada queda asociada a alumno, sesión, receptor y responsable; una excepción queda escalada. \\
 Requisitos & RF04, RNF01, RNF02, RNF06 \\
@@ -154,9 +154,9 @@ Requisitos & RF04, RNF01, RNF02, RNF06 \\
 \rowcolor{cabeceratabla} \textbf{Campo} & \textbf{Especificación} \\
 \midrule
 Actor principal & Monitor \\
-Actor secundario & Coordinación; dirección si se escala \\
+Actor secundario & Coordinación; dirección \cambio{en caso de escalado} \\
 Precondición & El usuario pertenece al ámbito de la actividad o sesión relacionada. \\
-Flujo principal & 1. El usuario abre una incidencia y selecciona tipo y prioridad. \newline 2. Describe el hecho de forma objetiva y lo vincula a alumno o sesión cuando procede. \newline 3. El sistema asigna estado inicial y conserva autor y fecha. \newline 4. Coordinación asigna responsable y registra la actuación o el escalado. \newline 5. Coordinación cierra la incidencia cuando la actuación está documentada. \\
+Flujo principal & 1. El usuario abre una incidencia y selecciona \cambio{su} tipo y \cambio{su} prioridad. \newline 2. Describe el hecho de forma objetiva y lo vincula a alumno o sesión cuando procede. \newline 3. El sistema asigna estado inicial y conserva autor y fecha. \newline 4. \cambio{La coordinación} asigna \cambio{un} responsable y registra la actuación o el escalado. \newline 5. \cambio{La coordinación} cierra la incidencia cuando la actuación está documentada. \\
 Extensiones & 2a. Falta la información mínima: el sistema solicita completar tipo, prioridad y descripción. \newline 5a. No existe responsable o actuación: el sistema no permite cerrar la incidencia. \\
 Postcondición & La incidencia mantiene su secuencia de estados, responsables y actuaciones. \\
 Requisitos & RF05, RNF01, RNF02 \\
@@ -177,7 +177,7 @@ Requisitos & RF05, RNF01, RNF02 \\
 Actor principal & Coordinación \\
 Actor secundario & Familia o persona autorizada \\
 Precondición & Existe una incidencia registrada y la coordinación tiene permiso para decidir la comunicación. \\
-Flujo principal & 1. Coordinación revisa prioridad, actuaciones y destinatarios posibles. \newline 2. Selecciona el destinatario autorizado y el canal permitido. \newline 3. Redacta o valida el mensaje con la información necesaria. \newline 4. El sistema registra el envío, la fecha y el usuario responsable. \newline 5. Registra el acuse cuando se recibe. \\
+Flujo principal & 1. \cambio{La coordinación} revisa \cambio{la} prioridad, \cambio{las} actuaciones y \cambio{los posibles destinatarios.} \newline 2. Selecciona el destinatario autorizado y el canal permitido. \newline 3. Redacta o valida el mensaje con la información necesaria. \newline 4. El sistema registra el envío, la fecha y el usuario responsable. \newline 5. \cambio{El sistema registra} el acuse \cambio{de recibo} cuando se recibe. \\
 Extensiones & 2a. El destinatario no está vinculado o autorizado: el sistema impide el envío. \newline 3a. El mensaje contiene datos fuera del ámbito: la coordinación debe revisarlo antes de confirmar. \\
 Postcondición & La comunicación queda vinculada a la incidencia y a un destinatario identificable. \\
 Requisitos & RF06, RNF01, RNF02 \\
@@ -210,11 +210,11 @@ Requisitos & RF07, RNF01, RNF02 \\
 \needspace{6\baselineskip}
 \section{Modelo conceptual y restricciones de integridad}\label{sec:4-2}
 
-El modelo conceptual identifica la información mínima que debe configurarse o extenderse en el CRM. El alumno es la entidad protegida; las autorizaciones, inscripciones y eventos se vinculan a él para poder reconstruir el historial de cada sesión sin depender de conversaciones privadas o listas duplicadas.
+El modelo conceptual identifica la información mínima que \cambio{es necesario configurar} o \cambio{extender} en el CRM. El alumno \cambio{constituye} la entidad \cambio{protegida, y a él se vinculan} las autorizaciones, \cambio{las} inscripciones y \cambio{los eventos, de modo que} el historial de cada sesión \cambio{pueda reconstruirse} sin depender de conversaciones privadas \cambio{ni de} listas duplicadas.
 
-La Figura~\ref{fig:4} representa las siete entidades del diccionario (Tabla~\ref{tab:32}) como un diagrama de clases UML~\cite{ref35}, con los mismos nombres de atributos y relaciones que usan las restricciones OCL del apartado~\ref{sec:4-2-2}. El contacto y el usuario aparecen solo como tipos de atributo; el diseño conceptual del apartado~\ref{sec:dis-conceptual} los convierte en clases y completa el modelo con las actividades, los grupos, las inscripciones y las actuaciones.
+La Figura~\ref{fig:4} representa las siete entidades del diccionario (Tabla~\ref{tab:32}) \cambio{mediante} un diagrama de clases UML~\cite{ref35}, con los mismos nombres de atributos y \cambio{de asociaciones} que \cambio{emplean} las restricciones OCL del apartado~\ref{sec:4-2-2}. El contacto y el usuario \cambio{figuran únicamente} como tipos de atributo; el diseño conceptual del apartado~\ref{sec:dis-conceptual} los \cambio{transforma} en clases y completa el modelo con las actividades, los grupos, las inscripciones y las actuaciones.
 
-\begin{sidewaysfigure}
+\begin{sidewaysfigure}\paginahorizontal
 \centering
 \includegraphics[width=\textheight,height=0.92\textwidth,keepaspectratio]{imagenes/modelo_conceptual.png}
 \caption[Modelo conceptual de asistencia, custodia e incidencias]{Modelo conceptual de asistencia, custodia e incidencias (diagrama de clases UML de la especificación)}\label{fig:4}
@@ -244,7 +244,7 @@ Comunicación & Registra los avisos vinculados a una incidencia. & Canal, destin
 \needspace{6\baselineskip}
 \subsection{Restricciones OCL propuestas}\label{sec:4-2-2}
 
-Las expresiones OCL~\cite{ref34} actúan como una especificación de integridad. Si la plataforma CRM no permite ejecutarlas de forma directa, se traducirán a validaciones de formulario, reglas de flujo o pruebas automatizadas equivalentes.
+Las expresiones OCL~\cite{ref34} \cambio{constituyen} una especificación \cambio{formal} de \cambio{la integridad de los datos. En caso de que} la plataforma CRM no \cambio{permita} ejecutarlas \cambio{directamente,} se traducirán a validaciones de formulario, reglas de flujo \cambio{de trabajo} o pruebas automatizadas equivalentes.
 
 \begin{table}[H]
 \centering\small
@@ -268,7 +268,7 @@ OCL08 & Comunicación con destinatario & {\footnotesize\ttfamily context Comunic
 \needspace{6\baselineskip}
 \section{Historias de usuario}\label{sec:4-4}
 
-Las historias de usuario~\cite{ref38} convierten los requisitos y casos de uso en elementos verificables del backlog. La trazabilidad indica el caso de uso, los requisitos relacionados y la prioridad definida en el apartado~\ref{sec:1-3-4}. Los criterios de aceptación se comprobarán con las pruebas del apartado~\ref{sec:4-5}.
+Las historias de usuario~\cite{ref38} \cambio{traducen} los requisitos y \cambio{los} casos de uso en elementos verificables del \cambio{\textit{backlog}.} La \cambio{columna de} trazabilidad indica el caso de uso, los requisitos relacionados y la prioridad \cambio{establecida} en el apartado~\ref{sec:1-3-4}. Los criterios de aceptación se \cambio{verificarán mediante} las pruebas del apartado~\ref{sec:4-5}.
 
 \begin{table}[H]
 \centering\small
@@ -277,8 +277,8 @@ Las historias de usuario~\cite{ref38} convierten los requisitos y casos de uso e
 \rowcolor{cabeceratabla} \textbf{ID} & \textbf{Historia y criterio de aceptación} & \textbf{Trazabilidad} \\
 \midrule
 HU01 & Como personal de administración, quiero crear o actualizar la ficha de un alumno y sus contactos para evitar listas separadas. \newline Criterio de aceptación: No se guarda una ficha sin identificador, nombre ni contacto responsable. & CU01 · RF01 · M \\
-HU02 & Como coordinación, quiero registrar una autorización con vigencia para identificar quién puede recoger al alumno. \newline Criterio de aceptación: Una autorización vencida o revocada no aparece como válida en la entrega. & CU01 · RF01 · M \\
-HU03 & Como coordinación, quiero crear una sesión y generar su lista desde las inscripciones activas. \newline Criterio de aceptación: La lista excluye inscripciones canceladas y alumnos de otra actividad. & CU02 · RF02 · M \\
+HU02 & Como \cambio{responsable de} coordinación, quiero registrar una autorización con vigencia para identificar quién puede recoger al alumno. \newline Criterio de aceptación: Una autorización vencida o revocada no aparece como válida en la entrega. & CU01 · RF01 · M \\
+HU03 & Como \cambio{responsable de} coordinación, quiero crear una sesión y generar su lista desde las inscripciones activas. \newline Criterio de aceptación: La lista excluye inscripciones canceladas y alumnos de otra actividad. & CU02 · RF02 · M \\
 HU04 & Como monitor, quiero registrar presencia, ausencia, retraso o ausencia justificada con motivo. \newline Criterio de aceptación: El registro conserva estado, hora y usuario; no hay duplicados por alumno y sesión. & CU03 · RF03 · M \\
 HU05 & Como monitor, quiero seleccionar una persona autorizada al finalizar una sesión para registrar una entrega segura. \newline Criterio de aceptación: La entrega queda asociada a sesión, alumno, receptor, hora y responsable. & CU04 · RF04 · M \\
 HU06 & Como monitor, quiero bloquear una persona no autorizada y escalar el caso sin decidirlo de forma autónoma. \newline Criterio de aceptación: No se confirma la entrega; la excepción queda registrada y escalada. & CU04 · RF04 · M \\
@@ -294,9 +294,9 @@ HU07 & Como monitor, quiero abrir una incidencia con tipo, prioridad y descripci
 \toprule
 \rowcolor{cabeceratabla} \textbf{ID} & \textbf{Historia y criterio de aceptación} & \textbf{Trazabilidad} \\
 \midrule
-HU08 & Como coordinación, quiero registrar la actuación y el escalado de una incidencia. \newline Criterio de aceptación: El cierre exige responsable y actuación documentada. & CU05 · RF05 · M \\
-HU09 & Como coordinación, quiero decidir y dejar constancia de la comunicación de una incidencia. \newline Criterio de aceptación: La comunicación registra destinatario, canal, envío y acuse cuando exista. & CU06 · RF06 · M \\
-HU10 & Como coordinación, quiero reconstruir la secuencia de una sesión ante una consulta. \newline Criterio de aceptación: El historial muestra asistencia, entrega, incidencias y autores en orden temporal. & CU07 · RF07 · M \\
+HU08 & Como \cambio{responsable de} coordinación, quiero registrar la actuación y el escalado de una incidencia. \newline Criterio de aceptación: El cierre exige responsable y actuación documentada. & CU05 · RF05 · M \\
+HU09 & Como \cambio{responsable de} coordinación, quiero decidir y dejar constancia de la comunicación de una incidencia. \newline Criterio de aceptación: La comunicación registra destinatario, canal, envío y acuse cuando exista. & CU06 · RF06 · M \\
+HU10 & Como \cambio{responsable de} coordinación, quiero reconstruir la secuencia de una sesión ante una consulta. \newline Criterio de aceptación: El historial muestra asistencia, entrega, incidencias y autores en orden temporal. & CU07 · RF07 · M \\
 HU11 & Como monitor, quiero limitar mi acceso a los grupos asignados para proteger datos de menores. \newline Criterio de aceptación: Un monitor ajeno recibe acceso denegado y queda auditoría. & CU07 · RF07 · M \\
 HU12 & Como personal de administración, quiero importar un CSV validado y exportar solo el ámbito autorizado. \newline Criterio de aceptación: Se informan errores de filas y la exportación respeta permisos. & Incremento · RF08 · S \\
 HU13 & Como familiar autorizado, quiero consultar la información permitida de mi menor. \newline Criterio de aceptación: La vista no muestra información de otros alumnos ni incidencias no autorizadas. & Incremento · RF09 · C \\
@@ -308,7 +308,7 @@ HU13 & Como familiar autorizado, quiero consultar la información permitida de m
 \needspace{6\baselineskip}
 \section{Diseño de validación y trazabilidad}\label{sec:4-5}
 
-La matriz relaciona cada requisito del producto mínimo con una evidencia comprobable. Las pruebas se ejecutarán con datos sintéticos y registrarán fecha, versión, resultado esperado, resultado obtenido y defecto asociado cuando corresponda.
+La matriz \cambio{de pruebas asocia} cada requisito del producto mínimo \cambio{a} una evidencia \cambio{verificable.} Las pruebas se ejecutarán con datos sintéticos \cambio{y, para cada una, se} registrarán \cambio{la} fecha, \cambio{la} versión, \cambio{el} resultado esperado, \cambio{el} resultado obtenido \cambio{y, cuando proceda, el} defecto \cambio{asociado.}
 
 \begin{table}[H]
 \centering\small
@@ -333,5 +333,5 @@ P09 Calidad e incrementos & RNF01-RNF06, RF08-RF09, HU12-HU13 & Carga sintética
 \needspace{6\baselineskip}
 \subsection{Criterio de aceptación del prototipo}\label{sec:4-5-1}
 
-El producto mínimo será aceptable si RF01-RF07 dispone de evidencia de prueba superada, no existen defectos críticos abiertos, los perfiles incompatibles no acceden a datos ajenos y las restricciones de sesión, asistencia, entrega, incidencia y comunicación se cumplen en escenarios sintéticos. RF08 y RF09 podrán quedar como incremento posterior si no es posible validarlos con el mismo rigor dentro del calendario del TFG.
+El producto mínimo \cambio{se considerará} aceptable si \cambio{se cumplen las condiciones siguientes: los requisitos} RF01-RF07 \cambio{disponen} de \cambio{una} evidencia de prueba superada, no \cambio{quedan} defectos críticos abiertos, los perfiles incompatibles no acceden a datos ajenos y las restricciones \cambio{relativas a sesiones,} asistencia, \cambio{entregas, incidencias} y \cambio{comunicaciones} se \cambio{satisfacen} en \cambio{los} escenarios sintéticos. \cambio{Los requisitos} RF08 y RF09 podrán \cambio{posponerse a un} incremento posterior si no \cambio{resulta} posible validarlos con el mismo rigor dentro del calendario del TFG.
 

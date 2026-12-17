@@ -1,0 +1,43 @@
+\chapter{Metodología y rigor}\label{sec:met}
+
+\needspace{6\baselineskip}
+\section{Metodología prevista}\label{sec:met-prevista}
+
+La fase GEP definió un ciclo de vida iterativo e incremental apoyado en Kanban, con un \textit{backlog} ordenado, objetivos de iteración, revisión del incremento y retrospectiva tomados de Scrum~\cite{ref13}, sin aplicar Scrum de forma completa, puesto que el trabajo lo realiza una sola persona. El alcance se controlaría mediante una línea base de objetivos, requisitos y exclusiones, y un elemento solo se daría por terminado cuando cumpliera su criterio de aceptación, incluyera pruebas y no introdujera defectos críticos.
+
+\needspace{6\baselineskip}
+\section{Cambios en la metodología}\label{sec:met-cambios}
+
+La metodología se mantiene en lo esencial. Los cambios afectan a la cadencia y a las herramientas, y se han introducido para reforzar la trazabilidad y la reproducibilidad del trabajo:
+
+\begin{itemize}
+  \item \textbf{Iteraciones semanales con la directora.} Los sprints de tres semanas se mantienen como marco de planificación, pero la revisión del incremento se realiza cada semana en una reunión con la directora. Las correcciones y las decisiones de cada reunión se anotan y se convierten en las tareas de la semana siguiente. Esta cadencia más corta permitió incorporar pronto las correcciones sobre el proceso de selección y el diseño.
+  \item \textbf{Seguimiento en GitHub.} El avance del código y de la memoria se registra mediante \textit{commits} periódicos en un repositorio de GitHub. Cada \textit{commit} sigue una convención que indica el tipo de cambio y la semana del proyecto, de modo que la evolución del trabajo queda fechada y puede consultarse en el historial del repositorio.
+  \item \textbf{Pruebas automatizadas como criterio de terminado.} La validación prevista se ha concretado en pruebas automáticas que se ejecutan contra la instancia de SuiteCRM con datos sintéticos. Cada prueba de la matriz de la especificación (P01--P08) tiene su prueba automática, que se repite tras cada cambio. Para las reglas que también tienen un mecanismo en la base de datos, la prueba comprueba que el rechazo se produce tanto en la aplicación como al escribir directamente en la base de datos.
+  \item \textbf{Documentación reproducible.} La memoria se redacta en \LaTeX{} y se compila con un script, y el entorno de desarrollo, el paquete de SuiteCRM y los diagramas se generan también con scripts versionados. Cualquier persona puede reconstruir el entorno y los documentos a partir del repositorio.
+\end{itemize}
+
+Estos cambios no sustituyen el enfoque iterativo e incremental; lo hacen más verificable. La cadencia semanal y las pruebas automáticas sustituyen con ventaja a las revisiones quincenales previstas, porque detectan antes las desviaciones y los defectos.
+
+\needspace{6\baselineskip}
+\section{Rigor y trazabilidad}\label{sec:met-rigor}
+
+El rigor del trabajo se apoya en una cadena de trazabilidad que relaciona cada requisito con su especificación, su diseño, su implementación y su verificación (Tabla~\ref{tab:trazabilidad}). La especificación sigue estándares reconocidos: casos de uso según Cockburn~\cite{ref36}, modelo conceptual en UML~\cite{ref35}, restricciones de integridad en OCL~\cite{ref34}, historias de usuario~\cite{ref38} y requisitos no funcionales con fichas Volere~\cite{ref37}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.70\hsize\raggedright\arraybackslash}X>{\hsize=1.30\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Fase} & \textbf{Artefactos} & \textbf{Ejemplo para RF04} \\
+\midrule
+Requisitos & Requisitos funcionales y fichas Volere & RF04: solo se confirma una entrega autorizada \\
+Especificación & Casos de uso, historias de usuario, restricciones OCL & CU04, HU05, HU06, OCL02, OCL04 \\
+Diseño & Modelo conceptual, esquema lógico, restricciones de diseño y mecanismo físico & Tabla \texttt{ext\_entregas}, RD06, RD07, índice único sobre columna generada \\
+Implementación & Módulos, logic hooks y restricciones de la base de datos & Hook de entregas y escalado a una incidencia \\
+Verificación & Pruebas automáticas P01--P08 & Prueba P04--P05: 13 comprobaciones superadas \\
+\bottomrule
+\end{tabularx}
+\caption{Cadena de trazabilidad del proyecto}\label{tab:trazabilidad}
+\end{table}
+
+Las decisiones que se apartan del diseño se registran y se justifican en la memoria. Por ejemplo, la implementación mostró que MariaDB no admite columnas de tipo \texttt{CHAR} dentro de una columna generada; el diseño físico se corrigió para usar \texttt{RTRIM} y el cambio quedó documentado como desviación. Del mismo modo, las limitaciones del trabajo (la ausencia de un centro colaborador o el carácter exploratorio de la prueba con usuarios) se declaran de forma explícita para no presentar como medidos resultados que todavía son hipótesis.

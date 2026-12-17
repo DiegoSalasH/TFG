@@ -111,12 +111,17 @@ def main(destino: Path, aux: Path) -> None:
 
     for f, t in textos.items():
         # Figuras apaisadas -> figuras normales
+        # Pandoc no entiende \special: se quita la definición y su uso
+        t = re.sub(r"\\newcommand\{\\paginahorizontal\}.*\n", "", t)
+        t = t.replace("\\paginahorizontal", "")
         t = t.replace("\\begin{sidewaysfigure}", "\\begin{figure}[H]").replace("\\end{sidewaysfigure}", "\\end{figure}")
         t = t.replace("width=\\textheight,height=0.92\\textwidth,keepaspectratio", "width=\\textwidth")
 
         # Listados: título delante y código en verbatim (el número sale del .aux)
         def listado(m):
             opciones, codigo = m.group(1), m.group(2)
+            # Líneas resaltadas con escapeinside: se deja solo el código
+            codigo = re.sub(r"\(\*\\actualizado\{\\ttfamily\\footnotesize (.*?)\}\*\)", lambda e: e.group(1).replace("\\_", "_"), codigo)
             n = etiquetas.get(opcion(opciones, "label"), "")
             return (f"\\noindent\\textbf{{Listado {n}.}} {opcion(opciones, 'caption')}\n\n"
                     f"\\begin{{verbatim}}\n{codigo}\\end{{verbatim}}\n")

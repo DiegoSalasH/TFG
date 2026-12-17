@@ -1,0 +1,54 @@
+\chapter{Identificación de leyes y regulaciones}\label{sec:ley}
+
+El sistema trata datos personales de menores y de sus familias y regula la custodia de los alumnos durante las actividades, por lo que varios de sus aspectos están sujetos a normativa. Este capítulo identifica las normas aplicables y explica cómo las cumple el proyecto, distinguiendo entre el prototipo académico, que trabaja con datos sintéticos, y una futura implantación en un centro.
+
+\needspace{6\baselineskip}
+\section{Protección de datos personales}\label{sec:ley-datos}
+
+El Reglamento General de Protección de Datos (RGPD)~\cite{ref03} y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)~\cite{refLOPDGDD} son la normativa principal. Los alumnos de primaria son menores de catorce años, de modo que, según el artículo~7 de la LOPDGDD, el consentimiento que pudiera requerirse corresponde a quien ejerce la patria potestad o la tutela. La Agencia Española de Protección de Datos ha publicado guías específicas para los centros educativos y para el uso de plataformas digitales, que el proyecto ha tomado como referencia~\cite{ref02,ref04}.
+
+El proyecto aplica los principios del RGPD desde el diseño:
+
+\begin{itemize}
+  \item \textbf{Minimización (art.~5.1.c).} El modelo solo almacena los datos necesarios para la custodia. De la persona autorizada se guarda el método con que se comprobó su identidad, pero nunca una copia de su documento. Las descripciones de incidencias se limitan a los hechos, sin más datos de salud de los necesarios.
+  \item \textbf{Protección de datos desde el diseño y por defecto (art.~25).} Cada rol accede únicamente a la información necesaria para su función: un monitor solo ve los registros de sus grupos y el personal de administración no accede a las incidencias.
+  \item \textbf{Seguridad del tratamiento (art.~32).} El diseño prevé conexiones cifradas mediante HTTPS, un usuario de base de datos con permisos mínimos, copias de seguridad cifradas con restauración verificada y la auditoría de los cambios en los campos que afectan a la custodia.
+  \item \textbf{Responsabilidad proactiva (art.~5.2).} La auditoría de campos y los registros de autor y momento permiten demostrar quién consultó o modificó cada dato relevante.
+\end{itemize}
+
+En el prototipo no se trata ningún dato real: todas las pruebas y demostraciones utilizan datos sintéticos, y el repositorio contiene únicamente código y configuración. Una implantación real exigiría, además, determinar la base jurídica del tratamiento, firmar un contrato de encargado del tratamiento con el proveedor que aloje el sistema y valorar la necesidad de una evaluación de impacto, dado que se tratan datos de menores de forma sistemática.
+
+\needspace{6\baselineskip}
+\section{Protección de la infancia}\label{sec:ley-infancia}
+
+La Ley Orgánica 8/2021 de protección integral a la infancia y la adolescencia frente a la violencia (LOPIVI)~\cite{refLOPIVI} obliga a las entidades que realizan actividades con menores a establecer protocolos de actuación y a garantizar entornos seguros. El proyecto no sustituye estos protocolos, pero los apoya: documenta la asistencia y la entrega de cada alumno, impide confirmar una entrega a una persona no autorizada y garantiza que toda excepción quede registrada y escalada a coordinación, que conserva la decisión final. La comprobación de la idoneidad del personal que trabaja con menores queda fuera del alcance del sistema.
+
+\needspace{6\baselineskip}
+\section{Seguridad y accesibilidad en el sector público}\label{sec:ley-publico}
+
+Si el sistema se implantara en un centro público, le serían de aplicación el Esquema Nacional de Seguridad~\cite{refENS} y el Real Decreto 1112/2018 sobre accesibilidad de los sitios web y aplicaciones del sector público~\cite{refAccesibilidad}. Las medidas de seguridad del diseño (control de acceso, auditoría, cifrado de las comunicaciones y copias de seguridad) se corresponden con las que exige el Esquema Nacional de Seguridad, aunque su cumplimiento formal requeriría una categorización del sistema y una auditoría que quedan fuera del TFG. En cuanto a la accesibilidad, el requisito no funcional RNF06 toma como referencia las pautas WCAG~2.2~\cite{ref39}, que se revisarán en la prueba de tareas con usuarios.
+
+\needspace{6\baselineskip}
+\section{Licencias de software}\label{sec:ley-licencias}
+
+SuiteCRM se distribuye con la licencia GNU Affero General Public License v3~\cite{ref06,refAGPL}, que permite usar, estudiar y modificar el código. Esta licencia obliga a publicar el código fuente de las modificaciones cuando el software modificado se ofrece a terceros a través de una red. El proyecto cumple esta obligación, ya que el paquete de extensión se publica en un repositorio público. El resto de las herramientas utilizadas (MariaDB, PHP, Apache, Ubuntu, Python y \LaTeX{}) son software libre, y ninguna se usa en condiciones que requieran una licencia comercial.
+
+\needspace{6\baselineskip}
+\section{Resumen del cumplimiento}\label{sec:ley-resumen}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize\raggedright\arraybackslash}X>{\hsize=1.20\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Norma} & \textbf{Medida del proyecto} & \textbf{Estado} \\
+\midrule
+RGPD y LOPDGDD & Minimización, permisos por rol y grupo, auditoría, datos sintéticos & Aplicado en el prototipo; la base jurídica y el contrato de encargo, pendientes de una implantación \\
+Guías de la AEPD & Criterios de diseño para plataformas educativas & Aplicado \\
+LOPIVI & Registro de la custodia, bloqueo y escalado de entregas no autorizadas & Aplicado; los protocolos del centro quedan fuera del sistema \\
+Esquema Nacional de Seguridad & Control de acceso, auditoría, cifrado y copias & Diseñado; la categorización y la auditoría, fuera del TFG \\
+RD 1112/2018 y WCAG 2.2 & Requisito RNF06 de accesibilidad & Pendiente de la prueba con usuarios \\
+AGPLv3 & Publicación del código del paquete & Cumplido \\
+\bottomrule
+\end{tabularx}
+\caption{Normativa aplicable y estado de cumplimiento}\label{tab:normativa}
+\end{table}

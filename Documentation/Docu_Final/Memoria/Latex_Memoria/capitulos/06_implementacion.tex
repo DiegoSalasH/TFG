@@ -3,13 +3,13 @@
 
 \chapter{Implementación}\label{sec:imp}
 
-Este capítulo explica cómo se construye el prototipo sobre SuiteCRM a partir del diseño del capítulo~\ref{sec:dis} y qué se hace para que cumpla cada requisito funcional. Describe primero el entorno de desarrollo y la organización del código, después el mecanismo que cubre cada requisito y, por último, cómo se verifica. La implementación avanza por incrementos, de lo más sencillo a lo más complejo, así que el capítulo indica en cada caso si un elemento ya está implementado o solo diseñado.
+\cambio{En este} capítulo se \cambio{expone la construcción del} prototipo sobre SuiteCRM a partir del diseño del \cambio{capítulo~\ref{sec:dis}, así como las medidas adoptadas} para que \cambio{satisfaga} cada requisito funcional. \cambio{En primer lugar se describen} el entorno de desarrollo y la organización del \cambio{código; a continuación,} el mecanismo que \cambio{da cobertura a} cada \cambio{requisito,} y, por último, \cambio{el procedimiento de verificación.} La implementación avanza por incrementos, de \cambio{los elementos más sencillos a los más complejos, por} lo que el capítulo indica en cada caso si un elemento \cambio{se encuentra} ya implementado o \cambio{únicamente} diseñado.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Entorno de desarrollo}\label{sec:imp-entorno}
 
-El prototipo se desarrolla en un entorno local que reproduce el despliegue previsto en el diseño físico (Figura~\ref{fig:bd-fisico}). Se ejecuta en una máquina Ubuntu~24.04 dentro del Subsistema de Windows para Linux (WSL2) del ordenador de desarrollo, con los componentes de la Tabla~\ref{tab:imp-entorno}. Todas las versiones figuran entre las admitidas por SuiteCRM~8.10~\cite{ref53}.
+El prototipo se desarrolla en un entorno local que reproduce el despliegue previsto en el diseño físico (Figura~\ref{fig:bd-fisico}). \cambio{Dicho entorno se} ejecuta en una máquina Ubuntu~24.04 \cambio{alojada en el} Subsistema de Windows para Linux (WSL2) del \cambio{equipo} de desarrollo, con los componentes \cambio{recogidos en} la Tabla~\ref{tab:imp-entorno}. Todas las versiones figuran entre las admitidas por SuiteCRM~8.10~\cite{ref53}.
 
 \begin{table}[H]
 \centering\small
@@ -27,13 +27,13 @@ Python & 3.12 & Generación del paquete a partir de la definición del modelo. \
 \caption{Componentes del entorno de desarrollo}\label{tab:imp-entorno}
 \end{table}
 
-La instalación completa se hace con un único script, \texttt{instalar\_entorno.sh}, que está en la carpeta \texttt{SuiteCRM/entorno} del repositorio. El script instala los paquetes del sistema, configura PHP, crea la base de datos y un usuario que solo tiene permisos sobre ella, descarga SuiteCRM comprobando su huella SHA-256, configura Apache y ejecuta el instalador de SuiteCRM. Las contraseñas se generan al azar y se guardan dentro de la máquina virtual, nunca en el repositorio. Así el entorno se puede reconstruir desde cero en unos minutos, y el mismo procedimiento sirve de base para instalarlo en el servidor de un centro.
+La instalación completa se \cambio{lleva a cabo mediante} un único script, \texttt{instalar\_entorno.sh}, \cambio{ubicado} en la carpeta \texttt{SuiteCRM/entorno} del repositorio. El script instala los paquetes del sistema, configura PHP, crea la base de datos y un usuario \cambio{con} permisos \cambio{exclusivamente} sobre ella, descarga SuiteCRM \cambio{verificando} su huella SHA-256, configura Apache y ejecuta el instalador de SuiteCRM. Las contraseñas se generan \cambio{de forma aleatoria} y se \cambio{almacenan} dentro de la máquina virtual, nunca en el repositorio. \cambio{De este modo,} el entorno puede \cambio{reconstruirse} desde cero en \cambio{pocos} minutos, y el mismo procedimiento sirve de base para \cambio{su instalación} en el servidor de un centro.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Organización del código}\label{sec:imp-codigo}
 
-Las adaptaciones se entregan como un paquete instalable de SuiteCRM llamado «Gestión de Extraescolares», con la misma estructura que uno creado con Module Builder~\cite{ref07}. El paquete añade módulos, campos y reglas sin modificar el código del núcleo, de modo que SuiteCRM se puede actualizar sin perder las adaptaciones (RNF05). El código está en la carpeta \texttt{SuiteCRM/} del repositorio y se organiza en las piezas de la Tabla~\ref{tab:imp-piezas}.
+Las adaptaciones se \cambio{distribuyen} como un paquete instalable de SuiteCRM \cambio{denominado} «Gestión de Extraescolares», con la misma estructura que \cambio{un paquete} creado con Module Builder~\cite{ref07}. El paquete \cambio{incorpora} módulos, campos y reglas sin modificar el código del núcleo, de modo que SuiteCRM \cambio{puede actualizarse sin que} se \cambio{pierdan} las adaptaciones (RNF05). El código \cambio{se encuentra} en la carpeta \texttt{SuiteCRM/} del repositorio y se organiza en \cambio{los componentes} de la Tabla~\ref{tab:imp-piezas}.
 
 \begin{table}[H]
 \centering\small
@@ -43,17 +43,18 @@ Las adaptaciones se entregan como un paquete instalable de SuiteCRM llamado «Ge
 \midrule
 \texttt{paquete/modelo.py} & Definición de los módulos: tabla, campos, listas de valores, vistas y logic hooks. Es la traducción directa del diseño lógico (apartado~\ref{sec:dis-logico}). \\
 \texttt{paquete/generar\_paquete.py} & Genera a partir del modelo todos los ficheros del paquete: \texttt{manifest.php}, clases de los módulos, definiciones de campos (vardefs), etiquetas en castellano, vistas de edición, detalle, lista y búsqueda, y menús. \\
-\texttt{paquete/src/} & Código escrito a mano, sobre todo los logic hooks que implementan las reglas de negocio. El generador lo copia al paquete. \\
-\texttt{herramientas/desplegar.sh} & Comprueba la sintaxis de todos los ficheros PHP, instala el paquete en la instancia y ejecuta la reparación de SuiteCRM, que crea o actualiza las tablas y sus tablas de auditoría. \\
+\texttt{paquete/src/} & Código escrito a mano, sobre todo los logic hooks que implementan las reglas de negocio. El generador lo copia al paquete. \actualizado{Incluye las funciones comunes de las reglas y de la seguridad por grupo (\texttt{include/Extraescolares}) y el script de instalación \texttt{post\_install.php}, que crea las restricciones \texttt{CHECK}, las columnas generadas con índice único y los roles.} \\
+\texttt{herramientas/desplegar.sh} & Comprueba la sintaxis de todos los ficheros PHP, instala el paquete en la instancia y ejecuta la reparación de SuiteCRM, que crea o actualiza las tablas y sus tablas de auditoría. \actualizado{Después aplica \texttt{post\_install.php}.} \\
+\actualizado{\texttt{entorno/utf8mb4.sh}} & \actualizado{Convierte la base de datos y sus tablas a \texttt{utf8mb4} y fija esa configuración para las tablas nuevas.} \\
 \texttt{pruebas/} & Pruebas automáticas que se ejecutan contra la instancia con datos sintéticos. \\
 \bottomrule
 \end{tabularx}
 \caption{Piezas del código del prototipo}\label{tab:imp-piezas}
 \end{table}
 
-Generar los ficheros en lugar de escribirlos a mano tiene dos ventajas. Los once módulos del diseño comparten la misma estructura, así que un cambio de criterio (por ejemplo, activar la auditoría en un campo) se aplica en un solo sitio. Además, el modelo y el diseño lógico se pueden comparar directamente, lo que facilita comprobar que la implementación respeta el diseño. Cada módulo usa las plantillas \texttt{basic}, \texttt{assignable} y \texttt{security\_groups} de SuiteCRM, que le dan los campos comunes, la asignación a un usuario y la integración con los grupos de seguridad.
+\cambio{La generación automática de} los \cambio{ficheros,} en lugar de \cambio{su escritura manual, presenta} dos ventajas. \cambio{Por una parte, los} once módulos del diseño comparten la misma estructura, \cambio{de modo} que un cambio de criterio (por ejemplo, \cambio{la activación de} la auditoría en un campo) se aplica en un \cambio{único punto. Por otra,} el modelo y el diseño lógico pueden \cambio{compararse} directamente, lo que facilita \cambio{verificar} que la implementación respeta el diseño. Cada módulo \cambio{emplea} las plantillas \texttt{basic}, \texttt{assignable} y \texttt{security\_groups} de SuiteCRM, que le \cambio{proporcionan} los campos comunes, la asignación a un usuario y la integración con los grupos de seguridad.
 
-Las reglas que el diseño asigna a un logic hook (Tabla~\ref{tab:dis-ocl}) se implementan como clases PHP con un método que SuiteCRM ejecuta antes de guardar cada registro~\cite{ref50}. Si la regla no se cumple, el método lanza una excepción con un mensaje en castellano y el registro no se guarda. El Listado~\ref{lst:hook-alumnos} muestra la parte central del hook del módulo Alumnos, que impide que dos alumnos activos tengan el mismo código.
+Las reglas que el diseño asigna a un logic hook (Tabla~\ref{tab:dis-ocl}) se implementan como clases PHP \cambio{dotadas de} un método que SuiteCRM ejecuta antes de guardar cada registro~\cite{ref50}. Si la regla no se cumple, el método lanza una excepción con un mensaje en castellano y el registro no se guarda. El Listado~\ref{lst:hook-alumnos} muestra la parte central del hook del módulo Alumnos, que impide que dos alumnos activos \cambio{compartan} el mismo código.
 
 \needspace{20\baselineskip}
 \begin{lstlisting}[language=PHP, caption={Comprobación del código único en el hook de Alumnos (extracto)}, label={lst:hook-alumnos}]
@@ -74,13 +75,13 @@ public function antesDeGuardar($bean, $event, $arguments)
 }
 \end{lstlisting}
 
-La comprobación ignora los registros con borrado lógico (\texttt{deleted = 0}), por la misma razón que el diseño físico usa columnas generadas para OCL03 y OCL04: un alumno dado de baja no debe bloquear su código para siempre.
+La comprobación \cambio{excluye} los registros con borrado lógico (\texttt{deleted = 0}) por \cambio{el mismo motivo por el} que el diseño físico \cambio{emplea} columnas generadas para OCL03 y OCL04: un alumno dado de baja no debe bloquear su código \cambio{de forma indefinida.}
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Cumplimiento de los requisitos funcionales}\label{sec:imp-rf}
 
-La Tabla~\ref{tab:imp-rf} resume, para cada requisito funcional, los elementos que lo implementan y su estado. Debajo se explica qué hace el sistema en cada caso para que el requisito se cumpla.
+\actualizado{Los once módulos del diseño están implementados. La Tabla~\ref{tab:imp-rf} resume, para cada requisito funcional, los elementos que lo implementan, la prueba automática que lo verifica y su estado. A continuación se explica, para cada caso, el comportamiento del sistema que garantiza el cumplimiento del requisito.}
 
 \begin{table}[H]
 \centering\footnotesize
@@ -88,65 +89,99 @@ La Tabla~\ref{tab:imp-rf} resume, para cada requisito funcional, los elementos q
 \toprule
 \rowcolor{cabeceratabla} \textbf{RF} & \textbf{Elementos que lo implementan} & \textbf{Estado} \\
 \midrule
-RF01 & Módulos Alumnos, Autorizaciones e Inscripciones; Contactos del núcleo con el campo \texttt{relacion\_c}; hook de Alumnos; \texttt{CHECK} de OCL01. & En curso: Alumnos implementado y probado \\
-RF02 & Módulos Actividades, Grupos y Sesiones; lista de la sesión desde las inscripciones activas del grupo; \texttt{CHECK} de OCL07. & En curso: Actividades implementado \\
-RF03 & Módulo Asistencias; índice único de OCL03; auditoría de campos para las correcciones. & Diseñado; auditoría comprobada \\
-RF04 & Módulo Entregas; hook de OCL02; índice único de OCL04; workflow de aviso a coordinación. & Diseñado \\
-RF05 & Módulos Incidencias y Actuaciones; hook de OCL05; workflow de escalado. & Diseñado \\
-RF06 & Módulo Comunicaciones; hook de OCL08. & Diseñado \\
-RF07 & Roles y grupos de seguridad; relación monitores--grupos; auditoría y exportación del núcleo. & En curso: módulos preparados para grupos de seguridad \\
-RF08 & Asistente de importación del núcleo con las validaciones de los hooks; exportación limitada por rol. & Diseñado; módulos importables \\
-RF09 & Informes del núcleo de SuiteCRM; el portal familiar queda fuera del prototipo. & Prioridad baja \\
+RF01 & \actualizado{Módulos Alumnos, Autorizaciones e Inscripciones; Contactos del núcleo con el campo \texttt{relacion\_c}; hooks de los tres módulos; \texttt{CHECK} de OCL01 y RD03; índice único de RD04.} & \actualizado{Implementado; pruebas de Alumnos y P01} \\
+RF02 & \actualizado{Módulos Actividades, Grupos y Sesiones; lista de la sesión a partir de las inscripciones activas del grupo; \texttt{CHECK} de OCL07 y RD02.} & \actualizado{Implementado; P02} \\
+RF03 & \actualizado{Módulo Asistencias; hook de RD06 y del motivo; índice único de OCL03; auditoría de campos para las correcciones.} & \actualizado{Implementado; P03} \\
+RF04 & \actualizado{Módulo Entregas; hook de OCL02, RD06 y RD07; índice único de OCL04; escalado de las entregas bloqueadas.} & \actualizado{Implementado; P04 y P05} \\
+RF05 & \actualizado{Módulos Incidencias y Actuaciones; hook de OCL05 y del escalado; \texttt{CHECK} de RD08.} & \actualizado{Implementado; P06} \\
+RF06 & \actualizado{Módulo Comunicaciones; hook de OCL08 y del destinatario autorizado.} & \actualizado{Implementado; P07} \\
+RF07 & \actualizado{Roles del paquete; un grupo de seguridad por grupo de actividad; relación monitores--grupos; auditoría del núcleo.} & \actualizado{Implementado; P08. Falta el informe de control en la interfaz} \\
+RF08 & \actualizado{Asistente de importación del núcleo con las validaciones de los hooks; exportación limitada por rol.} & \actualizado{Implementado; falta la prueba de importación} \\
+RF09 & \actualizado{Informes del núcleo de SuiteCRM; el portal familiar queda fuera del prototipo.} & \actualizado{Pendiente (prioridad baja)} \\
 \bottomrule
 \end{tabularx}
 \caption{Implementación de los requisitos funcionales}\label{tab:imp-rf}
 \end{table}
 
-\textbf{RF01. Alumnos, contactos, autorizaciones e inscripciones.} El módulo Alumnos ya está implementado. Sus campos obligatorios (código, nombre y apellidos) impiden guardar una ficha incompleta, y el hook normaliza los datos, compone el nombre que se muestra en listas y búsquedas («Apellidos, Nombre») y rechaza los códigos repetidos (RD01). El curso del alumno está auditado. Las personas autorizadas reutilizarán el módulo Contactos del núcleo, al que se añade el campo de relación con el alumno mediante una extensión de campos. El módulo Autorizaciones unirá alumno y contacto con su tipo, su estado y sus fechas de vigencia: la base de datos impedirá una fecha de fin anterior a la de inicio (OCL01), y una autorización se considerará válida solo si está activa y la fecha de la entrega cae dentro de su vigencia, que se calcula en el momento y no se guarda. El módulo Inscripciones vinculará cada alumno con un grupo (D-08).
+\textbf{RF01. Alumnos, contactos, autorizaciones e inscripciones.} \actualizado{Los campos obligatorios del módulo Alumnos (código, nombre y apellidos) impiden guardar una ficha incompleta, y su hook normaliza los datos, compone el nombre que se muestra en listas y búsquedas («Apellidos, Nombre») y rechaza los códigos repetidos (RD01). Las personas autorizadas son contactos del núcleo, a los que el paquete añade el campo «Relación con el alumno». El módulo Autorizaciones relaciona al alumno con el contacto e incluye el tipo, el estado, las fechas de vigencia y el método de comprobación de la identidad, sin ninguna copia del documento (RNF02). El hook y la restricción \texttt{CHECK} impiden una fecha de fin anterior a la de inicio (OCL01). Una autorización solo se considera válida si está activa y la fecha de la entrega se encuentra dentro de su periodo de vigencia, que se calcula en el momento de la consulta y no se almacena. El módulo Inscripciones vincula a cada alumno con un grupo (D-08); la fecha de baja no puede ser anterior a la de alta (RD03) y un alumno no puede tener dos inscripciones activas en el mismo grupo (RD04).}
 
-\textbf{RF02. Actividades, grupos, sesiones y lista de la sesión.} El módulo Actividades ya está implementado, con el curso escolar y la entidad organizadora. Los grupos pertenecerán a una actividad mediante una relación uno a muchos, con un subpanel de grupos en la ficha de cada actividad. Las sesiones pertenecerán a un grupo, y la base de datos impedirá una hora de fin anterior a la de inicio (OCL07). La lista de una sesión se obtendrá de las inscripciones activas de su grupo, de modo que no aparezcan alumnos de otros grupos ni inscripciones canceladas.
+\textbf{RF02. Actividades, grupos, sesiones y lista de la sesión.} \actualizado{Cada grupo pertenece a una actividad y tiene un número de plazas mayor que cero (RD02); la ficha de la actividad muestra sus grupos en un subpanel. Las sesiones pertenecen a un grupo, y el hook y la restricción \texttt{CHECK} impiden una hora de fin anterior o igual a la de inicio (OCL07). La lista de una sesión son las inscripciones activas de su grupo, de forma que no figuran en ella alumnos de otros grupos ni inscripciones canceladas. Los monitores se asignan al grupo desde el subpanel «Monitores asignados», que guarda la relación en la tabla \texttt{ext\_grupos\_users} sin duplicados (RD05).}
 
-\textbf{RF03. Asistencia y cambios.} Cada registro de asistencia guardará el alumno, la sesión, el estado (una lista cerrada de valores), la hora, el motivo y el usuario que lo registra. Un índice único sobre una columna generada impedirá dos registros activos del mismo alumno en la misma sesión (OCL03). Las correcciones no crean registros nuevos: se modifica el registro existente y la auditoría de SuiteCRM guarda el valor anterior, el nuevo, el autor y la fecha (D-09). Ese mecanismo de auditoría ya se ha comprobado en el módulo Alumnos (apartado~\ref{sec:imp-verificacion}).
+\textbf{RF03. Asistencia y cambios.} \actualizado{Cada registro de asistencia almacena el alumno, la sesión, el estado (seleccionado de una lista cerrada de valores), la hora, el motivo y el usuario que efectúa el registro; la hora y el usuario los rellena el hook. Solo se registra la asistencia de alumnos con una inscripción activa en el grupo de la sesión (RD06), y el índice único sobre la columna generada impide dos registros activos del mismo alumno en la misma sesión (OCL03). El motivo es obligatorio en los retrasos y en las ausencias justificadas. Las correcciones modifican el registro existente: un cambio de estado exige indicar un motivo nuevo, y la auditoría de SuiteCRM conserva el valor anterior, el valor nuevo, el autor y la fecha (D-09).}
 
-\textbf{RF04. Custodia y entrega.} Antes de guardar una entrega, un hook buscará una autorización activa y vigente del receptor para ese alumno (OCL02). Si la encuentra, la entrega se confirma y guarda la sesión, el responsable, el receptor y la autorización aplicada. Si no la encuentra, la entrega se guarda como bloqueada y un flujo de trabajo avisa a coordinación para que intervenga. Un índice único impedirá confirmar dos veces la entrega del mismo alumno en la misma sesión (OCL04).
+\textbf{RF04. Custodia y entrega.} \actualizado{Antes de guardar una entrega, el hook comprueba que el alumno está inscrito en el grupo de la sesión (RD06) y busca una autorización activa y vigente de la persona que recoge al alumno (OCL02). Si se indica la autorización aplicada, el alumno y el receptor tienen que ser los de esa autorización (RD07). Si la autorización existe, la entrega queda confirmada y se almacenan la sesión, el monitor responsable, el receptor, la autorización aplicada y la hora. En caso contrario, la entrega se guarda como bloqueada, nunca como confirmada, y se anota el motivo en sus observaciones. Al guardarse una entrega bloqueada, un segundo hook abre una incidencia de tipo recogida y prioridad alta, que queda escalada para que la coordinación intervenga. El índice único sobre la columna generada impide confirmar dos veces la entrega del mismo alumno en la misma sesión (OCL04).}
 
-\textbf{RF05. Incidencias.} Las incidencias guardarán el tipo, la prioridad, el estado y el responsable, y las actuaciones se registrarán en un módulo propio relacionado. Un hook impedirá cerrar una incidencia que no tenga responsable o que no tenga ninguna actuación (OCL05), y un flujo de trabajo escalará a coordinación las incidencias de prioridad alta.
+\textbf{RF05. Incidencias.} \actualizado{Las incidencias almacenan el tipo, la prioridad, el estado, la descripción, el momento y el responsable, y se refieren al menos a un alumno o a una sesión (RD08). Las actuaciones se registran en su propio módulo, que guarda automáticamente el autor y el momento. El hook impide cerrar una incidencia que carezca de responsable o de alguna actuación (OCL05). Las incidencias de prioridad alta se crean directamente en estado «escalada», de modo que figuran entre las pendientes de atención de la coordinación.}
 
-\textbf{RF06. Comunicaciones.} Cada comunicación quedará vinculada a su incidencia y guardará el destinatario, el canal, el momento del envío y el acuse cuando exista. Un hook impedirá marcarla como enviada sin destinatario o sin incidencia (OCL08). Para cumplir la segunda condición de RF06, que no se envíe a un destinatario no autorizado, el mismo hook comprobará además que el destinatario tiene una autorización activa del alumno al que se refiere la incidencia. Es la situación que verifica la prueba P07.
+\textbf{RF06. Comunicaciones.} \actualizado{Cada comunicación queda vinculada a su incidencia y almacena el destinatario, el canal, el momento del envío, quién la envía y, cuando existe, el momento del acuse. Puede prepararse sin destinatario, pero el hook impide marcarla como enviada si carece de destinatario o de incidencia (OCL08). Para satisfacer la segunda condición de RF06, según la cual no debe enviarse ninguna comunicación a un destinatario no autorizado, el hook verifica además que el destinatario dispone de una autorización activa y vigente sobre el alumno de la incidencia. Si la incidencia solo indica la sesión, no hay alumno con el que comprobarlo y la comunicación no se puede enviar.}
 
-\textbf{RF07. Permisos e historial.} Todos los módulos del paquete se crean con la plantilla de grupos de seguridad, de modo que cada registro puede pertenecer a uno o varios grupos. Con un rol de monitor que solo permita ver los registros de sus grupos de seguridad, un monitor no podrá acceder a grupos ajenos (OCL06). Coordinación tendrá un rol con acceso a todos los grupos y podrá reconstruir una sesión consultando la asistencia, las entregas, las incidencias y el registro de cambios de cada una.
+\textbf{RF07. Permisos e historial.} \actualizado{Cada grupo de actividad tiene un grupo de seguridad de SuiteCRM, y los monitores asignados al grupo son sus miembros. Un hook vincula cada registro al grupo de seguridad que le corresponde: el propio grupo, sus sesiones, inscripciones, asistencias y entregas, los alumnos inscritos con sus autorizaciones y sus personas autorizadas, y las incidencias con sus actuaciones y comunicaciones. El paquete crea los cuatro roles de la Tabla~\ref{tab:imp-roles}. El rol de monitor tiene acceso de nivel «grupo», así que un monitor solo visualiza los registros de sus grupos y un monitor sin grupos no visualiza ninguno (OCL06). La coordinación dispone de acceso a todos los grupos y puede reconstruir una sesión consultando la asistencia, las entregas, las incidencias y el registro de cambios de cada una de ellas. Los vínculos no se retiran cuando un alumno cambia de grupo, de modo que el monitor anterior conserva el acceso a su historial en ese grupo.}
 
-\textbf{RF08. Importación y exportación.} Los módulos se declaran importables, así que el asistente de importación de SuiteCRM permite cargar ficheros CSV. Como los hooks se ejecutan también al importar, una fila que no cumpla una regla (por ejemplo, un código de alumno repetido) se rechaza y se informa. La exportación queda limitada por los roles.
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\hsize=0.65\hsize\raggedright\arraybackslash}X>{\hsize=1.35\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Rol} & \textbf{Permisos} \\
+\midrule
+\actualizado{Monitor} & \actualizado{Consulta las actividades, y los grupos, sesiones, inscripciones, alumnos, autorizaciones y personas autorizadas de sus grupos. Registra y corrige asistencias, entregas, incidencias y actuaciones de sus grupos. No accede a las comunicaciones, no borra, no importa ni exporta.} \\
+\actualizado{Coordinación} & \actualizado{Consulta, crea, modifica y exporta los registros de todos los módulos del paquete. No borra ni importa.} \\
+\actualizado{Administración} & \actualizado{Gestiona e importa actividades, grupos, inscripciones, alumnos, autorizaciones y personas autorizadas; consulta las sesiones. No accede a asistencias, entregas, incidencias ni comunicaciones.} \\
+\actualizado{Dirección} & \actualizado{Consulta las actividades, grupos, sesiones, incidencias, actuaciones y comunicaciones de todos los grupos. No modifica ningún registro.} \\
+\bottomrule
+\end{tabularx}
+\caption{\actualizado{Roles del paquete}}\label{tab:imp-roles}
+\end{table}
 
-\textbf{RF09. Indicadores y portal familiar.} Es un requisito de prioridad baja. Los indicadores agregados se pueden obtener con el módulo de informes del núcleo. El portal familiar no forma parte del prototipo.
+\textbf{RF08. Importación y exportación.} \actualizado{Los módulos se declaran importables, de modo que el asistente de importación de SuiteCRM permite cargar ficheros CSV. Dado que los hooks se ejecutan también durante la importación, toda fila que incumpla una regla (por ejemplo, un código de alumno repetido) se rechaza. La exportación queda limitada por los roles. Falta una prueba automática que lo verifique con un fichero CSV sintético.}
+
+\textbf{RF09. Indicadores y portal familiar.} \cambio{Se trata de} un requisito de prioridad baja. Los indicadores agregados pueden \cambio{obtenerse mediante} el módulo de informes del núcleo. El portal familiar \cambio{queda fuera del alcance} del prototipo.
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Verificación}\label{sec:imp-verificacion}
 
-Cada incremento se verifica con pruebas automáticas escritas en PHP que se ejecutan contra la instancia local con datos sintéticos y que, al terminar, borran los registros que han creado. Se lanzan todas con un único script (\texttt{SuiteCRM/pruebas/ejecutar\_pruebas.sh}), de modo que se pueden repetir después de cada cambio. La Tabla~\ref{tab:imp-pruebas} recoge las comprobaciones de la prueba del módulo Alumnos, que hoy pasan todas.
+\actualizado{Cada incremento se verifica mediante pruebas automáticas escritas en PHP, que se ejecutan contra la instancia local con datos sintéticos y que, al finalizar, eliminan los registros creados. Todas ellas se lanzan mediante un único script (\texttt{SuiteCRM/pruebas/ejecutar\_pruebas.sh}), lo que permite repetirlas tras cada cambio. Las pruebas siguen la matriz del apartado~\ref{sec:4-5}: cada prueba P01--P08 tiene su prueba automática equivalente (Tabla~\ref{tab:imp-pruebas}). Para las reglas que tienen también un mecanismo en la base de datos, la prueba comprueba primero que el hook rechaza el dato con un mensaje en castellano y después que la base de datos lo rechaza igualmente cuando se escribe con SQL directo, sin pasar por la aplicación.}
 
 \begin{table}[H]
-\centering\small
-\begin{tabularx}{\textwidth}{>{\hsize=1.45\hsize\raggedright\arraybackslash}X>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=0.60\hsize\raggedright\arraybackslash}X}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.45\hsize\raggedright\arraybackslash}X>{\hsize=0.30\hsize\raggedright\arraybackslash}X>{\hsize=0.30\hsize\raggedright\arraybackslash}X}
 \toprule
-\rowcolor{cabeceratabla} \textbf{Comprobación} & \textbf{Requisito o decisión} & \textbf{Resultado} \\
+\rowcolor{cabeceratabla} \textbf{Fichero} & \textbf{Qué verifica} & \textbf{Compr.} & \textbf{Fallos} \\
 \midrule
-El nombre completo se compone como «Apellidos, Nombre» y el código se normaliza. & RF01 & Correcto \\
-Se rechaza un segundo alumno activo con el mismo código. & RF01 & Correcto \\
-Un cambio de curso queda en la tabla de auditoría con el valor anterior, el nuevo y el autor. & RF03, RF07, D-09 & Correcto \\
-Tras el borrado lógico de un alumno, su código se puede volver a usar. & RF01 & Correcto \\
+\actualizado{\texttt{prueba\_alumnos.php}} & \actualizado{Nombre completo, código único (RD01), auditoría del curso y reutilización del código tras el borrado lógico.} & \actualizado{5} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p01\_autorizaciones.php}} & \actualizado{P01: relación del contacto, OCL01 (hook y \texttt{CHECK}), vigencia de autorizaciones activas, vencidas y revocadas, auditoría del estado.} & \actualizado{10} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p02\_sesiones.php}} & \actualizado{P02: RD02, OCL07, RD03 y RD04 (hook y base de datos), lista de la sesión, RD05.} & \actualizado{12} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p03\_asistencias.php}} & \actualizado{P03: RD06, OCL03 (hook e índice único), motivo obligatorio, corrección auditada sin registro nuevo.} & \actualizado{10} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p04\_p05\_entregas.php}} & \actualizado{P04 y P05: entrega confirmada con autorización, bloqueo y escalado ante una persona sin autorización o con la autorización vencida, RD06, RD07, OCL04.} & \actualizado{13} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p06\_p07\_incidencias.php}} & \actualizado{P06 y P07: RD08, escalado, OCL05, actuaciones, OCL08 y envío solo a destinatarios autorizados.} & \actualizado{16} & \actualizado{0} \\
+\actualizado{\texttt{prueba\_p08\_permisos.php}} & \actualizado{P08: grupos de seguridad, acceso de cada monitor solo a sus grupos, OCL06 e informe de control, acceso de coordinación, retirada de un monitor.} & \actualizado{14} & \actualizado{0} \\
+\midrule
+\actualizado{\textbf{Total}} & & \actualizado{\textbf{80}} & \actualizado{\textbf{0}} \\
 \bottomrule
 \end{tabularx}
-\caption{Pruebas automáticas del módulo Alumnos}\label{tab:imp-pruebas}
+\caption{\actualizado{Pruebas automáticas del prototipo}}\label{tab:imp-pruebas}
 \end{table}
 
-Además de las pruebas automáticas, se ha comprobado que la instalación del paquete crea las tablas \texttt{ext\_actividades}, \texttt{ext\_alumnos} y sus tablas de auditoría, que los módulos aparecen en la navegación y que sus vistas se muestran con las etiquetas en castellano. A medida que se implementen los demás módulos, cada prueba P01--P09 del apartado~\ref{sec:4-5} tendrá su prueba automática equivalente.
+\actualizado{Además de las pruebas automáticas, se ha verificado que la instalación del paquete crea las tablas de los once módulos con sus tablas de auditoría, las restricciones \texttt{CHECK}, las columnas generadas con sus índices únicos y los cuatro roles, y que una reparación posterior de SuiteCRM conserva las restricciones. La prueba P09 (calidad, rendimiento e incrementos) queda pendiente.}
 
 % ============================================================================
 \needspace{6\baselineskip}
 \section{Desviaciones y trabajo pendiente}\label{sec:imp-pendiente}
 
-La implementación ha revelado una diferencia con el diseño físico. La instalación por defecto de SuiteCRM crea las tablas con el juego de caracteres \texttt{utf8mb3}, y no con el \texttt{utf8mb4} previsto en el apartado~\ref{sec:dis-sgbd}. Para nombres en castellano no hay diferencia práctica, pero falta aplicar en el entorno la configuración que describe ese apartado (\texttt{charset} y \texttt{collation} en \texttt{config\_override.php}) y convertir las tablas ya creadas. Además, falta comprobar en el navegador cómo muestra la interfaz de SuiteCRM~8 los mensajes de error que lanzan los hooks.
+\actualizado{La implementación ha puesto de manifiesto las siguientes diferencias con el diseño, todas ellas ya resueltas:}
 
-El orden previsto para el resto de la implementación va de lo más sencillo a lo más complejo: grupos y su relación con las actividades; el campo de relación en los contactos; autorizaciones e inscripciones; sesiones y monitores asignados; asistencias; entregas; incidencias, actuaciones y comunicaciones; y, por último, los roles, los grupos de seguridad y los flujos de trabajo.
+\begin{itemize}
+  \item \actualizado{\textbf{Juego de caracteres.} La instalación por defecto de SuiteCRM crea las tablas con \texttt{utf8mb3}, en lugar del \texttt{utf8mb4} previsto en el apartado~\ref{sec:dis-sgbd}. El script \texttt{entorno/utf8mb4.sh} fija las opciones \texttt{charset} y \texttt{collation} en \texttt{config\_override.php} y convierte la base de datos y todas sus tablas a \texttt{utf8mb4\_unicode\_ci}; las pruebas se han repetido después de la conversión sin ningún fallo.}
+  \item \actualizado{\textbf{Columnas generadas.} MariaDB no admite columnas \texttt{CHAR} dentro de la expresión de una columna generada, así que la expresión aplica \texttt{RTRIM} a cada clave (Listado~\ref{lst:asistencias}).}
+  \item \actualizado{\textbf{Restricciones físicas.} La reparación de SuiteCRM no crea restricciones \texttt{CHECK} ni columnas generadas. Las crea el script de instalación del paquete (\texttt{post\_install.php}), que se puede repetir sin efectos y que también instala los roles.}
+  \item \actualizado{\textbf{Escalado.} El escalado de entregas e incidencias se implementa con logic hooks en lugar de con workflows. Así la regla queda en el código versionado del paquete y se verifica con las pruebas automáticas.}
+\end{itemize}
+
+\actualizado{Quedan pendientes los siguientes trabajos:}
+
+\begin{itemize}
+  \item \actualizado{Comprobar en el navegador cómo presenta la interfaz de SuiteCRM~8 los mensajes de error que lanzan los hooks.}
+  \item \actualizado{Preparar vistas simplificadas para que los monitores registren la asistencia y la entrega en tres acciones (RNF06).}
+  \item \actualizado{Mostrar en la interfaz el informe de control de los monitores sin grupo asignado (OCL06); la consulta ya está implementada.}
+  \item \actualizado{Probar la importación de un fichero CSV (RF08), preparar los indicadores (RF09) y ejecutar la prueba P09 con el escenario de carga de RNF03.}
+\end{itemize}

@@ -24,6 +24,11 @@
 % --- Tablas, figuras y color ------------------------------------------------
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
+% Cambios de redacción marcados en azul. Para quitar el color: \newcommand{\cambio}[1]{#1}
+\newcommand{\cambio}[1]{\textcolor{blue}{#1}}
+% Contenido actualizado tras la implementación, marcado en verde. Para quitar el color: \newcommand{\actualizado}[1]{#1}
+\definecolor{verdeact}{RGB}{0,125,45}
+\newcommand{\actualizado}[1]{\textcolor{verdeact}{#1}}
 \usepackage{array,booktabs,longtable,tabularx,xltabular}
 \usepackage{float}
 \usepackage[section]{placeins}   % las tablas y figuras no saltan a otro apartado
@@ -62,6 +67,8 @@
 \usepackage{tcolorbox}
 % Figuras apaisadas (diagramas de la base de datos)
 \usepackage{rotating}
+% Las páginas con figuras apaisadas (sidewaysfigure) se muestran en horizontal en el visor
+\newcommand{\paginahorizontal}{\special{pdf:put @thispage <</Rotate 90>>}}
 % Listados de código (DDL del diseño físico)
 \usepackage{listings}
 \renewcommand{\lstlistingname}{Listado}

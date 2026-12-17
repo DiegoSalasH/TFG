@@ -1,0 +1,113 @@
+\chapter{Integración de conocimientos}\label{sec:con}
+
+El proyecto integra conocimientos de diversas disciplinas de la titulación: la ingeniería del software, las bases de datos, los sistemas de información para las organizaciones, la gestión de proyectos y el marco legal y ético del tratamiento de datos. Este capítulo describe cómo las asignaturas cursadas, en especial las de la especialidad de Sistemas de Información de la FIB, han contribuido al trabajo, y presenta las soluciones creativas propuestas.
+
+\needspace{6\baselineskip}
+\section{Asignaturas y aportación al proyecto}\label{sec:con-asignaturas}
+
+\needspace{4\baselineskip}
+\subsection*{Administración de Bases de Datos (ABD)}
+
+ABD ha sido la asignatura de mayor peso en el núcleo del trabajo, el diseño de la base de datos, desarrollado en sus tres niveles:
+
+\begin{itemize}
+  \item \textbf{Diseño conceptual.} El modelo de la especificación se completó con las clases que allí quedaban implícitas (inscripción, actividad, grupo, persona autorizada, actuación y usuario) y se tomaron decisiones de modelado justificadas, como que la inscripción se realice en un grupo y no en la actividad o que la vigencia de una autorización se calcule a partir de sus fechas en lugar de almacenarse.
+  \item \textbf{Diseño lógico.} El modelo se tradujo a un esquema relacional aplicando las reglas de transformación de asociaciones de uno a muchos y de muchos a muchos, y se analizó la normalización hasta la tercera forma normal~\cite{ref51}, justificando la única redundancia deliberada y la restricción que garantiza su coherencia.
+  \item \textbf{Diseño físico.} Se eligió el sistema gestor, los tipos de datos, el juego de caracteres y el motor de almacenamiento; se asignó a cada restricción de integridad el mecanismo más adecuado (restricción \texttt{CHECK}, índice único sobre una columna generada o disparador de la aplicación); se definieron los índices a partir de las consultas más frecuentes; y se diseñaron la auditoría, la seguridad de acceso y las copias de seguridad.
+\end{itemize}
+
+La asignatura aportó especialmente el criterio para decidir dónde debe vivir cada regla: en la base de datos, que protege los datos aunque se modifiquen por una vía distinta de la interfaz, o en la aplicación, cuando la regla necesita consultar otras tablas. También aportó la estimación del volumen de datos y el análisis del efecto de los índices sobre las escrituras.
+
+\needspace{4\baselineskip}
+\subsection*{Introducción a la Ingeniería del Software (IES)}
+
+IES proporcionó la base de la especificación del sistema. De esta asignatura proceden el modelo de casos de uso, con su diagrama y la descripción de cada caso mediante flujo principal y extensiones~\cite{ref36}; el modelo conceptual como diagrama de clases UML~\cite{ref35}; y las restricciones de integridad expresadas en OCL~\cite{ref34}, que no pueden representarse gráficamente en el diagrama. Esta especificación formal ha sido decisiva en el resto del proyecto, ya que cada restricción OCL se convirtió después en un mecanismo concreto del diseño físico y en una prueba automática.
+
+\needspace{4\baselineskip}
+\subsection*{Otras asignaturas}
+
+\begin{itemize}
+  \item \textbf{Bases de Datos (BD).} Aportó el lenguaje SQL y el modelo relacional, utilizados en la definición física de las tablas, en las consultas de los logic hooks y en las pruebas que verifican directamente las restricciones de la base de datos.
+  \item \textbf{Sistemas de Información para las Organizaciones (SIO).} Aportó la visión de los sistemas CRM y ERP como herramientas de gestión de una organización, que permitió formular los criterios de selección y valorar los candidatos del mercado.
+  \item \textbf{Negocio Electrónico (NE) y Estrategia Digital en las Organizaciones (EDO).} Aportaron criterio para valorar los CRM como parte de la estrategia digital de una organización: qué aporta cada modelo de licencia y de alojamiento, qué dependencia genera respecto al proveedor y cómo encaja la plataforma con los procesos y los recursos de la organización que la adopta. Este criterio se refleja en la definición del criterio eliminatorio y en la valoración del control del despliegue y de los datos.
+  \item \textbf{Ingeniería de Requisitos (ER).} Aportó las técnicas de especificación de requisitos no funcionales, aplicadas mediante las fichas Volere con criterio de aceptación y método de evaluación~\cite{ref37}.
+  \item \textbf{Gestión de Proyectos (GEP).} Aportó la planificación, el presupuesto, la gestión de riesgos y el informe de sostenibilidad, que son la base de los capítulos~\ref{sec:ctx} y~\ref{sec:plan} de este informe.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\section{Soluciones creativas}\label{sec:con-creativas}
+
+El proyecto incorpora varias soluciones propias que van más allá de la configuración habitual de un CRM:
+
+\begin{itemize}
+  \item \textbf{Generación del paquete a partir del modelo.} En lugar de crear los once módulos a mano con las herramientas visuales de SuiteCRM, el paquete se genera a partir de una definición del modelo que sigue directamente el diseño lógico. Un cambio de criterio se aplica en un único punto y la implementación puede compararse con el diseño.
+  \item \textbf{Unicidad compatible con el borrado lógico.} SuiteCRM no elimina físicamente los registros, por lo que un índice único simple impediría volver a registrar un dato tras borrar el anterior. Las reglas de unicidad se implementan con columnas generadas que solo toman valor cuando el registro está activo, combinadas con índices únicos que admiten varios valores nulos.
+  \item \textbf{Grupos de seguridad derivados de los grupos de actividad.} Cada grupo de una actividad tiene un grupo de seguridad con el mismo identificador, y cada registro se vincula automáticamente al grupo que le corresponde. Así el acceso de los monitores se deriva de su asignación a los grupos, sin configuración manual.
+  \item \textbf{Bloqueo y escalado de entregas.} Una entrega a una persona sin autorización vigente nunca se confirma: se guarda como bloqueada y abre automáticamente una incidencia escalada a coordinación, de modo que el sistema no toma la decisión sobre el menor pero garantiza que alguien responsable la tome.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\section{Competencias técnicas}\label{sec:con-competencias}
+
+La Tabla~\ref{tab:competencias} recoge las competencias técnicas de la especialidad de Sistemas de Información que se trabajan en el proyecto y el nivel con que se trabaja cada una. A continuación se justifica cada competencia con el trabajo realizado.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.30\hsize\raggedright\arraybackslash}X>{\hsize=1.35\hsize\raggedright\arraybackslash}X>{\hsize=0.35\hsize\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{cabeceratabla} \textbf{Código} & \textbf{Competencia} & \textbf{Nivel} \\
+\midrule
+CSI2.5 & Demostrar conocimiento y capacidad de aplicación de los sistemas de información empresarial (ERP, CRM, SCM, etc.) & En profundidad \\
+CSI4.1 & Participar activamente en la especificación de los sistemas de información y de comunicación & En profundidad \\
+CSI4.2 & Participar activamente en el diseño, la implementación y el mantenimiento de los sistemas de información y de comunicación & Bastante \\
+CSI3.3 & Evaluar ofertas tecnológicas para el desarrollo de sistemas de información y gestión & Bastante \\
+CSI1 & Demostrar comprensión y aplicar los principios y las prácticas de las organizaciones, de manera que puedan ejercer como enlace entre las comunidades técnica y de gestión de una organización, y participar activamente en la formación de los usuarios & Un poco \\
+\bottomrule
+\end{tabularx}
+\caption{Competencias técnicas del proyecto}\label{tab:competencias}
+\end{table}
+
+\needspace{4\baselineskip}
+\subsection*{CSI2.5. Sistemas de información empresarial (en profundidad)}
+
+Es la competencia central del trabajo, cuyo objeto es seleccionar y adaptar un CRM a un proceso distinto del comercial para el que estos sistemas se conciben habitualmente. Aplicarla ha exigido comprender qué es un CRM más allá de la gestión de clientes: un sistema que organiza las relaciones y las interacciones de una organización con un colectivo, que en este caso son los alumnos, sus familias y las personas autorizadas. A partir de esta comprensión se decidió qué capacidades del CRM se reutilizan (usuarios, contactos, roles, grupos de seguridad y auditoría) y qué partes del dominio requieren entidades propias, sin representar a los menores como oportunidades comerciales.
+
+El conocimiento de los sistemas de información empresarial se ha aplicado también al comparar las distintas familias de productos del mercado. El estado del arte distingue entre plataformas de gestión escolar, soluciones específicas de recogida, CRM propietarios y CRM de código abierto, y analiza para cada una su modelo de datos, su forma de licencia y de alojamiento y su capacidad de adaptación. Este análisis ha permitido justificar por qué un CRM configurable es una base más adecuada que una plataforma vertical cerrada para integrar asistencia, custodia e incidencias.
+
+Por último, la competencia se ha aplicado en profundidad sobre una plataforma real. SuiteCRM~8 se ha adaptado con once módulos propios y sus relaciones, un campo añadido al módulo de contactos, reglas de negocio implementadas como logic hooks, la auditoría de los campos que afectan a la custodia, cuatro roles y un control de acceso que deriva los permisos de cada monitor de los grupos de actividad que tiene asignados. Todo ello se distribuye como un paquete de extensión que no modifica el núcleo de la plataforma, que es la forma de adaptar un sistema de información empresarial sin comprometer su actualización.
+
+\needspace{4\baselineskip}
+\subsection*{CSI4.1. Especificación (en profundidad)}
+
+La especificación del sistema se ha elaborado de forma completa y con técnicas estándar. Los requisitos funcionales se han priorizado con el método MoSCoW y los no funcionales se han especificado con fichas Volere, cada una relacionada con una característica de calidad de ISO/IEC 25010 y con un criterio de aceptación medible. Los requisitos parten del análisis de los actores y del proceso de referencia, de modo que cada uno responde a una necesidad identificada de un colectivo concreto.
+
+El comportamiento del sistema se ha descrito con un modelo de casos de uso, con la descripción de cada caso mediante su actor, sus precondiciones, su flujo principal y sus extensiones, y con historias de usuario que incluyen criterios de aceptación verificables. La información se ha especificado formalmente: el modelo conceptual se ha representado como un diagrama de clases UML y las reglas que el diagrama no puede expresar se han formulado como restricciones OCL, que fijan sin ambigüedad condiciones como la vigencia de una autorización o la unicidad de la asistencia.
+
+La especificación ha guiado todas las fases posteriores, lo que demuestra que era completa y aplicable. Una matriz de pruebas relaciona cada requisito con la evidencia que lo verifica, y cada restricción OCL se ha convertido después en un mecanismo concreto del diseño físico y en una prueba automática. Además, la especificación se ha revisado cuando el diseño reveló aspectos que no recogía, como la inscripción en grupos en lugar de en actividades, manteniendo la coherencia entre ambos documentos.
+
+\needspace{4\baselineskip}
+\subsection*{CSI4.2. Diseño, implementación y mantenimiento (bastante)}
+
+A partir de la especificación se ha diseñado la base de datos en sus tres niveles. El diseño conceptual completa el modelo de la especificación y justifica sus decisiones de modelado; el diseño lógico traduce el modelo a un esquema relacional en tercera forma normal, con una única redundancia deliberada y justificada; y el diseño físico fija el sistema gestor, los tipos de datos, el mecanismo que hace cumplir cada restricción, los índices derivados de las consultas frecuentes, la auditoría y las medidas de seguridad.
+
+El diseño se ha implementado sobre SuiteCRM con un enfoque que conserva la relación entre ambos: el paquete se genera a partir de un modelo que sigue el diseño lógico, las restricciones sobre una sola fila se crean como restricciones de la base de datos, las reglas de unicidad como columnas generadas con índice único y las reglas que consultan otras tablas como logic hooks. El comportamiento del sistema se verifica con pruebas automáticas que suman 80 comprobaciones superadas, y que comprueban tanto la respuesta de la aplicación como la protección que ofrece la base de datos.
+
+El mantenimiento se ha tenido en cuenta desde el diseño. Las adaptaciones se distribuyen como un paquete que no modifica el núcleo de SuiteCRM, de modo que la plataforma puede actualizarse sin perderlas (RNF05). El entorno se reconstruye con un script y las pruebas pueden repetirse tras cada cambio para detectar regresiones. Las desviaciones detectadas durante la implementación, como el juego de caracteres de las tablas o la expresión de las columnas generadas, se han corregido y documentado, lo que constituye ya una primera tarea de mantenimiento del sistema. El nivel se declara como «bastante» porque el mantenimiento se ha ejercido en el entorno de desarrollo, sin una explotación prolongada del sistema en producción.
+
+\needspace{4\baselineskip}
+\subsection*{CSI3.3. Evaluación de ofertas tecnológicas (bastante)}
+
+La selección de la plataforma constituye una evaluación de ofertas tecnológicas realizada con un procedimiento explícito y reproducible. Los criterios se definieron antes de buscar candidatos, a partir de los requisitos, de las restricciones del contexto y de los riesgos, para evitar que se ajustaran a un producto concreto. Se estableció un criterio eliminatorio justificado, seis criterios ponderados con su peso y una escala que describe el significado de cada puntuación.
+
+La evaluación abarcó nueve productos del mercado, propietarios y de código abierto, y no se limitó a obtener una puntuación. Se aplicó el criterio eliminatorio con una justificación para cada producto descartado, se puntuaron los cuatro candidatos restantes con argumentos basados en su documentación oficial y se comprobó la robustez del resultado con un análisis de sensibilidad de los pesos. También se identificaron las limitaciones de una evaluación documental y se previó su confirmación mediante pruebas de concepto, la primera de las cuales ha sido la propia implementación sobre SuiteCRM.
+
+La misma competencia se ha aplicado en otras decisiones tecnológicas del proyecto. MariaDB se eligió frente a MySQL, entre los sistemas gestores que admite SuiteCRM, por cuatro motivos documentados: la coherencia con el criterio de software libre, las funciones que requiere el diseño físico, su disponibilidad y soporte y su facilidad de administración. El nivel se declara como «bastante» porque la confirmación práctica con pruebas de concepto se ha realizado sobre la plataforma elegida y queda pendiente en el candidato siguiente.
+
+\needspace{4\baselineskip}
+\subsection*{CSI1. Organizaciones y formación de usuarios (un poco)}
+
+El proyecto ha requerido comprender cómo se organizan las actividades extraescolares de un centro: qué colectivos intervienen, qué responsabilidades tiene cada uno, qué información necesita y quién decide ante una situación excepcional. Esta comprensión se ha aplicado al traducir las necesidades de dirección, coordinación, monitorado, administración y familias en roles, permisos y procesos concretos del sistema, de manera que cada perfil accede únicamente a la información que requiere su función y las decisiones sensibles, como una recogida no autorizada, se escalan a quien tiene la responsabilidad de tomarlas.
+
+El estudiante ocupa además una posición de enlace natural entre la parte técnica y la de gestión. Como monitor conoce el problema desde el punto de vista del usuario que pasa lista y entrega a los niños, y como autor del sistema ha tenido que expresar esas necesidades en requisitos, en un modelo de datos y en reglas que la parte técnica pueda implementar. Esta doble perspectiva se refleja en decisiones como limitar el acceso de cada monitor a sus grupos o simplificar el registro de la asistencia y la entrega.
+
+La participación en la formación de los usuarios se encuentra en una fase inicial, y por ello la competencia se declara con el nivel «un poco». Se concretará en el manual de uso, que explicará las tareas de cada perfil, y en la prueba de tareas con usuarios prevista en la planificación definitiva, en la que se observará cómo realizan las operaciones de asistencia, entrega e incidencias y qué dificultades encuentran, con el fin de ajustar las vistas y el propio manual.
